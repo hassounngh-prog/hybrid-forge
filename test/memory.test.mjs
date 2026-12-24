@@ -1,3 +1,4 @@
+import { PACKAGE_ROOT } from '../cli/installer.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -96,7 +97,7 @@ test('slice-brief explicit number, --status, and --frontier compute exact step s
 });
 
 test('memory templates exist and respect hard line caps', () => {
-  const t = fs.readFileSync('/workspace/hybrid-forge/skills/braining/references/memory-templates.md', 'utf8');
+  const t = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/braining/references/memory-templates.md'), 'utf8');
   assert.ok(t.includes('HARD MAX 35 lines'));
   assert.ok(t.includes('HARD MAX 40 lines'));
   assert.ok(t.includes('Never store secret values'));

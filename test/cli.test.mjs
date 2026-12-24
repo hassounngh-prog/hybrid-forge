@@ -1,15 +1,15 @@
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {
-  install,
+import { install,
   uninstall,
   getStatus,
   listSkillNames,
   START_MARKER,
-} from '../cli/installer.mjs';
+  PACKAGE_ROOT } from '../cli/installer.mjs';
 import { parseAgentSelection } from '../cli/bin.mjs';
 
 function makeTmp() {
@@ -20,7 +20,7 @@ function rmTmp(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
-test('listSkillNames finds all 9 expected skills', () => {
+test('listSkillNames finds all expected skills', () => {
   const names = listSkillNames();
   assert.ok(names.length >= 12);
   for (const expected of ['braining', 'slicing', 'slices-forging', 'hunting', 'weeding', 'sharpening', 'githubbing', 'tidying', 'spotlight', 'swarming', 'evolving', 'extending']) {
@@ -154,5 +154,32 @@ test('cursor .mdc rule gets alwaysApply frontmatter', () => {
     assert.ok(mdc.includes('alwaysApply: true'));
   } finally {
     rmTmp(home);
+  }
+});
+
+test('executing installed package via node_modules/.bin symlink actually runs CLI and installs skills', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'hf-bin-sym-home-'));
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'hf-bin-sym-proj-'));
+  try {
+    const fakeNpmBin = path.join(proj, 'node_modules', '.bin', 'hybrid-forge');
+    fs.mkdirSync(path.dirname(fakeNpmBin), { recursive: true });
+    fs.symlinkSync(path.join(PACKAGE_ROOT, 'cli', 'bin.mjs'), fakeNpmBin);
+    fs.chmodSync(path.join(PACKAGE_ROOT, 'cli', 'bin.mjs'), 0o755);
+
+    const r = spawnSync(fakeNpmBin, ['--project', '--agents', 'claude-code', '--yes'], {
+      cwd: proj,
+      env: { ...process.env, HOME: home },
+      encoding: 'utf8',
+    });
+    assert.equal(r.status, 0, `stdout=${r.stdout} stderr=${r.stderr}`);
+    assert.ok(r.stdout.includes('Installed hybrid-forge'), `CLI did not run via symlink: ${r.stdout}`);
+    const installed = fs.readdirSync(path.join(proj, '.claude', 'skills')).filter((d) =>
+      fs.existsSync(path.join(proj, '.claude', 'skills', d, 'SKILL.md'))
+    );
+    assert.equal(installed.length, 12);
+    assert.ok(fs.existsSync(path.join(proj, 'CLAUDE.md')), 'project CLAUDE.md got spotlight block');
+  } finally {
+    fs.rmSync(home, { recursive: true, force: true });
+    fs.rmSync(proj, { recursive: true, force: true });
   }
 });

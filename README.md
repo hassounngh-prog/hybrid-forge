@@ -25,10 +25,11 @@ Built by combining the strongest parts of four great skill packs — and removin
 Push this repo to GitHub, then run on your machine:
 
 ```bash
-npx github:hassounngh-prog/hybrid-forge
+# npm 12+ needs --allow-git=all for git sources (npm <=11: plain `npx github:...` works)
+npx --allow-git=all github:hassounngh-prog/hybrid-forge
 ```
 
-Replace `hassounngh-prog` with your GitHub username. (Works with tags/branches too: `npx github:USER/hybrid-forge#main`.)
+Replace `hassounngh-prog` with your GitHub username. (Works with tags/branches too: `npx --allow-git=all github:USER/hybrid-forge#main`. Once published to npm, plain `npx hybrid-forge` needs no extra flags.)
 
 ### Option B — From npm (after `npm publish`)
 
@@ -214,7 +215,7 @@ npm publish --access public
 ### Updating or customizing your skills later
 
 - Edit any `skills/<name>/SKILL.md` or `rules/spotlight.md` in this repo, bump `"version"` in `package.json`, commit & push (or `npm publish`).
-- Re-run `npx hybrid-forge@latest` (use `@latest` so npx skips its local cache; or `npx github:hassounngh-prog/hybrid-forge#main` for GitHub installs) — it refreshes owned skills, removes outdated owned skill folders, and updates the marked rules block in place.
+- Re-run `npx hybrid-forge@latest` (use `@latest` so npx skips its local cache; or `npx --allow-git=all github:hassounngh-prog/hybrid-forge#main` for GitHub installs) — it refreshes owned skills, removes outdated owned skill folders, and updates the marked rules block in place.
 - If you rename a skill folder, keep `name:` in its frontmatter matching the folder name, update routing references in `rules/spotlight.md`, and run `npm test` — tests enforce this contract.
 
 For a deeper walkthrough with example prompts, read **[docs/guide.md](docs/guide.md)**.

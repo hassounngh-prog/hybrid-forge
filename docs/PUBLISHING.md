@@ -143,15 +143,15 @@ Open a **new empty folder** (NOT inside your repo) so you test like a real user:
 
 ```bash
 mkdir -p ~/hf-test && cd ~/hf-test
-npx github:hassounngh-prog/hybrid-forge --project --agents claude-code --yes
-npx github:hassounngh-prog/hybrid-forge status --project
+npx --allow-git=all github:hassounngh-prog/hybrid-forge --project --agents claude-code --yes
+npx --allow-git=all github:hassounngh-prog/hybrid-forge status --project
 ```
 
 Check that `.claude/skills/` has 12 skill folders and `.claude/CLAUDE.md` has the Spotlight block. Test clean removal:
 ```bash
-npx github:hassounngh-prog/hybrid-forge uninstall --project --all
+npx --allow-git=all github:hassounngh-prog/hybrid-forge uninstall --project --all
 ```
-Remove the test folder when happy. **Tip on caching:** `npx github:...` sometimes reuses a cached older commit — append `#main` (`npx github:hassounngh-prog/hybrid-forge#main`) or use `npx --yes` after pushing new commits to GitHub.
+Remove the test folder when happy. **Tip on caching:** `npx github:...` sometimes reuses a cached older commit — append `#main` (`npx --allow-git=all github:hassounngh-prog/hybrid-forge#main`) or use `npx --yes` after pushing new commits to GitHub.
 
 ---
 
@@ -236,7 +236,8 @@ After setup above, never run `npm publish` from your laptop again. Do this inste
 | Release workflow fails on `verify-release.mjs` | Git tag version ≠ `package.json` version (e.g. edited version by hand) | Delete remote tag (`git push origin :refs/tags/v0.1.0`), run `npm version <patch>` properly so tag and version sync, push `--follow-tags` |
 | Release workflow fails on `npm publish` OIDC | Trusted Publisher fields don't match | On npmjs.com Trusted Publisher settings check: exact GitHub username case, repo name, workflow filename **`release.yml`**, and Node/npm versions (workflow already runs `npm install -g npm@latest`) |
 | Release workflow fails creating GitHub Release | Default Actions token is read-only | Repo **Settings → Actions → General → Workflow permissions → Read and write permissions** → Save |
-| `npx` runs an old version of your package | npx local cache | Run `npx hybrid-forge@latest` (or `npx github:hassounngh-prog/hybrid-forge#main`) |
+| `npm error code EALLOWGIT: Fetching packages of type "git" have been disabled` | npm 12 disables git-source installs by default | Add `--allow-git=all` to `npx` for GitHub URLs (npm registry `npx hybrid-forge` never needs this) |
+| `npx` runs an old version of your package | npx local cache | Run `npx hybrid-forge@latest` (or `npx --allow-git=all github:hassounngh-prog/hybrid-forge#main`) |
 
 ---
 

@@ -231,7 +231,13 @@ export async function main(argv = process.argv.slice(2)) {
 }
 
 // Run when executed directly (not imported by tests)
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && (() => {
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url));
+  } catch {
+    return false;
+  }
+})()) {
   main().then((code) => {
     if (code) process.exitCode = code;
   }).catch((err) => {
