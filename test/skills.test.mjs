@@ -13,7 +13,7 @@ function frontmatter(text) {
 
 test('every skill has valid frontmatter matching its folder name and stays concise', () => {
   const names = listSkillNames();
-  assert.equal(names.length, 11);
+  assert.equal(names.length, 10);
   for (const name of names) {
     const file = path.join(PACKAGE_ROOT, 'skills', name, 'SKILL.md');
     const text = fs.readFileSync(file, 'utf8');
@@ -71,7 +71,7 @@ test('bundled resources referenced by skills exist on disk', () => {
   assert.ok(fs.statSync(path.join(PACKAGE_ROOT, 'skills/slicing/scripts/slice-brief.mjs')).mode & 0o111, 'slice-brief must be executable');
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/memory-templates.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/swarming/references/worker-contract.md')));
-  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/do-miracle/references/map-template.md')));
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/miracle-mode.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'rules/spotlight.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'THIRD_PARTY_NOTICES.md')));
 });
@@ -86,10 +86,13 @@ test('swarming has 3 modes, named workers, disjoint writes, and boss-only memory
   assert.ok(text.includes('.forge/tmp/swarm/'));
 });
 
-test('do-miracle preserves wayfinder core laws adapted to .forge', () => {
-  const text = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/do-miracle/SKILL.md'), 'utf8');
-  for (const term of ['Plan, don\'t do', 'Fog of war', 'Not yet specified', 'Out of scope', 'Status: claimed', '.forge/miracle/', 'research', 'prototype', 'grilling', 'task']) {
-    assert.ok(text.includes(term), `missing ${term}`);
+test('braining auto-selects modes and loads miracle-mode reference on demand', () => {
+  const braining = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/braining/SKILL.md'), 'utf8');
+  for (const term of ['Normal Grill mode', 'Miracle Map', 'references/miracle-mode.md', 'operating system from scratch', '--miracle', '--no-miracle']) {
+    assert.ok(braining.includes(term), `braining missing ${term}`);
   }
-  assert.ok(!text.includes('GLOSSARY.md') || text.includes('no separate `GLOSSARY.md`'));
+  const miracle = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/braining/references/miracle-mode.md'), 'utf8');
+  for (const term of ["Plan, don't do", 'Fog of war', 'Not yet specified', 'Out of scope', 'Status: claimed', '.forge/miracle/', 'anti-loop']) {
+    assert.ok(miracle.toLowerCase().includes(term.toLowerCase()), `miracle-mode missing ${term}`);
+  }
 });

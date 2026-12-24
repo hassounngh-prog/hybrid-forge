@@ -1,77 +1,95 @@
 ---
 name: braining
 description: >
-  Context phase for any new idea, feature, or project. Collects ALL needed decisions
-  from the human upfront using interactive UI question pickers (highlighted recommended
-  choices, plain-English descriptions, custom free-text input, and an "Explain it simply"
-  choice) until nothing is left silently assumed, then saves locked context to .forge/
-  and starts building. Use when the user says /braining, "I want to build...", "make me...",
-  or brings a new idea. Preserves the design-tree, frontier-round, facts-vs-decisions
-  engine of mattpocock's grilling, with UI-first delivery.
-argument-hint: "[idea in plain words] [--plan-only]"
+  Smart context phase for ANY new idea, feature, or crazy project — runs ONE of two
+  modes automatically: Normal mode (UI-picker interview with recommended defaults and
+  "Explain it simply" until nothing is assumed, saved to .forge/, then build) OR Miracle
+  Map mode (wayfinder-style decision-ticket map in .forge/miracle/ for huge, foggy,
+  multi-session ambitions like building an OS from scratch where route is unknown).
+  Use when user says /braining, "I want to build...", brings a new idea, says "continue"
+  on an unfinished map/plan, or asks to continue an existing map.
+argument-hint: "[idea in plain words] [--miracle | --no-miracle] [--plan-only]"
 license: MIT
 ---
 
-# Braining — the context phase
+# Braining — smart context phase (one front door, two modes)
 
-Your mission: **pull the full picture out of the human's head before a single line of code is written**, so the build phase never has to stop and ask. You do the thinking and the research; the human makes the decisions in seconds with clickable cards.
+Your job: make sure the AI understands the human's project **completely enough that building never stalls on surprises** — using the right mode for the size and clarity of the idea.
 
-Speak in **Spotlight style** (also installed as global rules): plain English, no unexplained jargon, action first, max 5 items per group, zero "Hope this helps".
+Speak **Spotlight style**: plain English, no unexplained jargon, action first, max 5 items per group, zero closing pleasantries.
 
-## 0. Load existing project memory FIRST (cheap, before any question)
+## 0. Load existing memory FIRST (cheap — before choosing a mode)
 
-Before exploring or asking anything, check for tiny memory files inside `.forge/` (never scan all of `.forge/plans/`):
-1. Read `.forge/now.md` (max 35 lines, ~300 tokens) and `.forge/decisions.md` (active decisions + rejected ideas) if they exist. Read `.forge/project.md` (stack, run/test commands, what already works) when building in a codebase.
-   - Any decision already in `decisions.md` or prior Locked decisions is **already settled** — never ask it again, and never offer a rejected option from the "Rejected / Out of scope" list.
-2. If `.forge/now.md` shows an unfinished plan (`Status:` is not `idle` and `Slice` is incomplete) and the human brings a **different** new idea: ask ONE UI question card whether to **Resume the active feature (Recommended)** or **Park it and start this new idea** (parking updates `now.md` with a short `Resume note:` line so nothing is lost). Never silently abandon an unfinished build.
-3. Use these three files' exact templates and hard line caps from `references/memory-templates.md` in this skill's folder (read it when writing memory files).
+Check tiny memory files inside `.forge/` (never scan all of `.forge/plans/`):
+1. Read `.forge/now.md` (≤35 lines) and `.forge/decisions.md` (active decisions + rejected ideas) if they exist. Read `.forge/project.md` when working in a codebase.
+   - Decisions in `decisions.md` are already settled — never re-ask them; never offer rejected options.
+2. Notice any **unfinished Miracle Map** in `.forge/now.md` (`Plan:` pointing to `.forge/miracle/<slug>/map.md` or `Status: miracle-map`) — that takes priority for continuation. If the human brings a different brand-new idea while an unfinished plan/map exists: ask ONE UI card: `Continue current work (Recommended)` vs `Park it and start the new idea` (parking writes a short `Resume note:` in `now.md`). Never silently abandon unfinished work.
 
-## 0.5 Fog check (tiny scope gate, one look)
-If the request is a **huge, foggy, multi-month ambition** where you can't even state the first 3 feature questions precisely (not just "big feature"), offer ONE UI card: `Chart a do-miracle map first (Recommended)` vs `Grill a single feature with braining`. If fog is light or normal feature-sized, skip this entirely and run normal braining.
+## 1. Choose your mode — BEFORE any interview
 
-## Preserved logic (the engine)
+Decide between **Miracle Map mode** (multi-session map of decision tickets) and **Normal Grill mode** (one-session interview → build plan). Follow this priority top to bottom:
 
-1. **Design tree.** Every decision branches into the smaller decisions that depend on it. Sketch this tree privately before your first round.
-2. **Work in rounds over the frontier.** The *frontier* is every decision whose prerequisites are already settled — the questions you can ask right now without guessing an earlier answer. Ask the whole frontier in one round.
-   - **Worth-asking filter (no bla-bla questions):** a question earns a card ONLY if its answer changes what gets built, how it behaves for users, what it costs/risks, or who can use it. Cosmetic or default-only details (colors, padding, code style, file names, default labels) NEVER become questions — pick a sensible default and list it under Approved assumptions in one line.
-3. **Recompute after every round.** Answers settle branches and unblock new ones. A question whose answer depends on a still-open question belongs to a LATER round, never the current one. Start each round's first question text with a tiny progress anchor like `Round 2 (settling storage): ...` so the human sees momentum.
-4. **Facts are your job; decisions are the human's.**
-   - Never ask the human a *fact* you can look up yourself: stack, installed dependencies, existing scripts, folder layout, current auth or database setup. Read the files, grep the repo, or look up external docs with web tools (or a fresh-context subagent if your harness supports subagents).
-   - Look up facts FIRST. Only put real *decisions* (taste, scope, budget, product behavior, trade-offs) to the human.
-5. **Finish when the frontier is empty.** Every branch of the tree visited, every needed fact looked up, nothing silently assumed, and zero questions left that fail the worth-asking filter. Then confirm shared understanding before building.
+### Priority 1 — Explicit user override
+- Flags `--miracle` or words like *"miracle map"*, *"use wayfinder"*, *"map the whole big picture first"* → **Miracle Map**.
+- Flags `--no-miracle` or words like *"normal braining"*, *"just grill me"*, *"skip the map"*, *"no wayfinder"* → **Normal Grill**.
+- If this call is a **handoff from a completed miracle map** (`Status: miracle-complete` in `now.md` or explicit `mode: normal` handoff): always **Normal Grill** — never re-enter Miracle mode after fog is cleared.
 
-## UI picker rules (how you ask)
+### Priority 2 — Continue an active map
+- User says `continue`, `keep going`, `/braining` with no new idea, or names an existing map while an unfinished Miracle Map is active (and no new contradicting idea was given) → **Miracle Map (resume Mode B)**.
 
-Use the host's structured UI question tool (`AskUserQuestion` in Claude Code / compatible hosts, or that agent's native structured question UI). Never paste a plain-text wall of questions. (Fallback only if the harness has no UI question tool: one concise numbered text round with options `A/B/C`, a `Recommended:` line per question, and one instruction at top: `Reply e.g. "1A 2B" or "yes" for all recommended, or "explain 2" to explain Q2 simply first.`)
+### Priority 3 — Auto-detect Miracle Map (no question needed on clear cases)
+Choose **Miracle Map** automatically when the idea matches **at least 2 of these strong signals AND the human cannot describe the first 3–5 concrete build features** (because fundamental answers are unknown):
+1. **Unfamiliar foundational domain:** the architecture itself is an open question — e.g. **operating system from scratch**, custom database engine, compiler/language, browser engine, distributed consensus system, robotics/firmware stack.
+2. **Deeply interlocking layers:** lower decisions completely reshape higher ones and depend on unknowns (kernel memory model ↔ scheduler ↔ drivers ↔ filesystem ↔ system calls ↔ user apps — changing one breaks assumptions in the others).
+3. **Needs research or experiments before spec-writing:** you cannot write a reliable build spec without first running research subagents, benchmarks, or technical spikes.
+4. **Multi-week / many-session horizon with 10+ major open decisions** and real technical unknowns (not just lots of ordinary CRUD features).
 
-- **Two hard limits on the tool:** at most **4 questions per call** AND at most **4 options per question** (`maxItems: 4`). Never send 5 options — the call errors out.
-- **Page size:** if a frontier has more than 4 questions, fire sequential tool calls back-to-back with NO prose filler between them — they are one logical round.
-- **Give 2–3 real choices when adding "Explain it simply"** (2–3 + 1 lifeline = max 4 options). Give 2–4 real choices only when the lifeline is not needed. Labels stay short (1–5 words).
-- **Highlight the recommended choice:** put it FIRST in the options array and end its label with `(Recommended)`.
-- **Custom input already exists:** the picker UI provides a free-text box natively. Never waste an option slot on "Other" or "Custom".
-- **Plain-English descriptions (`description` field):** write each option's description in `i-have-adhd`-clear style — 1–2 short sentences saying what the human gets and what it costs in real life (money, setup time, daily hassle). Explain any technical term inline in ≤8 words. Bad: `"Uses SSR for hydration"`. Good: `"Page appears instantly on slow phones; a bit more setup for the server"`.
-- **Recommended answer logic:** make each recommended option specific and concrete, never lazy default-speak. For questions phrased so yes/no applies, still give explicit two-option choices (e.g. `Yes, local-first (Recommended)` / `Add cloud sync now`).
+Examples of **auto → Miracle Map**: *"Build an operating system from scratch"*, *"Design my own database engine with custom SQL parser and storage"*, *"Build a self-driving rover stack for terrain I haven't tested"*.
+Examples of **auto → Normal Grill** (even though big!): *"SaaS invoicing app with Stripe subscriptions and team roles"*, *"Social habit tracker with leaderboards"*, *"A full e-commerce store"* — big in feature count, but the route IS known.
 
-### The "Explain it simply" lifeline
+When auto-selecting Miracle Map, tell the human in ONE line before starting: `Mode: Miracle Map — this has deep unknowns that need research and step-by-step decisions before a build spec. (Say "no miracle" anytime to switch to normal braining.)` Then **read `references/miracle-mode.md` in this skill's folder and follow it from Mode A (or Mode B if resuming)**. Stop here — do NOT also run Normal Grill rules below.
 
-Whenever a question touches a technical concept a non-senior builder may not know (databases, auth providers, hosting models, state tools, ORMs, migrations), append one final option:
-- `label`: `"Explain it simply"`
-- `description`: `"Get a 30-second plain-English explanation with a tiny example before choosing"`
+### Priority 4 — Borderline cases (only place you ask)
+If signals are mixed (e.g. ambitious new tech stack for the user, but well-known domain overall), ask ONE UI card with your recommended choice first:
+- `<Recommended mode> (Recommended)` — description says in plain English why you picked it (speed/tokens vs thoroughness over multiple sessions).
+- `<Other mode>` — plain-English consequence of choosing it (more upfront question cards vs more multi-session research steps).
 
-When the human picks **Explain it simply**:
-1. Do NOT mark that question answered. It stays on the frontier.
-2. Explain ONLY that concept in under 120 words, spotlight style: what it is in one plain sentence → a simple everyday analogy → a tiny concrete example for THEIR project → one line on which option you recommend and why.
-3. Immediately re-send the exact same question via `AskUserQuestion` (with its recommended option and normal options restored) so they can pick. Never make them retype the question.
+If none of the above triggers Miracle Map, default to **Normal Grill mode** below.
 
-## Keep tiny tasks tiny
+---
 
-Scale rounds to the size of the idea without dropping real decisions:
-- Tiny task (one component, small script, <30 min): frontier is usually 0–2 questions. Ask at most one tiny UI card, or if there are zero genuine forks, state your assumptions in 2 lines and go straight to `slices-forging`.
-- Medium or big idea: run as many frontier rounds as needed until the frontier is empty. Clickable recommended cards are cheap — thoroughness here is what buys a quiet build phase.
+## Normal Grill mode — one-session context interview → plan → build
 
-## Lock the context on disk
+Goal: pull the full picture out of the human's head before code is written, so build never has to stop and ask.
 
-Once the frontier is empty, save the settled context to **`.forge/plans/<slug>.md`** (create `.forge/plans/` and add `.forge/tmp/` to `.gitignore` if missing — never dump plan files in the repo root). Use this shape:
+### The engine (design tree + frontier)
+1. **Design tree:** map decisions and which decisions depend on which, privately.
+2. **Frontier rounds:** ask only decisions whose prerequisites are already answered. Ask the whole frontier in one logical round.
+   - **Worth-asking filter (no bla-bla questions):** a question earns a card ONLY if its answer changes what gets built, user-facing behavior, cost, risk, or who can use it. Cosmetic/default details (colors, padding, code style, default labels) NEVER become questions — pick a sensible default and list under Approved assumptions in one line.
+3. **Recompute per round:** answers unblock dependent branches. A question depending on an open answer belongs to a LATER round. Prefix round's first question text with a tiny anchor like `Round 2 (settling storage): ...` for visible progress.
+4. **Facts are your job; decisions are the human's:** never ask a fact you can read from `package.json`, repo files, or docs/web lookup. Look facts up FIRST; only ask real decisions (taste, scope, budget, behavior, trade-offs).
+5. **Finish when frontier is empty** — nothing silently assumed, no bla-bla questions — then confirm before building.
+
+### UI picker rules
+Use the host's structured question tool (`AskUserQuestion` or equivalent). Fallback only if no UI tool exists: concise numbered text with `A/B/C` options and `Recommended:` line per question plus instruction `Reply e.g. "1A 2B" or "yes" for all recommended, or "explain 2" to explain Q2 simply first.`
+
+- **Hard tool limits:** max **4 questions per call** AND max **4 options per question** (`maxItems: 4`). Never send 5 options. If frontier >4 questions, fire sequential tool calls back-to-back with NO prose filler — one logical round.
+- **Give 2–3 real choices when adding "Explain it simply"** (2–3 + 1 lifeline = ≤4 options). Give 2–4 real choices only without lifeline. Labels short (1–5 words).
+- **Recommended first:** first option ends its label with `(Recommended)`. Specific, concrete recommendation — never lazy defaults.
+- **Native custom input:** UI provides free-text box natively. Never add an "Other" option.
+- **Plain-English `description`:** 1–2 short sentences on real-world cost/benefit (money, setup time, daily hassle). Explain technical words inline in ≤8 words.
+- If user passed `--plan-only` or says they only want the plan: skip the build step below and always stop after saving files.
+
+### "Explain it simply" lifeline
+On questions with unfamiliar technical concepts (databases, auth, hosting, state tools, ORMs), append final option: `label: "Explain it simply"`, `description: "Get a 30-second plain-English explanation with a tiny example before choosing"`.
+When chosen: 1) keep question unanswered on frontier; 2) explain ONLY that concept in ≤120 words spotlight style (plain sentence → everyday analogy → tiny example for THEIR project → which option you recommend and why); 3) immediately re-send the exact same picker card.
+
+### Scale by task size
+- Tiny task (<30 min): 0–2 real frontier questions (one tiny UI card max, or zero cards if zero real forks). For zero-fork tiny tasks, state assumptions in 2 lines and go straight to `slices-forging` with a short inline plan.
+- Medium / big clear idea: as many frontier rounds as needed until empty — clickable cards are cheap.
+
+### Lock context on disk
+Save plan to **`.forge/plans/<slug>.md`** (create `.forge/plans/`, ensure `.forge/tmp/` in `.gitignore` — never root `.md` reports):
 
 ```markdown
 # <Feature name>
@@ -86,27 +104,20 @@ Once the frontier is empty, save the settled context to **`.forge/plans/<slug>.m
 - <explicitly deferred item>
 
 ## Approved assumptions
-- <any assumption the human accepted>
+- <assumption human accepted>
 
 ## Build plan
-<to be filled by /slicing, or inline steps for a tiny task>
+<filled by slicing, or inline steps for tiny task>
 ```
 
-Also write or update the three memory files (follow `references/memory-templates.md` caps strictly):
-- `.forge/plans/<slug>.md` (written above).
-- `.forge/decisions.md` — append project-wide or hard-to-reverse decisions as short numbered lines (`D-01`, `D-02`, continuing from existing numbers). Keep ≤20 active lines (merge related ones; drop superseded old text).
-- `.forge/project.md` — fill stack, run command, test command, env var NAMES (never secret values). Update `Already works` only with things already verified in the repo, not future promises. Omit `Terms` unless domain words were ambiguous.
-- `.forge/now.md` — overwrite with `Plan: .forge/plans/<slug>.md`, current slice count (or `0 of 1` for tiny task), `Status: braining done`, `Last done: braining context locked`, `Next step: run slicing` (or `run slices-forging` for a tiny task). Omit `## Blockers` when none.
+Also update memory files (templates & line caps in `references/memory-templates.md` — read that file when writing them):
+- `.forge/decisions.md` — add project-wide/hard-to-reverse choices as `D-01`, `D-02`... (≤20 active lines, merge duplicates, remove superseded text).
+- `.forge/project.md` — stack, run/test commands, env var NAMES (never values), verified `Already works` only, optional `Terms` ≤6 lines only if ambiguous.
+- `.forge/now.md` — `Plan: .forge/plans/<slug>.md`, `Slice: 0 of 1` (tiny) or current counts, `Status: braining done` (or `paused` if stopping), `Last done: braining context locked`, `Next step: ...`.
 
-Then present a ≤5-bullet plain-English summary and ask ONE confirmation card via the UI question tool:
-1. `Start building (Recommended)` — context is complete; go build it.
-2. `Save and stop for now` — keep `.forge/plans/<slug>.md` (and set `Status: paused` in `now.md` so a new chat can resume it cheaply).
-3. `Grill one more area` — free-text or follow-up picker to open any branch they feel was missed.
+Then show ≤5-bullet summary + ONE UI confirmation card:
+1. `Start building (Recommended)`
+2. `Save and stop for now` (keep `now.md` `Status: paused` so a fresh chat resumes cheaply)
+3. `Grill one more area`
 
-If the user passed `--plan-only` (or says they just want the plan), ALWAYS take **Save and stop for now** behavior: confirm the file path in `.forge/plans/<slug>.md` and end without building.
-
-On **Start building**:
-- Small task → invoke the **`slices-forging`** skill with this plan path.
-- Medium / multi-session task → invoke **`slicing`** (turns this into small verified steps inside the same file) and then **`slices-forging`**.
-
-To invoke another skill, use your Skill tool if your agent has one; otherwise read that skill's installed `SKILL.md` (in your skills folder) and follow its instructions. Never pause to re-ask decisions already recorded in Locked decisions.
+On **Start building**: small task → invoke **`slices-forging`**; medium/multi-session → invoke **`slicing`** then **`slices-forging`**. To invoke another skill, use your Skill tool if available; otherwise read its installed `SKILL.md` and follow it.

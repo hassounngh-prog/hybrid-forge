@@ -14,10 +14,9 @@ The human builds ideas with AI and may not be a senior developer. Shape every re
 
 ## 2. Route normal requests to hybrid-forge skills (invoke automatically)
 Do not wait for the human to remember slash commands. Load and follow the matching skill's `SKILL.md` when a request fits:
-- New idea, feature, or project -> **`braining`**. Exception: a HUGE, foggy ambition that cannot be specified in one session (many unknowns across months of work) -> **`do-miracle`** (map of decision tickets first, then hands off to `braining`). Exception: pure typo/doc fixes with zero ambiguity -> do it directly.
+- New idea, feature, project, or foggy ambition -> **`braining`**. It auto-picks Normal interview mode vs Miracle Map mode (decision-ticket map for huge unclear systems like an OS from scratch) and resumes active maps/plans on "continue". Exception: pure typo/doc fixes with zero ambiguity -> do it directly.
 - App bug, failing test, error message, "it doesn't work" -> **`hunting`**.
 - Implementing a settled plan or spec -> **`slicing`** (if not already chunked) then **`slices-forging`** (auto-delegates to **`swarming`** unless user passes `--solo` or says "build solo").
-- User says /do-miracle, "continue miracle", or brings an oversized unclear roadmap -> **`do-miracle`**.
 - User asks for parallel agents, multiple agents, a team, or says "swarm" -> **`swarming`** (`lite` = parallel scouts/reviewers with 1 writer; `medium` = 2–3 parallel named builders on disjoint files, default; `full` = many builders in git worktrees + merger).
 - "Review", "is this good?", finishing a feature before done -> **`weeding`**.
 - Commit, PR, "ship it" -> **`githubbing`**.

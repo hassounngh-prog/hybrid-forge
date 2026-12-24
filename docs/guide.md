@@ -12,7 +12,7 @@ After running `npx hybrid-forge`, your agent reads these commands from **your no
 - *"Ship it"* / *"open a PR"* → runs **`githubbing`** (commit + PR)
 - *"My root folder is a mess"* → runs **`tidying`** (`full` mode — but it also runs automatically on new projects and every finish)
 
-Slash commands still exist (`/braining`, `/do-miracle`, `/slicing`, `/slices-forging`, `/swarming`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
+Slash commands still exist (`/braining`, `/slicing`, `/slices-forging`, `/swarming`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
 
 ## 2. How `/braining` actually feels
 
@@ -65,14 +65,18 @@ Three modes:
 
 Your last explicitly chosen mode is saved in `.forge/project.md` (`Swarm default:`), so plain `/swarming` next time uses your preference. Live roster status goes into `.forge/now.md` and scratch notes into `.forge/tmp/swarm/` (gitignored — root stays clean). No pushes without your OK.
 
-## Do-Miracle — big foggy ambitions (`/do-miracle`)
+## Two modes inside `/braining` (it picks automatically)
 
-Use `/braining` for features you can pin down in one session. Use **`/do-miracle`** when you have a huge vision ("build a marketplace with plugins, payments, and AI agents") and don't even know enough yet to write a spec.
+You only ever call **`/braining`** — it decides which mode your idea needs before asking questions:
 
-- It creates a hidden **map** at `.forge/miracle/<slug>/map.md` (an index of decisions so far, fog of war not yet sharp enough to ticket, and out-of-scope items) plus **one ticket file per sharp question**.
-- Works **decision tickets, not code**: `research` tickets run as parallel named subagents writing notes files; `grilling` tickets interview you via `braining` UI pickers; `prototype` tickets build tiny throwaway demos in `.forge/tmp/prototypes/`; `task` tickets unlock things only you can do (like signing up for a sandbox API).
-- **One non-research ticket per session** so every session runs with a fresh brain; claims tickets (`Status: claimed`) before starting so parallel sessions never collide.
-- When the map is empty, it folds locked decisions into `.forge/decisions.md` and hands off to `/braining` → `/slicing` → `/slices-forging`.
+- **Normal mode** (default for small, clear, or big-but-known-route ideas like an invoicing SaaS): UI picker interview with recommended choices and "Explain it simply" → saves `.forge/plans/<feature>.md` → `slicing` → `slices-forging`.
+- **Miracle Map mode** (auto-selected for **huge, foggy, unfamiliar systems** where route is unknown — e.g. *"build an operating system from scratch"*, custom database engine, compiler, rover robotics): runs the `wayfinder` decision-ticket process saved in `.forge/miracle/<slug>/` (`map.md` index + `tickets/` files).
+  - 4 ticket types: `research` (named parallel subagents write notes into `.forge/miracle/`), `grilling` (braining UI cards — human decides), `prototype` (tiny throwaway demo in gitignored `.forge/tmp/prototypes/`), `task` (only manual setup needed to unblock a decision).
+  - **One non-research ticket per session** on a fresh context so each decision gets a sharp brain; claims tickets before working so parallel sessions never collide.
+  - `Not yet specified` = fuzzy fog not sharp enough to ticket yet; `Out of scope` = beyond destination, never comes back.
+  - When map is empty, locks decisions into `.forge/decisions.md` and switches into **Normal mode** (with an anti-loop rule) to write the build plan.
+
+Flags: `--miracle` forces Miracle Map mode; `--no-miracle` forces Normal interview mode; `--plan-only` saves plan without building. Mode instructions live in `skills/braining/references/miracle-mode.md` — only loaded into context when Miracle Map mode triggers.
 
 ## 4. Turning off Spotlight output style
 
