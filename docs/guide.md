@@ -12,7 +12,7 @@ After running `npx hybrid-forge`, your agent reads these commands from **your no
 - *"Ship it"* / *"open a PR"* → runs **`githubbing`** (commit + PR)
 - *"My root folder is a mess"* → runs **`tidying`** (`full` mode — but it also runs automatically on new projects and every finish)
 
-Slash commands still exist (`/braining`, `/slicing`, `/slices-forging`, `/swarming`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
+Slash commands still exist (`/braining`, `/do-miracle`, `/slicing`, `/slices-forging`, `/swarming`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
 
 ## 2. How `/braining` actually feels
 
@@ -64,6 +64,15 @@ Three modes:
 - `/swarming full` — maximum concurrency (**up to 5–6 builders**) in isolated **git worktrees** (separate folder copies on branches) merged into one integration branch, plus 3 parallel reviewers (~8–15x tokens, highest speed on big independent projects).
 
 Your last explicitly chosen mode is saved in `.forge/project.md` (`Swarm default:`), so plain `/swarming` next time uses your preference. Live roster status goes into `.forge/now.md` and scratch notes into `.forge/tmp/swarm/` (gitignored — root stays clean). No pushes without your OK.
+
+## Do-Miracle — big foggy ambitions (`/do-miracle`)
+
+Use `/braining` for features you can pin down in one session. Use **`/do-miracle`** when you have a huge vision ("build a marketplace with plugins, payments, and AI agents") and don't even know enough yet to write a spec.
+
+- It creates a hidden **map** at `.forge/miracle/<slug>/map.md` (an index of decisions so far, fog of war not yet sharp enough to ticket, and out-of-scope items) plus **one ticket file per sharp question**.
+- Works **decision tickets, not code**: `research` tickets run as parallel named subagents writing notes files; `grilling` tickets interview you via `braining` UI pickers; `prototype` tickets build tiny throwaway demos in `.forge/tmp/prototypes/`; `task` tickets unlock things only you can do (like signing up for a sandbox API).
+- **One non-research ticket per session** so every session runs with a fresh brain; claims tickets (`Status: claimed`) before starting so parallel sessions never collide.
+- When the map is empty, it folds locked decisions into `.forge/decisions.md` and hands off to `/braining` → `/slicing` → `/slices-forging`.
 
 ## 4. Turning off Spotlight output style
 

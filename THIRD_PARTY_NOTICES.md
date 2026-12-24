@@ -6,7 +6,7 @@ Full MIT license terms are reproduced for each source below as required by MIT.
 
 ## 1. Matt Pocock — `mattpocock/skills`
 Source: https://github.com/mattpocock/skills
-Inspired: grilling (design tree, frontier rounds, facts vs decisions), to-spec, to-tickets, tdd, diagnosing-bugs, code-review, pr, retro.
+Inspired: grilling (design tree, frontier rounds, facts vs decisions), wayfinder (map of decision tickets, fog of war, one-ticket-per-session — remixed as `do-miracle`), to-spec, to-tickets, tdd, diagnosing-bugs, code-review, pr, retro.
 ```
 MIT License
 

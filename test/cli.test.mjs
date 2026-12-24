@@ -22,8 +22,8 @@ function rmTmp(dir) {
 
 test('listSkillNames finds all 9 expected skills', () => {
   const names = listSkillNames();
-  assert.equal(names.length, 10);
-  for (const expected of ['braining', 'slicing', 'slices-forging', 'hunting', 'weeding', 'sharpening', 'githubbing', 'tidying', 'spotlight', 'swarming']) {
+  assert.equal(names.length, 11);
+  for (const expected of ['braining', 'slicing', 'slices-forging', 'hunting', 'weeding', 'sharpening', 'githubbing', 'tidying', 'spotlight', 'swarming', 'do-miracle']) {
     assert.ok(names.includes(expected), `missing ${expected}`);
   }
 });

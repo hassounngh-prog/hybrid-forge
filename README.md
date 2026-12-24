@@ -83,13 +83,14 @@ Pick one, several, or all of them in the interactive picker:
 
 ---
 
-## Your 10 skills (you mostly only ever touch one)
+## Your 11 skills (you mostly only ever touch one)
 
 You can type slash commands, **or just talk in normal words** — Spotlight's routing rules automatically load the right skill for what you say.
 
 | Skill | What it does | How you reach it |
 |---|---|---|
 | **`/braining`** | **Front door / context phase.** Researches facts itself, maps a decision tree, and asks you questions in **UI pickers**: recommended choice highlighted, plain-English option explanations, free-text custom input, and an **"Explain it simply"** option that gives a 30-second plain example and re-shows the picker. Ends when nothing is silently assumed. Saves locked context to `.forge/` and starts building. | Type `/braining` + your idea, or just *"I want to build..."* |
+| **`/do-miracle`** | For **huge, foggy ambitions too big for one session**: charts a map of **decision tickets** (research / prototype / grilling / task) in `.forge/miracle/` and clears "fog of war" step by step — **producing decisions, not code**. Runs parallel named research agents, 1 non-research ticket per fresh session, then hands locked decisions to `braining`. | `/do-miracle` or auto-suggested by `braining` on giant foggy ideas |
 | **`/slicing`** | Slices a confirmed plan into 3–8 vertical slices (each ends in something working + a concrete `Verify:` check), saved inside the plan in `.forge/plans/`. | Auto after big braining sessions, or `/slicing` |
 | **`/slices-forging`** | Builds slice by slice: minimal code ladder, surgical diffs, test-first on non-trivial logic, real checks on UI, **local checkpoint commits per green slice**. Never re-asks locked decisions or nags you to continue. | Auto after plan approval, or `/slices-forging` |
 | **`/hunting`** | Bug hunting: gets one command that reproduces the bug *before* editing code, fixes root cause once in shared code, adds a regression test. Stops and asks one smart diagnostic question if stuck 3 turns in a row. | Say *"it's broken"* or paste an error, or `/hunting` |
@@ -125,6 +126,7 @@ your-project/
     ├── now.md            # live position card (≤35 lines — current step + next step)
     ├── project.md        # project facts: stack, run/test commands, what works (≤40 lines)
     ├── decisions.md      # locked decisions D-01.. + rejected list (≤20 active)
+    ├── miracle/          # do-miracle maps: <slug>/map.md + tickets/NN.md + research/ notes
     ├── plans/            # braining context + sliced build plans
     └── tmp/              # gitignored scratch (screenshots, repro scripts)
 ```

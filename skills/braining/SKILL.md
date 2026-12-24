@@ -26,6 +26,9 @@ Before exploring or asking anything, check for tiny memory files inside `.forge/
 2. If `.forge/now.md` shows an unfinished plan (`Status:` is not `idle` and `Slice` is incomplete) and the human brings a **different** new idea: ask ONE UI question card whether to **Resume the active feature (Recommended)** or **Park it and start this new idea** (parking updates `now.md` with a short `Resume note:` line so nothing is lost). Never silently abandon an unfinished build.
 3. Use these three files' exact templates and hard line caps from `references/memory-templates.md` in this skill's folder (read it when writing memory files).
 
+## 0.5 Fog check (tiny scope gate, one look)
+If the request is a **huge, foggy, multi-month ambition** where you can't even state the first 3 feature questions precisely (not just "big feature"), offer ONE UI card: `Chart a do-miracle map first (Recommended)` vs `Grill a single feature with braining`. If fog is light or normal feature-sized, skip this entirely and run normal braining.
+
 ## Preserved logic (the engine)
 
 1. **Design tree.** Every decision branches into the smaller decisions that depend on it. Sketch this tree privately before your first round.
