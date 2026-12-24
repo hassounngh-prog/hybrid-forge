@@ -6,15 +6,15 @@ A practical walkthrough for building ideas with AI without feeling like you need
 
 After running `npx hybrid-forge`, your agent reads these commands from **your normal English**:
 
-- *"I want to build a small app that..."* → starts **`grilling`** (context phase)
+- *"I want to build a small app that..."* → starts **`braining`** (context phase)
 - *"It crashes when I click save"* / pasting an error → starts **`hunting`** (bug phase)
 - *"Review my code"* or finishing a feature → runs **`weeding`** (clean-up gate, auto)
-- *"Ship it"* / *"open a PR"* → runs **`wrapping`** (commit + PR)
+- *"Ship it"* / *"open a PR"* → runs **`githubbing`** (commit + PR)
 - *"My root folder is a mess"* → runs **`tidying`** (`full` mode — but it also runs automatically on new projects and every finish)
 
-Slash commands still exist (`/grilling`, `/chopping`, `/hammering`, `/hunting`, `/weeding`, `/sharpening`, `/wrapping`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
+Slash commands still exist (`/braining`, `/slicing`, `/slices-forging`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
 
-## 2. How `/grilling` actually feels
+## 2. How `/braining` actually feels
 
 The goal is simple: **answer questions once, at the beginning, so the build runs uninterrupted.**
 
@@ -44,9 +44,9 @@ When there are no more unsettled decisions on its map, it writes a clean summary
 
 ### Scenario B — A bigger product idea (multi-session)
 1. Say: *"I want to build a client portal where freelancers send invoices and clients approve them."*
-2. Do the grilling rounds (click through cards, use **Explain it simply** freely).
+2. Do the braining rounds (click through cards, use **Explain it simply** freely).
 3. It saves everything into `.forge/plans/` and chops 4–6 slices.
-4. When your chat window gets full or you want to start fresh tomorrow, open a new chat in the same repo and say: *"Continue hammering the plan in .forge/plans"*. Because decisions are on disk in Locked decisions, it won't re-ask you anything.
+4. When your chat window gets full or you want to start fresh tomorrow, open a new chat in the same repo and say: *"Continue building the plan in .forge/plans"*. Because decisions are on disk in Locked decisions, it won't re-ask you anything.
 
 ### Scenario C — An existing repo that's already messy
 Say: *"Tidy this whole repo's structure"* (explicit `full` mode) or just *"Fix the login bug"* (normal flow, where tidying runs in safe `auto` mode and only cleans up what this session touches).
@@ -63,11 +63,11 @@ Even then, **clean-root rules and safety rules stay on** — you get normal pros
 **Will it overwrite my existing `CLAUDE.md` or `AGENTS.md`?**
 No. It adds a marked block between `<!-- hybrid-forge:spotlight:start -->` and `<!-- hybrid-forge:spotlight:end -->`. Uninstall removes only that block and deletes the file only if nothing else was in it.
 
-**I already have Matt Pocock's `grilling` installed. What happens?**
-Our installer detects folders it doesn't own, moves them to `<skills-folder>/.hybrid-forge-backup/<name>` (for example `.claude/skills/.hybrid-forge-backup/grilling`), and tells you where they went. Nothing is deleted or half-overwritten.
+**I already have Matt Pocock's `grilling` installed. Will it clash with `/braining`?**
+No — the names are different, so his `grilling` stays untouched alongside `braining`. The installer only backs up folders that share one of OUR names and were not installed by hybrid-forge (moving them to `<skills-folder>/.hybrid-forge-backup/<name>` with the exact path reported). Nothing is deleted or half-overwritten.
 
 **Does it replace my team's repo rules?**
 Use `--project` only on projects you personally own, or run global installs (`npx hybrid-forge` with default global scope) which put skills in your home folder and rules in your personal user config files (`~/.claude/CLAUDE.md` etc.) without touching any project's git history.
 
 **Does it run tests?**
-Yes — `hammering` runs tests as it builds, and `weeding` runs the project's tests/typecheck/build before calling anything done. It detects your stack and uses the scripts in `package.json` / project config rather than assuming one framework.
+Yes — `slices-forging` runs tests as it builds, and `weeding` runs the project's tests/typecheck/build before calling anything done. It detects your stack and uses the scripts in `package.json` / project config rather than assuming one framework.

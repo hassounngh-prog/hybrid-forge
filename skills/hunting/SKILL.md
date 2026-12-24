@@ -31,7 +31,7 @@ Get ONE command that already fails on THIS exact bug and takes as little time as
 ### 3. Fix root cause once, surgically
 - **Grep every caller** of the function/component you're about to edit (`grep`/`rg` across src, tests, scripts, config). Know what your edit touches before you touch it.
 - Fix the bug **at the root cause in shared code**, not by patching symptoms at one call site while other callers stay broken.
-- Match the minimal-change ladder from `hammering`: smallest complete diff, preserve existing error handling and validation when merging or moving code, touch only what traces to the bug.
+- Match the minimal-change ladder from `slices-forging`: smallest complete diff, preserve existing error handling and validation when merging or moving code, touch only what traces to the bug.
 - Never cut validation, security checks, or data-loss protection to make a test pass.
 
 ### 4. Lock it with a regression test

@@ -1,6 +1,6 @@
 # hybrid-forge
 
-**Top skills, forged into one workflow.** One npm command installs a complete AI coding workflow into the agent(s) you pick — with clickable context grilling, minimal tested code, automatic clean roots, and plain-English output for ADHD brains.
+**Top skills, forged into one workflow.** One npm command installs a complete AI coding workflow into the agent(s) you pick — with clickable context braining, minimal tested code, automatic clean roots, and plain-English output for ADHD brains.
 
 Built by combining the strongest parts of four great skill packs — and removing the parts that make non-senior builders do all the driving:
 
@@ -89,19 +89,19 @@ You can type slash commands, **or just talk in normal words** — Spotlight's ro
 
 | Skill | What it does | How you reach it |
 |---|---|---|
-| **`/grilling`** | **Front door / context phase.** Researches facts itself, maps a decision tree, and asks you questions in **UI pickers**: recommended choice highlighted, plain-English option explanations, free-text custom input, and an **"Explain it simply"** option that gives a 30-second plain example and re-shows the picker. Ends when nothing is silently assumed. Saves locked context to `.forge/` and starts building. | Type `/grilling` + your idea, or just *"I want to build..."* |
-| **`/chopping`** | Chops a confirmed plan into 3–8 vertical slices (each ends in something working + a concrete `Verify:` check), saved inside the plan in `.forge/plans/`. | Auto after big grilling sessions, or `/chopping` |
-| **`/hammering`** | Builds slice by slice: minimal code ladder, surgical diffs, test-first on non-trivial logic, real checks on UI, **local checkpoint commits per green slice**. Never re-asks locked decisions or nags you to continue. | Auto after plan approval, or `/hammering` |
+| **`/braining`** | **Front door / context phase.** Researches facts itself, maps a decision tree, and asks you questions in **UI pickers**: recommended choice highlighted, plain-English option explanations, free-text custom input, and an **"Explain it simply"** option that gives a 30-second plain example and re-shows the picker. Ends when nothing is silently assumed. Saves locked context to `.forge/` and starts building. | Type `/braining` + your idea, or just *"I want to build..."* |
+| **`/slicing`** | Slices a confirmed plan into 3–8 vertical slices (each ends in something working + a concrete `Verify:` check), saved inside the plan in `.forge/plans/`. | Auto after big braining sessions, or `/slicing` |
+| **`/slices-forging`** | Builds slice by slice: minimal code ladder, surgical diffs, test-first on non-trivial logic, real checks on UI, **local checkpoint commits per green slice**. Never re-asks locked decisions or nags you to continue. | Auto after plan approval, or `/slices-forging` |
 | **`/hunting`** | Bug hunting: gets one command that reproduces the bug *before* editing code, fixes root cause once in shared code, adds a regression test. Stops and asks one smart diagnostic question if stuck 3 turns in a row. | Say *"it's broken"* or paste an error, or `/hunting` |
 | **`/weeding`** | Pulls weeds: reviews diff against the locked plan and against bloat/dead code, runs `tidying` automatically, fixes clear-cut weeds itself, only asks you on real trade-offs. | Auto before done, or `/weeding` |
-| **`/sharpening`** | Sharpens the blade after a rough session: turns mistakes into lint/`.gitignore` checks or ≤3 short rules inside a deduplicated managed block in `AGENTS.md`/`CLAUDE.md`. | Auto after hard bugs and in `/wrapping`, or `/sharpening` |
-| **`/wrapping`** | Wraps up: clean local commits (on a feature branch when remote exists), asks once before pushing/opening a PR, writes a short visual PR body with real before/after proof and plain-English risk ("Easy to undo? Yes/No"). | Type `/wrapping` or *"ship it"* |
+| **`/sharpening`** | Sharpens the blade after a rough session: turns mistakes into lint/`.gitignore` checks or ≤3 short rules inside a deduplicated managed block in `AGENTS.md`/`CLAUDE.md`. | Auto after hard bugs and in `/githubbing`, or `/sharpening` |
+| **`/githubbing`** | Wraps up: clean local commits (on a feature branch when remote exists), asks once before pushing/opening a PR, writes a short visual PR body with real before/after proof and plain-English risk ("Easy to undo? Yes/No"). | Type `/githubbing` or *"ship it"* |
 | **`/tidying`** | Root & folder hygiene. Uses a deterministic scanner (`scripts/root-sweep.mjs`) + safe `git mv` + import fixes + post-move test verification. | **Automatic** on new scaffolds and inside `/weeding`; `/tidying` for deep cleans |
 | **`/spotlight`** | Manual session switch for the output brain (`on`, `off`, `status`). Clean-root and safety rules always stay on. | `/spotlight off` or `/spotlight on` |
 
 ### What a typical build looks like
 
-1. You type `/grilling I want a habit tracker that works offline on my phone`.
+1. You type `/braining I want a habit tracker that works offline on my phone`.
 2. Agent checks facts, then pops up 4 clickable question cards at a time with recommendations — click your choices (or type custom answers, or click **Explain it simply** on any confusing technical question).
 3. It summarizes what it heard and shows **Start building (Recommended)**. Click it.
 4. It chops steps, hammers slice by slice with tests and local saves, tidies the root, weeds bloat, and comes back with: **what works now + exact command to try it**.
@@ -121,7 +121,7 @@ your-project/
 ├── src/                  # code grouped by job (invoices/, clients/), not random copies
 ├── tests/                # or colocated tests — one convention
 └── .forge/               # the only hidden home for workflow state
-    ├── plans/            # grilling context + chopped build plans
+    ├── plans/            # braining context + sliced build plans
     └── tmp/              # gitignored scratch (screenshots, repro scripts)
 ```
 
@@ -135,7 +135,7 @@ Root hygiene has **three layers**, so it holds even in long sessions:
 ## Safe to run on your machine
 
 - **Never destroys your `CLAUDE.md` or `AGENTS.md`:** Spotlight and Sharpened rules live between HTML comment markers. Reinstalling updates only that block; everything you wrote outside it stays byte-for-byte intact.
-- **Never mixes with other people's skills:** if you already have Matt Pocock's `grilling` installed, hybrid-forge moves it to `<skills-dir>/.hybrid-forge-backup/` before installing its own `grilling` and tells you the exact backup path.
+- **Never mixes with other people's skills:** if a skill folder with one of our names already exists and was not installed by hybrid-forge, it is moved to `<skills-dir>/.hybrid-forge-backup/` first, and you get the exact backup path. (Matt Pocock's own `grilling` is a different name, so it stays untouched alongside `braining`.)
 - **Never pushes to GitHub without asking** and never commits `.env` or `.forge/tmp/`. Local slice commits are automatic so you can undo any step.
 - **Uninstall removes only what it owns:** folders carrying hybrid-forge's `.hybrid-forge-owned.json` marker and its marked rule blocks, then prunes folders that became completely empty.
 

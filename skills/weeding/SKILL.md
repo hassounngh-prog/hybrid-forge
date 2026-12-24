@@ -4,7 +4,7 @@ description: >
   Pulls weeds out of the code and root folder before "done": checks the diff against the
   locked plan and against clean, lean engineering, pulls root clutter via tidying, runs
   tests/typecheck, and automatically fixes safe findings it introduced. Use automatically
-  at the end of hammering/hunting, when the user says /weeding, "review this", "is this
+  at the end of slices-forging/hunting, when the user says /weeding, "review this", "is this
   good?", or before opening a PR.
 license: MIT
 ---
@@ -56,4 +56,4 @@ Reply format (short, scannable, zero preamble):
 1. **Weeds pulled:** what you cleaned/fixed (max 5 bullets, grouped).
 2. **Left for later / skipped:** what you deliberately left alone and why (1 line per item, plus `Not checked:` anything you couldn't run).
 3. **Checks:** exact command(s) run and pass/fail counts.
-4. **Next:** one concrete action for the human (e.g. `Next: open http://localhost:3000/invoices and download one PDF — or type /wrapping to prepare the commit.`).
+4. **Next:** one concrete action for the human (e.g. `Next: open http://localhost:3000/invoices and download one PDF — or type /githubbing to prepare the commit.`).

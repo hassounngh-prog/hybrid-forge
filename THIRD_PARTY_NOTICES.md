@@ -93,7 +93,7 @@ SOFTWARE.
 
 ## 5. `show-me` — Dex Horthy / HumanLayer (via Matt Pocock's `pr` skill)
 Source: https://github.com/humanlayer/skills
-Inspired: concise visual-first PR summaries and small-context diagrams (remixed in `wrapping`).
+Inspired: concise visual-first PR summaries and small-context diagrams (remixed in `githubbing`).
 ```
 MIT License
 

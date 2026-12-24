@@ -16,7 +16,7 @@ A clean root tells anyone (human or AI) what this project is in five seconds. Yo
 
 ## Modes (how you were called decides your reach)
 
-1. **`auto` mode (called from `weeding`, `hammering`, `grilling`, or plain build flow — the default):**
+1. **`auto` mode (called from `weeding`, `slices-forging`, `braining`, or plain build flow — the default):**
    - Reach: root clutter from this session + files this session created/modified + `.gitignore` gaps + root-level violations from the always-on rules. On a **brand-new project scaffold**, set up the complete clean root from the start (see `references/layouts.md`).
    - Never move or reorganize pre-existing legacy folders you didn't touch in this session. If bigger pre-existing mess exists, mention it in ONE line at the end (`Separately: src/ has older folders we could tidy — say "tidy everything" if you want that.`) and never derail the build.
 2. **`full` mode (ONLY when the human explicitly asks to tidy the repo / runs `/tidying` without other instructions):**

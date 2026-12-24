@@ -100,7 +100,7 @@ function printResult(action, result) {
     for (const b of result.backups) {
       console.log(`Backed up existing non-hybrid skill "${b.skill}" to ${b.backupPath}`);
     }
-    console.log('\nNext: start a NEW chat in your agent and type /grilling with any idea (or just say what you want to build).');
+    console.log('\nNext: start a NEW chat in your agent and type /braining with any idea (or just say what you want to build).');
   } else {
     console.log(`\nRemoved ${result.removedSkillDirs.length} skill folder(s) and cleaned ${result.cleanedRuleFiles.length} rules file(s).`);
     console.log('Any pre-existing skills backed up earlier remain in .hybrid-forge-backup folders.');

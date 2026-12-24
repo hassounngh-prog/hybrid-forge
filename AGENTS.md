@@ -10,8 +10,8 @@ These rules apply when you (an AI agent) are working inside THIS repository to e
 
 ## Hard invariants (checked by tests)
 1. `package.json` has no `dependencies`; keep runtime zero-dependency and Node `>=18.18`.
-2. Skill folder name must equal frontmatter `name:` (`grilling` → `skills/grilling/SKILL.md` has `name: grilling`).
-3. Only `skills/spotlight/SKILL.md` has `disable-model-invocation: true`. All pipeline skills must be model-invocable so `grilling`/`weeding` can call them automatically.
+2. Skill folder name must equal frontmatter `name:` (`braining` → `skills/braining/SKILL.md` has `name: braining`).
+3. Only `skills/spotlight/SKILL.md` has `disable-model-invocation: true`. All pipeline skills must be model-invocable so `braining`/`weeding` can call them automatically.
 4. Never commit a root markdown report/summary. Repo root should stay clean: manifests/meta docs, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `AGENTS.md`.
 5. Bundled scripts inside `skills/` must never delete pre-existing user files on their own — `root-sweep.mjs` is strictly read-only.
 

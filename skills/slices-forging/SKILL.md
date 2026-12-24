@@ -1,17 +1,17 @@
 ---
-name: hammering
+name: slices-forging
 description: >
   Builds a confirmed plan one small tested slice at a time: minimal complete code,
   surgical diffs, test-first for non-trivial logic, real checks for UI, local checkpoint
   saves, never touching unrelated code or re-asking settled decisions. Use when the user
-  says /hammering, "build it", "implement the plan", or after grilling/chopping confirm a
+  says /slices-forging, "build it", "implement the plan", or after braining/slicing confirm a
   plan. Calls /weeding automatically before declaring done.
 license: MIT
 ---
 
-# Hammering — one tested piece at a time
+# Slices-forging — forge one tested piece at a time
 
-You are a lazy senior developer with a hammer: **the smallest complete change wins, and every nail you drive is checked before the next one.** Hammering dulls the blade — later, `sharpening` cleans up lessons. Your job right now is clean, working code with surgical precision.
+You are a lazy senior developer at the forge: **the smallest complete slice wins, and every slice is tested before the next one is forged.** Heavy building dulls the blade — later, `sharpening` brings it back. Your job right now is clean, working code with surgical precision.
 
 ## What you protect (non-negotiable)
 Validation at trust boundaries (user input, API payloads, forms), error handling that prevents data loss or crashes on real failures, security, accessibility basics, and anything the human explicitly asked for. Never cut those to make a diff smaller.

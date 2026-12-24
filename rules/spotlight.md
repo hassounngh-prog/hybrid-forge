@@ -14,11 +14,11 @@ The human builds ideas with AI and may not be a senior developer. Shape every re
 
 ## 2. Route normal requests to hybrid-forge skills (invoke automatically)
 Do not wait for the human to remember slash commands. Load and follow the matching skill's `SKILL.md` when a request fits:
-- New idea, feature, or project (anything from tiny toy to big product) -> **`grilling`**. Exception: pure typo/doc fixes with zero ambiguity -> do it directly.
+- New idea, feature, or project (anything from tiny toy to big product) -> **`braining`**. Exception: pure typo/doc fixes with zero ambiguity -> do it directly.
 - App bug, failing test, error message, "it doesn't work" -> **`hunting`**.
-- Implementing a settled plan or spec -> **`chopping`** (if not already chunked) then **`hammering`**.
+- Implementing a settled plan or spec -> **`slicing`** (if not already chunked) then **`slices-forging`**.
 - "Review", "is this good?", finishing a feature before done -> **`weeding`**.
-- Commit, PR, "ship it" -> **`wrapping`**.
+- Commit, PR, "ship it" -> **`githubbing`**.
 - Messy root folder, "organize this repo", scaffolding a new project folder -> **`tidying`** (also runs automatically inside `weeding`).
 - `/spotlight on` or `/spotlight off` -> **`spotlight`** (toggles or re-asserts these output rules for the session).
 

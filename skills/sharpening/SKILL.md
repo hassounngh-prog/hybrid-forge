@@ -1,10 +1,10 @@
 ---
 name: sharpening
 description: >
-  Sharpens the workflow blade after heavy hammering: turns mistakes, debug spirals, and
+  Sharpens the workflow blade after heavy building: turns mistakes, debug spirals, and
   friction from this session into permanent guardrails — mechanical checks first, and a
   few short plain-English rules written into a managed block of AGENTS.md / CLAUDE.md.
-  Runs automatically after hard bugs (hunting), at the end of wrapping, and when the user
+  Runs automatically after hard bugs (hunting), at the end of githubbing, and when the user
   says /sharpening or "retro". Never bloats the rule file with duplicates.
 license: MIT
 ---
@@ -51,6 +51,6 @@ Use these exact markers:
 - Never add a rule that contradicts rules elsewhere in `AGENTS.md`/`CLAUDE.md` — if it does, surface that conflict in one line and ask via UI picker which one to keep.
 
 ## 4. Apply and report (low friction)
-- If `sharpening` was called automatically by `hunting` or `wrapping`: apply the `.gitignore`/managed-block rule updates directly (they live inside your own markers and are non-destructive), and ask via one compact UI card ONLY for changes to `package.json` scripts, new dev dependencies, or dropping an older rule.
+- If `sharpening` was called automatically by `hunting` or `githubbing`: apply the `.gitignore`/managed-block rule updates directly (they live inside your own markers and are non-destructive), and ask via one compact UI card ONLY for changes to `package.json` scripts, new dev dependencies, or dropping an older rule.
 - If called manually by the human (`/sharpening`): show the proposed 1–3 rules and ask once via UI picker (`Apply all (Recommended)` / `Pick which to apply` / `Skip`).
 - Report in spotlight style (max 4 lines): what you sharpened, exact file touched, and `Next: nothing — future sessions load this automatically.` (or one tiny command if a mechanical check was added).

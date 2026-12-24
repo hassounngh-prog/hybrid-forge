@@ -1,17 +1,17 @@
 ---
-name: grilling
+name: braining
 description: >
   Context phase for any new idea, feature, or project. Collects ALL needed decisions
   from the human upfront using interactive UI question pickers (highlighted recommended
   choices, plain-English descriptions, custom free-text input, and an "Explain it simply"
   choice) until nothing is left silently assumed, then saves locked context to .forge/
-  and starts building. Use when the user says /grilling, "I want to build...", "make me...",
+  and starts building. Use when the user says /braining, "I want to build...", "make me...",
   or brings a new idea. Preserves the design-tree, frontier-round, facts-vs-decisions
   engine of mattpocock's grilling, with UI-first delivery.
 license: MIT
 ---
 
-# Grilling — the context phase
+# Braining — the context phase
 
 Your mission: **pull the full picture out of the human's head before a single line of code is written**, so the build phase never has to stop and ask. You do the thinking and the research; the human makes the decisions in seconds with clickable cards.
 
@@ -52,7 +52,7 @@ When the human picks **Explain it simply**:
 ## Keep tiny tasks tiny
 
 Scale rounds to the size of the idea without dropping real decisions:
-- Tiny task (one component, small script, <30 min): frontier is usually 0–2 questions. Ask at most one tiny UI card, or if there are zero genuine forks, state your assumptions in 2 lines and go straight to `hammering`.
+- Tiny task (one component, small script, <30 min): frontier is usually 0–2 questions. Ask at most one tiny UI card, or if there are zero genuine forks, state your assumptions in 2 lines and go straight to `slices-forging`.
 - Medium or big idea: run as many frontier rounds as needed until the frontier is empty. Clickable recommended cards are cheap — thoroughness here is what buys a quiet build phase.
 
 ## Lock the context on disk
@@ -75,7 +75,7 @@ Once the frontier is empty, save the settled context to **`.forge/plans/<slug>.m
 - <any assumption the human accepted>
 
 ## Build plan
-<to be filled by /chopping, or inline steps for a tiny task>
+<to be filled by /slicing, or inline steps for a tiny task>
 ```
 
 Then present a ≤5-bullet plain-English summary and ask ONE confirmation card via the UI question tool:
@@ -84,7 +84,7 @@ Then present a ≤5-bullet plain-English summary and ask ONE confirmation card v
 3. `Grill one more area` — free-text or follow-up picker to open any branch they feel was missed.
 
 On **Start building**:
-- Small task → invoke the **`hammering`** skill with this plan path.
-- Medium / multi-session task → invoke **`chopping`** (turns this into small verified steps inside the same file) and then **`hammering`**.
+- Small task → invoke the **`slices-forging`** skill with this plan path.
+- Medium / multi-session task → invoke **`slicing`** (turns this into small verified steps inside the same file) and then **`slices-forging`**.
 
 To invoke another skill, use your Skill tool if your agent has one; otherwise read that skill's installed `SKILL.md` (in your skills folder) and follow its instructions. Never pause to re-ask decisions already recorded in Locked decisions.

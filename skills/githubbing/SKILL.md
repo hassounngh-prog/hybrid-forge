@@ -1,14 +1,14 @@
 ---
-name: wrapping
+name: githubbing
 description: >
   Wraps finished work up for review or shipping: verifies tests and clean root, commits
   cleanly on a proper branch, and (only with permission via UI picker) pushes and opens a
   clear PR with before/after proof and plain-English risk notes. Use when the user says
-  /wrapping, "ship it", "commit this", or "open a PR". Never pushes without asking.
+  /githubbing, "ship it", "commit this", or "open a PR". Never pushes without asking.
 license: MIT
 ---
 
-# Wrapping — wrap it up neatly with a bow
+# Githubbing — ship it cleanly
 
 The work is built and tested. Wrap it so a human (or teammate) understands it in one read, with proof it works and a clear risk picture. Built from Matt Pocock's `pr` (itself inspired by Dex Horthy's `show-me`) adapted to plain English and non-senior builders.
 
@@ -18,7 +18,7 @@ The work is built and tested. Wrap it so a human (or teammate) understands it in
 
 ## 1. Check state first
 Run read-only checks: `git status`, `git branch --show-current`, `git log -n 5 --oneline` (check if a remote exists via `git remote -v`).
-- If `weeding` has NOT just run on the latest changes, invoke **`weeding`** first so tests, typecheck, and the root sweep pass cleanly before wrapping.
+- If `weeding` has NOT just run on the latest changes, invoke **`weeding`** first so tests, typecheck, and the root sweep pass cleanly before githubbing.
 - Check for uncommitted changes that belong to this work.
 
 ## 2. Commit cleanly

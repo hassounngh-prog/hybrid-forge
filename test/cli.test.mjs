@@ -23,7 +23,7 @@ function rmTmp(dir) {
 test('listSkillNames finds all 9 expected skills', () => {
   const names = listSkillNames();
   assert.equal(names.length, 9);
-  for (const expected of ['grilling', 'chopping', 'hammering', 'hunting', 'weeding', 'sharpening', 'wrapping', 'tidying', 'spotlight']) {
+  for (const expected of ['braining', 'slicing', 'slices-forging', 'hunting', 'weeding', 'sharpening', 'githubbing', 'tidying', 'spotlight']) {
     assert.ok(names.includes(expected), `missing ${expected}`);
   }
 });
@@ -41,7 +41,7 @@ test('global install copies all skills, writes spotlight, and is idempotent', ()
   try {
     const r1 = install({ agentIds: ['claude-code', 'codex'], scope: 'global', homeDir: home });
     assert.equal(r1.skillsDirs.length, 2);
-    assert.ok(fs.existsSync(path.join(home, '.claude/skills/grilling/SKILL.md')));
+    assert.ok(fs.existsSync(path.join(home, '.claude/skills/braining/SKILL.md')));
     assert.ok(fs.existsSync(path.join(home, '.codex/skills/tidying/scripts/root-sweep.mjs')));
 
     const claudeMd = path.join(home, '.claude/CLAUDE.md');
@@ -62,14 +62,18 @@ test('global install copies all skills, writes spotlight, and is idempotent', ()
 test('existing non-hybrid skill folder is backed up, not merged or lost', () => {
   const home = makeTmp();
   try {
-    const foreignDir = path.join(home, '.claude/skills/grilling');
+    const foreignDir = path.join(home, '.claude/skills/braining');
     fs.mkdirSync(foreignDir, { recursive: true });
     fs.writeFileSync(path.join(foreignDir, 'SKILL.md'), 'ORIGINAL THIRD PARTY');
     fs.writeFileSync(path.join(foreignDir, 'EXTRA.md'), 'stale extra file');
 
+    const mattGrilling = path.join(home, '.claude/skills/grilling');
+    fs.mkdirSync(mattGrilling, { recursive: true });
+    fs.writeFileSync(path.join(mattGrilling, 'SKILL.md'), 'MATTS ORIGINAL GRILLING');
     const result = install({ agentIds: ['claude-code'], scope: 'global', homeDir: home });
     assert.equal(result.backups.length, 1);
-    assert.ok(fs.existsSync(path.join(home, '.claude/skills/.hybrid-forge-backup/grilling/EXTRA.md')));
+    assert.equal(fs.readFileSync(path.join(mattGrilling, 'SKILL.md'), 'utf8'), 'MATTS ORIGINAL GRILLING');
+    assert.ok(fs.existsSync(path.join(home, '.claude/skills/.hybrid-forge-backup/braining/EXTRA.md')));
     const newText = fs.readFileSync(path.join(foreignDir, 'SKILL.md'), 'utf8');
     assert.notEqual(newText, 'ORIGINAL THIRD PARTY');
     assert.ok(!fs.existsSync(path.join(foreignDir, 'EXTRA.md')), 'stale foreign files leaked into hybrid skill');
@@ -98,7 +102,7 @@ test('project install for multiple agents sharing AGENTS.md writes spotlight onc
     const cleaned = fs.readFileSync(agentsFile, 'utf8');
     assert.ok(!cleaned.includes(START_MARKER));
     assert.ok(cleaned.includes('My project notes'));
-    assert.ok(!fs.existsSync(path.join(project, '.agents/skills/grilling')));
+    assert.ok(!fs.existsSync(path.join(project, '.agents/skills/braining')));
   } finally {
     rmTmp(project);
   }

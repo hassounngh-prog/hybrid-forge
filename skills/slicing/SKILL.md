@@ -1,17 +1,17 @@
 ---
-name: chopping
+name: slicing
 description: >
-  Chops a confirmed plan, spec, or conversation into 3-8 small vertical slices
+  Slices a confirmed plan, spec, or conversation into 3-8 small vertical slices
   (steps), each producing a working, testable piece and declaring its own verification
-  check, saved into .forge/plans/. Use after grilling confirms context, when a task is
-  too big for one context window, or when the user says /chopping or "break this into
+  check, saved into .forge/plans/. Use after braining confirms context, when a task is
+  too big for one context window, or when the user says /slicing or "break this into
   steps". Skips ceremony for tiny tasks.
 license: MIT
 ---
 
-# Chopping — cut big work into small, testable pieces
+# Slicing — cut big work into small, testable pieces
 
-Take the confirmed context from `grilling` (or the current conversation / spec) and chop it into slices that can be built one at a time without the AI losing the plot.
+Take the confirmed context from `braining` (or the current conversation / spec) and slice it into pieces that can be built one at a time without the AI losing the plot.
 
 **Quality engines inside:** Matt Pocock's spec synthesis and tracer-bullet slicing (each slice cuts through the stack to deliver a visible piece of value, not a horizontal layer of "all models" then "all APIs"), with Ponytail's minimalism and Karpathy's verifiable goals. Heavy ceremony (issue trackers, GitHub labels, ticket graphs) is removed.
 
@@ -43,4 +43,4 @@ Rules for `Depends on`: if all slices are sequential and must be built in order,
 
 ## Handoff
 
-After writing the plan, show it to the human as a compact checklist (`1. ... → verify: ...`) in plain English. If the human just confirmed `grilling`'s "Start building" card or asked you to build, **proceed directly to the `hammering` skill** without asking another question. If invoked standalone (`/chopping`) without a build request, end with `Next: type /hammering or say "build it" to start Slice 1.`
+After writing the plan, show it to the human as a compact checklist (`1. ... → verify: ...`) in plain English. If the human just confirmed `braining`'s "Start building" card or asked you to build, **proceed directly to the `slices-forging` skill** without asking another question. If invoked standalone (`/slicing`) without a build request, end with `Next: type /slices-forging or say "build it" to start Slice 1.`
