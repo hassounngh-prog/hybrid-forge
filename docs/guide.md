@@ -12,7 +12,7 @@ After running `npx hybrid-forge`, your agent reads these commands from **your no
 - *"Ship it"* / *"open a PR"* → runs **`githubbing`** (commit + PR)
 - *"My root folder is a mess"* → runs **`tidying`** (`full` mode — but it also runs automatically on new projects and every finish)
 
-Slash commands still exist (`/braining`, `/slicing`, `/slices-forging`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
+Slash commands still exist (`/braining`, `/slicing`, `/slices-forging`, `/swarming`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
 
 ## 2. How `/braining` actually feels
 
@@ -52,6 +52,18 @@ When there are no more unsettled decisions on its map, it writes a clean summary
 Say: *"Tidy this whole repo's structure"* (explicit `full` mode) or just *"Fix the login bug"* (normal flow, where tidying runs in safe `auto` mode and only cleans up what this session touches).
 - In explicit tidy mode, it shows you a move plan first and asks before moving pre-existing files.
 - Moves use `git mv`, update imports, and run tests/build after moving so the repo stays working.
+
+
+## Swarming — boss and named agents (`/swarming`)
+
+When you have slices to build, `slices-forging` automatically hands them to **`swarming`** — a boss coordinator that spawns **named agents** (human names + role like `Leo (API)`, `Maya (UI)`) instead of building everything itself. Type `/slices-forging --solo` (or say "build solo") anytime you want one agent to build alone and save tokens.
+
+Three modes:
+- `/swarming lite` — parallel scouts and parallel reviewers, **one writer** building sequentially. Cheapest swarm (~1.5–3x normal tokens), near-zero merge risk.
+- `/swarming medium` *(default)* — named builders (**2–3 at once max**) build on **disjoint file sets** in parallel; boss wires shared files (`package.json`, routes) and runs checks between waves (~3–6x tokens, 2–3x faster on independent slices).
+- `/swarming full` — maximum concurrency (**up to 5–6 builders**) in isolated **git worktrees** (separate folder copies on branches) merged into one integration branch, plus 3 parallel reviewers (~8–15x tokens, highest speed on big independent projects).
+
+Your last explicitly chosen mode is saved in `.forge/project.md` (`Swarm default:`), so plain `/swarming` next time uses your preference. Live roster status goes into `.forge/now.md` and scratch notes into `.forge/tmp/swarm/` (gitignored — root stays clean). No pushes without your OK.
 
 ## 4. Turning off Spotlight output style
 

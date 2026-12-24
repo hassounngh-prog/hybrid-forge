@@ -83,7 +83,7 @@ Pick one, several, or all of them in the interactive picker:
 
 ---
 
-## Your 9 skills (you mostly only ever touch one)
+## Your 10 skills (you mostly only ever touch one)
 
 You can type slash commands, **or just talk in normal words** — Spotlight's routing rules automatically load the right skill for what you say.
 
@@ -93,6 +93,7 @@ You can type slash commands, **or just talk in normal words** — Spotlight's ro
 | **`/slicing`** | Slices a confirmed plan into 3–8 vertical slices (each ends in something working + a concrete `Verify:` check), saved inside the plan in `.forge/plans/`. | Auto after big braining sessions, or `/slicing` |
 | **`/slices-forging`** | Builds slice by slice: minimal code ladder, surgical diffs, test-first on non-trivial logic, real checks on UI, **local checkpoint commits per green slice**. Never re-asks locked decisions or nags you to continue. | Auto after plan approval, or `/slices-forging` |
 | **`/hunting`** | Bug hunting: gets one command that reproduces the bug *before* editing code, fixes root cause once in shared code, adds a regression test. Stops and asks one smart diagnostic question if stuck 3 turns in a row. | Say *"it's broken"* or paste an error, or `/hunting` |
+| **`/swarming`** | Boss + named crew orchestration. Boss delegates building to named agents (`Ada`, `Leo`, `Maya`...) using your 3 modes: `lite` (parallel scouts/reviewers, 1 writer — cheapest), `medium` (2–3 parallel builders on disjoint files — default), `full` (parallel builders in separate git worktrees + merger — fastest, highest tokens). Shared scout notes + compact status reports keep token spend down. Runs automatically in slice builds (use `--solo` to opt out) or via `/swarming`. | `/swarming [lite\|medium\|full]` or auto via `slices-forging` |
 | **`/weeding`** | Pulls weeds: reviews diff against the locked plan and against bloat/dead code, runs `tidying` automatically, fixes clear-cut weeds itself, only asks you on real trade-offs. | Auto before done, or `/weeding` |
 | **`/sharpening`** | Sharpens the blade after a rough session: turns mistakes into lint/`.gitignore` checks or ≤3 short rules inside a deduplicated managed block in `AGENTS.md`/`CLAUDE.md`. | Auto after hard bugs and in `/githubbing`, or `/sharpening` |
 | **`/githubbing`** | Wraps up: clean local commits (on a feature branch when remote exists), asks once before pushing/opening a PR, writes a short visual PR body with real before/after proof and plain-English risk ("Easy to undo? Yes/No"). | Type `/githubbing` or *"ship it"* |

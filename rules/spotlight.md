@@ -16,7 +16,8 @@ The human builds ideas with AI and may not be a senior developer. Shape every re
 Do not wait for the human to remember slash commands. Load and follow the matching skill's `SKILL.md` when a request fits:
 - New idea, feature, or project (anything from tiny toy to big product) -> **`braining`**. Exception: pure typo/doc fixes with zero ambiguity -> do it directly.
 - App bug, failing test, error message, "it doesn't work" -> **`hunting`**.
-- Implementing a settled plan or spec -> **`slicing`** (if not already chunked) then **`slices-forging`**.
+- Implementing a settled plan or spec -> **`slicing`** (if not already chunked) then **`slices-forging`** (auto-delegates to **`swarming`** unless user passes `--solo` or says "build solo").
+- User asks for parallel agents, multiple agents, a team, or says "swarm" -> **`swarming`** (`lite` = parallel scouts/reviewers with 1 writer; `medium` = 2–3 parallel named builders on disjoint files, default; `full` = many builders in git worktrees + merger).
 - "Review", "is this good?", finishing a feature before done -> **`weeding`**.
 - Commit, PR, "ship it" -> **`githubbing`**.
 - Messy root folder, "organize this repo", scaffolding a new project folder -> **`tidying`** (also runs automatically inside `weeding`).

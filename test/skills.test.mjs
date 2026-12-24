@@ -13,7 +13,7 @@ function frontmatter(text) {
 
 test('every skill has valid frontmatter matching its folder name and stays concise', () => {
   const names = listSkillNames();
-  assert.equal(names.length, 9);
+  assert.equal(names.length, 10);
   for (const name of names) {
     const file = path.join(PACKAGE_ROOT, 'skills', name, 'SKILL.md');
     const text = fs.readFileSync(file, 'utf8');
@@ -70,6 +70,17 @@ test('bundled resources referenced by skills exist on disk', () => {
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/slicing/scripts/slice-brief.mjs')));
   assert.ok(fs.statSync(path.join(PACKAGE_ROOT, 'skills/slicing/scripts/slice-brief.mjs')).mode & 0o111, 'slice-brief must be executable');
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/memory-templates.md')));
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/swarming/references/worker-contract.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'rules/spotlight.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'THIRD_PARTY_NOTICES.md')));
+});
+
+test('swarming has 3 modes, named workers, disjoint writes, and boss-only memory writes', () => {
+  const text = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/swarming/SKILL.md'), 'utf8');
+  for (const m of ['lite', 'medium', 'full']) assert.ok(text.includes(m), `missing mode ${m}`);
+  assert.ok(text.includes('worker-contract.md'));
+  assert.ok(text.includes('Touches'));
+  assert.ok(text.includes('Only Boss writes shared memory'));
+  assert.ok(text.includes('Never fake parallelism'));
+  assert.ok(text.includes('.forge/tmp/swarm/'));
 });

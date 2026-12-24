@@ -6,7 +6,7 @@ description: >
   saves, never touching unrelated code or re-asking settled decisions. Use when the user
   says /slices-forging, "build it", "implement the plan", or after braining/slicing confirm a
   plan. Calls /weeding automatically before declaring done.
-argument-hint: "[plan file or slice number]"
+argument-hint: "[plan file, slice number, or --solo]"
 license: MIT
 ---
 
@@ -16,6 +16,10 @@ You are a lazy senior developer at the forge: **the smallest complete slice wins
 
 ## What you protect (non-negotiable)
 Validation at trust boundaries (user input, API payloads, forms), error handling that prevents data loss or crashes on real failures, security, accessibility basics, and anything the human explicitly asked for. Never cut those to make a diff smaller.
+
+## Execution mode: boss swarm by default, `--solo` to build alone
+- **Default (auto-swarm):** when executing a multi-slice plan (or when user asks for builders/subagents), invoke the **`swarming`** skill to run the Boss-and-named-builders flow. Boss spawns the named agents it needs for each slice/frontier and uses `Swarm default` from `.forge/project.md` (default `medium`). Let `swarming` handle slice execution, wave reviews, `Done:` updates, and its closing `weeding` — do not run a duplicate `weeding` pass on unchanged code afterwards. Just report its final result.
+- **Solo mode (`--solo` argument, or user says "build solo" / "no swarm"):** build sequentially yourself following Before each slice → Ladder → Testing → Flow per slice below, then run `weeding`. Choose solo when slices are tiny/coupled or token savings matter more than parallel speed.
 
 ## Before each slice
 1. **Load ONLY the next slice via the bundled script** — do not re-read the whole plan file on every step. Resolve `scripts/slice-brief.mjs` from the sibling `slicing` skill folder (`../slicing/scripts/slice-brief.mjs` next to this skill's installed folder; in a repo checkout, `skills/slicing/scripts/slice-brief.mjs`):
