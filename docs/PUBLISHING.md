@@ -33,21 +33,21 @@ Make sure these exist on your computer:
 
 ## 2. Step 1 — Fill in your name and GitHub username everywhere (1 command)
 
-Our repo ships with placeholders (`YOUR_USERNAME`) in `package.json`, `README.md` badges/links, `SECURITY.md`, issue templates, and Code of Conduct.
+Our repo ships with placeholders (`hassounngh-prog`) in `package.json`, `README.md` badges/links, `SECURITY.md`, issue templates, and Code of Conduct.
 
 Run **one command** from inside the `hybrid-forge` folder to fill them all cleanly:
 
 ```bash
-node scripts/configure-publisher.mjs --github YOUR_GITHUB_USERNAME --name "Your Name"
+node scripts/configure-publisher.mjs --github hassounngh-prog --name "Your Name"
 ```
 
-Replace `YOUR_GITHUB_USERNAME` with your real GitHub username. Optional extras:
+Replace `hassounngh-prog` with your real GitHub username. Optional extras:
 - Add `--email you@example.com` to put an email in `package.json` author and Code of Conduct contact. *(Heads up: `package.json` author email is visible publicly on npm. Omit `--email` to just use your GitHub profile link.)*
 
 What it updates automatically:
 - `package.json` → `author`, `repository`, `bugs`, `homepage` (npm provenance checks this matches your GitHub repo!)
 - `LICENSE` → `Copyright (c) 2026 <Your Name>`
-- `README.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/config.yml`, and this guide → all `YOUR_USERNAME` links replaced.
+- `README.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/config.yml`, and this guide → all `hassounngh-prog` links replaced.
 
 ---
 
@@ -109,9 +109,9 @@ Replace `hybrid-forge` in that command with a different repo name only if you al
 
 1. Go to <https://github.com/new>.
 2. **Repository name:** `hybrid-forge`. **Visibility:** Public. **Leave README / .gitignore / License unchecked.** Click **Create repository**.
-3. Back in your terminal, run (replace `YOUR_USERNAME` — or skip if Step 1 already replaced it in docs):
+3. Back in your terminal, run (replace `hassounngh-prog` — or skip if Step 1 already replaced it in docs):
    ```bash
-   git remote add origin https://github.com/YOUR_USERNAME/hybrid-forge.git
+   git remote add origin https://github.com/hassounngh-prog/hybrid-forge.git
    git push -u origin main
    ```
 4. **Password prompt?** GitHub **no longer accepts your account password**. Use one of these:
@@ -143,15 +143,15 @@ Open a **new empty folder** (NOT inside your repo) so you test like a real user:
 
 ```bash
 mkdir -p ~/hf-test && cd ~/hf-test
-npx github:YOUR_USERNAME/hybrid-forge --project --agents claude-code --yes
-npx github:YOUR_USERNAME/hybrid-forge status --project
+npx github:hassounngh-prog/hybrid-forge --project --agents claude-code --yes
+npx github:hassounngh-prog/hybrid-forge status --project
 ```
 
 Check that `.claude/skills/` has 12 skill folders and `.claude/CLAUDE.md` has the Spotlight block. Test clean removal:
 ```bash
-npx github:YOUR_USERNAME/hybrid-forge uninstall --project --all
+npx github:hassounngh-prog/hybrid-forge uninstall --project --all
 ```
-Remove the test folder when happy. **Tip on caching:** `npx github:...` sometimes reuses a cached older commit — append `#main` (`npx github:YOUR_USERNAME/hybrid-forge#main`) or use `npx --yes` after pushing new commits to GitHub.
+Remove the test folder when happy. **Tip on caching:** `npx github:...` sometimes reuses a cached older commit — append `#main` (`npx github:hassounngh-prog/hybrid-forge#main`) or use `npx --yes` after pushing new commits to GitHub.
 
 ---
 
@@ -163,7 +163,7 @@ Remove the test folder when happy. **Tip on caching:** `npx github:...` sometime
 npm view hybrid-forge
 ```
 - If it prints `npm ERR! code E404` → **the name is free!**
-- If it prints package info → someone already owns `hybrid-forge` on npm. Either pick a new unclaimed name and update `"name"` in `package.json` + `"bin"` in `package.json`, or publish under your own scope `"name": "@YOUR_USERNAME/hybrid-forge"` (users then run `npx @YOUR_USERNAME/hybrid-forge`). Update `CHANGELOG.md` / README if you change it.
+- If it prints package info → someone already owns `hybrid-forge` on npm. Either pick a new unclaimed name and update `"name"` in `package.json` + `"bin"` in `package.json`, or publish under your own scope `"name": "@hassounngh-prog/hybrid-forge"` (users then run `npx @hassounngh-prog/hybrid-forge`). Update `CHANGELOG.md` / README if you change it.
 
 ### 8.2 Log in to npm and do the FIRST publish manually
 
@@ -236,16 +236,16 @@ After setup above, never run `npm publish` from your laptop again. Do this inste
 | Release workflow fails on `verify-release.mjs` | Git tag version ≠ `package.json` version (e.g. edited version by hand) | Delete remote tag (`git push origin :refs/tags/v0.1.0`), run `npm version <patch>` properly so tag and version sync, push `--follow-tags` |
 | Release workflow fails on `npm publish` OIDC | Trusted Publisher fields don't match | On npmjs.com Trusted Publisher settings check: exact GitHub username case, repo name, workflow filename **`release.yml`**, and Node/npm versions (workflow already runs `npm install -g npm@latest`) |
 | Release workflow fails creating GitHub Release | Default Actions token is read-only | Repo **Settings → Actions → General → Workflow permissions → Read and write permissions** → Save |
-| `npx` runs an old version of your package | npx local cache | Run `npx hybrid-forge@latest` (or `npx github:YOUR_USERNAME/hybrid-forge#main`) |
+| `npx` runs an old version of your package | npx local cache | Run `npx hybrid-forge@latest` (or `npx github:hassounngh-prog/hybrid-forge#main`) |
 
 ---
 
 ## Pre-publish final checklist (copy-paste friendly)
 
-- [ ] Ran `node scripts/configure-publisher.mjs --github ...` (no `YOUR_USERNAME` left in `package.json`, `README.md`, `SECURITY.md`).
+- [ ] Ran `node scripts/configure-publisher.mjs --github ...` (no `hassounngh-prog` left in `package.json`, `README.md`, `SECURITY.md`).
 - [ ] `npm run check` passes locally and CI badge is green on GitHub.
 - [ ] `LICENSE` copyright line has your name/handle; `THIRD_PARTY_NOTICES.md` included in npm tarball.
-- [ ] No `YOUR_CONTACT_METHOD` placeholder left in `CODE_OF_CONDUCT.md` (replaced by configure-publisher).
+- [ ] No `https://github.com/hassounngh-prog` placeholder left in `CODE_OF_CONDUCT.md` (replaced by configure-publisher).
 - [ ] GitHub repo created **without** auto-generated README; **Issues** and **Private vulnerability reporting** enabled; Actions token has **Read and write permissions**.
 - [ ] Tested `npx` install and `uninstall` from a separate empty folder.
 - [ ] Published `v0.1.0` once manually → configured npm Trusted Publisher (`release.yml`) → verified next release via tag push.

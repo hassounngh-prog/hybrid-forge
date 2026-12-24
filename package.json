@@ -35,15 +35,15 @@
   "engines": {
     "node": ">=20.0.0"
   },
-  "author": "hybrid-forge contributors",
+  "author": "hassounngh-prog",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_USERNAME/hybrid-forge.git"
+    "url": "git+https://github.com/hassounngh-prog/hybrid-forge.git"
   },
   "bugs": {
-    "url": "https://github.com/YOUR_USERNAME/hybrid-forge/issues"
+    "url": "https://github.com/hassounngh-prog/hybrid-forge/issues"
   },
-  "homepage": "https://github.com/YOUR_USERNAME/hybrid-forge#readme",
+  "homepage": "https://github.com/hassounngh-prog/hybrid-forge#readme",
   "publishConfig": {
     "access": "public"
   }

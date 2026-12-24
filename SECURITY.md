@@ -13,7 +13,7 @@ We release security fixes on the latest published version on npm / `main`.
 
 If you found a security hole (for example: the installer overwriting files it shouldn't, hooks bypassed, secret files exposed, or unsafe command execution), please report it **privately** through GitHub's Private Vulnerability Reporting:
 
-**https://github.com/YOUR_USERNAME/hybrid-forge/security/advisories/new**
+**https://github.com/hassounngh-prog/hybrid-forge/security/advisories/new**
 
 Include:
 1. What you expected vs what happened.

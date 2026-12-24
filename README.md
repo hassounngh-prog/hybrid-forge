@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![npm](https://img.shields.io/npm/v/hybrid-forge)](https://www.npmjs.com/package/hybrid-forge)
-[![CI](https://github.com/YOUR_USERNAME/hybrid-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/hybrid-forge/actions/workflows/ci.yml)
+[![CI](https://github.com/hassounngh-prog/hybrid-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/hassounngh-prog/hybrid-forge/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org)
 
 **Top skills, forged into one workflow.** One npm command installs a complete AI coding workflow into the agent(s) you pick — with clickable context braining, minimal tested code, automatic clean roots, and plain-English output for ADHD brains.
@@ -25,10 +25,10 @@ Built by combining the strongest parts of four great skill packs — and removin
 Push this repo to GitHub, then run on your machine:
 
 ```bash
-npx github:YOUR_USERNAME/hybrid-forge
+npx github:hassounngh-prog/hybrid-forge
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username. (Works with tags/branches too: `npx github:USER/hybrid-forge#main`.)
+Replace `hassounngh-prog` with your GitHub username. (Works with tags/branches too: `npx github:USER/hybrid-forge#main`.)
 
 ### Option B — From npm (after `npm publish`)
 
@@ -186,7 +186,7 @@ Our installer splits the 12 skills the same way `mattpocock/skills` does — **u
 To fill your GitHub username, author name, `LICENSE` copyright line, repo URLs, and issue/security links automatically, run:
 
 ```bash
-node scripts/configure-publisher.mjs --github YOUR_USERNAME --name "Your Name"
+node scripts/configure-publisher.mjs --github hassounngh-prog --name "Your Name"
 ```
 
 This package is unscoped as `hybrid-forge` (verified free on npm at creation time). To publish under your name:
@@ -199,11 +199,11 @@ git init
 git add .
 git commit -m "Initial hybrid-forge release"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/hybrid-forge.git
+git remote add origin https://github.com/hassounngh-prog/hybrid-forge.git
 git push -u origin main
 ```
 
-3. Test the GitHub-based install from another terminal: `npx github:YOUR_USERNAME/hybrid-forge`.
+3. Test the GitHub-based install from another terminal: `npx github:hassounngh-prog/hybrid-forge`.
 4. To publish to npm registry (optional but gives you short `npx hybrid-forge`):
 
 ```bash
@@ -214,7 +214,7 @@ npm publish --access public
 ### Updating or customizing your skills later
 
 - Edit any `skills/<name>/SKILL.md` or `rules/spotlight.md` in this repo, bump `"version"` in `package.json`, commit & push (or `npm publish`).
-- Re-run `npx hybrid-forge@latest` (use `@latest` so npx skips its local cache; or `npx github:YOUR_USERNAME/hybrid-forge#main` for GitHub installs) — it refreshes owned skills, removes outdated owned skill folders, and updates the marked rules block in place.
+- Re-run `npx hybrid-forge@latest` (use `@latest` so npx skips its local cache; or `npx github:hassounngh-prog/hybrid-forge#main` for GitHub installs) — it refreshes owned skills, removes outdated owned skill folders, and updates the marked rules block in place.
 - If you rename a skill folder, keep `name:` in its frontmatter matching the folder name, update routing references in `rules/spotlight.md`, and run `npm test` — tests enforce this contract.
 
 For a deeper walkthrough with example prompts, read **[docs/guide.md](docs/guide.md)**.
