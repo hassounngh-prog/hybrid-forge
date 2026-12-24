@@ -18,6 +18,7 @@ The work is built and tested. Wrap it so a human (or teammate) understands it in
 - Never commit secrets (`.env` with real keys), `.forge/tmp/`, build output, or unrelated pre-existing changes the human had in their working tree.
 
 ## 1. Check state first
+Update `.forge/now.md` `Status: shipping` before git work; at the end set `Status: idle`, `Last done: <commit hash / PR URL or local branch>`, and `Next step: <one human action>`.
 Run read-only checks: `git status`, `git branch --show-current`, `git log -n 5 --oneline` (check if a remote exists via `git remote -v`).
 - If `weeding` has NOT just run on the latest changes, invoke **`weeding`** first so tests, typecheck, and the root sweep pass cleanly before githubbing.
 - Check for uncommitted changes that belong to this work.

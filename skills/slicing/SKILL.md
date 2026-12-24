@@ -40,7 +40,7 @@ Status: 0 of <N> slices done
 - Done: no
 ```
 
-Rules for `Depends on`: if all slices are sequential and must be built in order, write `Depends on: previous` — simple is better than a graph the builder has to maintain.
+Rules for `Depends on` (keep machine-readable so scripts can find parallel-ready slices): write `Depends on: none` ONLY when the slice touches different files/modules from all other open slices and needs no output from them; write `Depends on: 1` or `Depends on: 1, 2` with exact slice numbers otherwise. Default sequential flow is `Depends on: previous`. After updating the plan, overwrite `.forge/now.md` with the new total slice count (`Slice: 0 of <N>` or existing completed count), `Status: slicing done`, `Next step: run slices-forging`, and keep existing `Blockers` if any.
 
 ## Handoff
 

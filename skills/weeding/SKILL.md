@@ -21,6 +21,7 @@ A garden stays healthy when weeds get pulled regularly, not left to take over. R
 - Read the locked plan (`.forge/plans/<slug>.md` or the conversation's confirmed spec) first — you review against WHAT was agreed, not just what looks pretty.
 
 ## 2. Run the root sweep (automatic)
+Set `Status: weeding` in `.forge/now.md` (and `Next step: weeding pass + root sweep`). At the end of weeding, set `Status: idle` (or `shipping` if handed to `githubbing`), `Last done: weeding passed — <N> tests green`, `Next step: <one tiny action for human>`.
 Invoke the **`tidying`** skill in **`changed-only` auto mode** (call the Skill tool or read its `SKILL.md`): it runs `scripts/root-sweep.mjs`, removes session scratch from root, and tidies files this session touched. Never manually reorganize the whole legacy codebase during an automatic weeding pass.
 
 ## 3. Hunt two kinds of weeds

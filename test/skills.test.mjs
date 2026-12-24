@@ -67,6 +67,9 @@ test('braining never exceeds 4 options per question in its picker instructions',
 test('bundled resources referenced by skills exist on disk', () => {
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/tidying/scripts/root-sweep.mjs')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/tidying/references/layouts.md')));
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/slicing/scripts/slice-brief.mjs')));
+  assert.ok(fs.statSync(path.join(PACKAGE_ROOT, 'skills/slicing/scripts/slice-brief.mjs')).mode & 0o111, 'slice-brief must be executable');
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/memory-templates.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'rules/spotlight.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'THIRD_PARTY_NOTICES.md')));
 });

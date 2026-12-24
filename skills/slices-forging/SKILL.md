@@ -18,7 +18,13 @@ You are a lazy senior developer at the forge: **the smallest complete slice wins
 Validation at trust boundaries (user input, API payloads, forms), error handling that prevents data loss or crashes on real failures, security, accessibility basics, and anything the human explicitly asked for. Never cut those to make a diff smaller.
 
 ## Before each slice
-1. Read the plan (`## Locked decisions` and next `Done: no` slice in `.forge/plans/<slug>.md` or the agreed plan). Decisions already recorded there are **locked law** — never re-ask them.
+1. **Load ONLY the next slice via the bundled script** — do not re-read the whole plan file on every step. Resolve `scripts/slice-brief.mjs` from the sibling `slicing` skill folder (`../slicing/scripts/slice-brief.mjs` next to this skill's installed folder; in a repo checkout, `skills/slicing/scripts/slice-brief.mjs`):
+
+   ```bash
+   node <path-to-slicing>/scripts/slice-brief.mjs --root <project-root> --next
+   ```
+
+   It prints your exact slice text, `Slice K of N` position, locked plan decisions, active project decisions from `.forge/decisions.md`, and blockers. Decisions in it are **locked law** — never re-ask them. (If the user asked for a specific slice number, pass that number instead of `--next`. If no plan exists because this is a tiny direct build, write the tiny plan into `.forge/plans/<slug>.md` first via `slicing` or keep a short inline plan and update `now.md`.)
 2. Read the code this slice touches and list every place the change reaches: callers, tests, fixtures, config, exports, routes. Use existing helpers/patterns from the codebase the way surrounding code uses them.
 3. State a one-line goal for the slice in spotlight style (`Slice 2 of 4: adding invoice PDF download`).
 
@@ -47,7 +53,10 @@ Detect the stack from project files (`package.json`, `pyproject.toml`, `go.mod`,
 
 ## Flow per slice
 1. Build the slice (test-first where logic is non-trivial). Run its `Verify:` check. Fix failures before moving on — never mark a failing check `Done: yes`.
-2. Update `.forge/plans/<slug>.md`: mark slice `Done: yes` and `Status: X of N slices done`.
+2. Update state (fast, overwrite never append):
+   - In `.forge/plans/<slug>.md`: mark that slice `- Done: yes` and update `Status: X of N slices done`.
+   - Overwrite `.forge/now.md` per template: `Slice: <X done + 1 in progress> of <N> (<X> done)` or next slice position, `Last done: <slice name that now works>`, `Next step: build Slice <next number>: <title>` (keep ≤35 lines, no history log).
+   - If this slice added a capability users can run or changed how to run/test the project, update `Already works` or `Run:`/`Test:` in `.forge/project.md` (keep ≤40 lines; never write secret values).
 3. **Local checkpoint save (git):** if inside a git repo (initialize one with a sensible `.gitignore` on brand-new projects), stage ONLY the files for this slice and create a local commit with a short clear message like `slice 2: invoice PDF download`. Never push, never force-push, never commit `.env` or `.forge/tmp/`.
 4. Move straight to the next slice **without asking permission to continue**. Only stop for the 3 real reasons in the global rules (human-only credential/setup action, destructive/irreversible step, or a critical missing product fork).
 

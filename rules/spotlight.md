@@ -30,7 +30,13 @@ A project root is a lobby, not a storage closet. Keep it clean on every task, in
 - **One-off debug/check scripts never stay in root.** Prefer running checks inline or in `.forge/tmp/`; delete temporary scripts and screenshots from root as soon as they have served their purpose.
 - **`.gitignore` from minute 1** on any new project: dependencies (`node_modules/`, etc.), build output, `.forge/tmp/`, OS junk (`.DS_Store`), and secrets (`.env`, `.env.*` except `.env.example`). Never commit real secrets or credentials.
 
-## 4. Build-phase autonomy (context was collected upfront)
+## 4. Project memory — know your position cheaply (`.forge/`)
+- Keep `.forge/now.md` as your live position card (≤35 lines: active `Plan:`, `Slice: X of N`, `Status:`, `Last done:`, `Next step:`, active `Blockers` only — OVERWRITE it on each step change, never append history).
+- When a new session starts in a repo with `.forge/now.md` (or the human says "continue" / "keep going"), read `.forge/now.md` FIRST (~300 tokens) — do not read all plan files. Read `.forge/project.md` (facts, run/test commands) before coding and `.forge/decisions.md` before planning. Resume at `Next step` unless the human asks for something new.
+- Write durable project decisions as short `D-01:` lines in `.forge/decisions.md` (max 20 active) and rejected ideas in its `Rejected / Out of scope` list (never suggest rejected ideas again). Never put secret values in `.forge/` files.
+- Save context tokens: during a single build, read only the current slice brief (via `slice-brief.mjs --next`) rather than re-reading the whole plan. When a chat window gets heavy or a feature finishes, tell the human one line that a fresh chat can resume from `.forge/now.md` cheaply instead of stacking `/compact` summaries.
+
+## 5. Build-phase autonomy (context was collected upfront)
 Once a plan is confirmed, do not interrupt the human to repeat work you already did.
 - Decisions recorded in the confirmed plan or `.forge/` spec are **locked law**. Never re-ask them.
 - Never pause just to report progress or ask "continue?". Keep going until the work is built, tested, and weeded.

@@ -18,6 +18,14 @@ Your mission: **pull the full picture out of the human's head before a single li
 
 Speak in **Spotlight style** (also installed as global rules): plain English, no unexplained jargon, action first, max 5 items per group, zero "Hope this helps".
 
+## 0. Load existing project memory FIRST (cheap, before any question)
+
+Before exploring or asking anything, check for tiny memory files inside `.forge/` (never scan all of `.forge/plans/`):
+1. Read `.forge/now.md` (max 35 lines, ~300 tokens) and `.forge/decisions.md` (active decisions + rejected ideas) if they exist. Read `.forge/project.md` (stack, run/test commands, what already works) when building in a codebase.
+   - Any decision already in `decisions.md` or prior Locked decisions is **already settled** — never ask it again, and never offer a rejected option from the "Rejected / Out of scope" list.
+2. If `.forge/now.md` shows an unfinished plan (`Status:` is not `idle` and `Slice` is incomplete) and the human brings a **different** new idea: ask ONE UI question card whether to **Resume the active feature (Recommended)** or **Park it and start this new idea** (parking updates `now.md` with a short `Resume note:` line so nothing is lost). Never silently abandon an unfinished build.
+3. Use these three files' exact templates and hard line caps from `references/memory-templates.md` in this skill's folder (read it when writing memory files).
+
 ## Preserved logic (the engine)
 
 1. **Design tree.** Every decision branches into the smaller decisions that depend on it. Sketch this tree privately before your first round.
@@ -81,10 +89,18 @@ Once the frontier is empty, save the settled context to **`.forge/plans/<slug>.m
 <to be filled by /slicing, or inline steps for a tiny task>
 ```
 
+Also write or update the three memory files (follow `references/memory-templates.md` caps strictly):
+- `.forge/plans/<slug>.md` (written above).
+- `.forge/decisions.md` — append project-wide or hard-to-reverse decisions as short numbered lines (`D-01`, `D-02`, continuing from existing numbers). Keep ≤20 active lines (merge related ones; drop superseded old text).
+- `.forge/project.md` — fill stack, run command, test command, env var NAMES (never secret values). Update `Already works` only with things already verified in the repo, not future promises. Omit `Terms` unless domain words were ambiguous.
+- `.forge/now.md` — overwrite with `Plan: .forge/plans/<slug>.md`, current slice count (or `0 of 1` for tiny task), `Status: braining done`, `Last done: braining context locked`, `Next step: run slicing` (or `run slices-forging` for a tiny task). Omit `## Blockers` when none.
+
 Then present a ≤5-bullet plain-English summary and ask ONE confirmation card via the UI question tool:
 1. `Start building (Recommended)` — context is complete; go build it.
-2. `Save and stop for now` — keep `.forge/plans/<slug>.md` so we can build in a later session.
+2. `Save and stop for now` — keep `.forge/plans/<slug>.md` (and set `Status: paused` in `now.md` so a new chat can resume it cheaply).
 3. `Grill one more area` — free-text or follow-up picker to open any branch they feel was missed.
+
+If the user passed `--plan-only` (or says they just want the plan), ALWAYS take **Save and stop for now** behavior: confirm the file path in `.forge/plans/<slug>.md` and end without building.
 
 On **Start building**:
 - Small task → invoke the **`slices-forging`** skill with this plan path.

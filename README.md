@@ -121,9 +121,19 @@ your-project/
 ├── src/                  # code grouped by job (invoices/, clients/), not random copies
 ├── tests/                # or colocated tests — one convention
 └── .forge/               # the only hidden home for workflow state
+    ├── now.md            # live position card (≤35 lines — current step + next step)
+    ├── project.md        # project facts: stack, run/test commands, what works (≤40 lines)
+    ├── decisions.md      # locked decisions D-01.. + rejected list (≤20 active)
     ├── plans/            # braining context + sliced build plans
     └── tmp/              # gitignored scratch (screenshots, repro scripts)
 ```
+
+### Token-saving memory (`.forge/`)
+
+Built from patterns in GSD (`STATE.md` digest caps), Matt Pocock (locked decisions + ADR conflicts), Superpowers (`task-brief` extraction + ledgers), and Beads (re-injection after compaction), with zero external daemons or MCP servers:
+- A fresh chat reads only `now.md` (~300 tokens) to know its exact step, plus `project.md`/`decisions.md` when needed (~600 tokens total) — never scans all plan files.
+- `slices-forging` loads the current slice through `skills/slicing/scripts/slice-brief.mjs` (`--next` for next slice, `--status` for position, `--frontier` for parallel-ready slices) so the whole plan never passes through context repeatedly.
+- Rejected ideas are recorded in `decisions.md` so the agent never wastes tokens suggesting them again. Open a fresh chat when context gets heavy instead of stacking expensive `/compact` summaries.
 
 Root hygiene has **three layers**, so it holds even in long sessions:
 1. **Prevention law** in `spotlight.md` (installed into persistent rules): no `backup`/`v2` files, no AI summary `.md` files in root unless you asked for a document, no duplicate `utils`/`helpers` folders, `.gitignore` from minute 1.

@@ -45,6 +45,9 @@ Close in spotlight style:
 2. **What changed** (file:line and what it does now).
 3. **Proof** (the regression test + test run result).
 
+## Track position in `.forge/now.md`
+When starting on a non-trivial bug, update `.forge/now.md` `Status: debugging`, `Last done: <repro command status>`, and `Next step: <current hypothesis test>`. If you stop for human input or anti-spiral, write the exact blocker into `## Blockers` in `now.md` so a fresh chat knows where you are. Clear `Blockers` and set `Next step` to weeding when fixed.
+
 ## Anti-spiral rule (3 failed turns = stop)
 If you have gone **3 turns in a row** of "fixed it — still broken":
 - Stop editing code. Iterating on the same wrong model wastes tokens and trust.
