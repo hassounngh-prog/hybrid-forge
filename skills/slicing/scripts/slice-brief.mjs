@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 function readIfExists(p) {
@@ -121,15 +122,36 @@ export function buildBrief(rootDir, options = {}) {
     .slice(0, 20)
     .join('\n');
 
+  // User-facing acceptance criteria (compact, max 15 lines)
+  const accMatch = planText.match(/## Acceptance[^\n]*\n([\s\S]*?)(?=\n## |$)/i);
+  const acceptance = accMatch
+    ? accMatch[1].split('\n').filter((l) => l.trim().startsWith('-')).slice(0, 15).join('\n')
+    : '';
+
+  // WIP / dirty tracked-file detection (crash or mid-slice interruption safety)
+  let wipNote = '';
+  const inProg = nowText.match(/^In progress:\s*(.+)$/im)?.[1]?.trim() ?? '';
+  let dirtyCount = 0;
+  try {
+    const gs = spawnSync('git', ['status', '--porcelain', '--untracked-files=no'], { cwd: root, encoding: 'utf8', timeout: 3000 });
+    if (gs.status === 0) dirtyCount = gs.stdout.split('\n').filter((l) => l.trim()).length;
+  } catch { /* not a git repo or git missing */ }
+  const hasActiveWip = inProg && !/^none$/i.test(inProg);
+  if (hasActiveWip || dirtyCount > 0) {
+    wipNote = `WIP DETECTED (${hasActiveWip ? `In progress: ${inProg}` : 'no In-progress marker'}; ${dirtyCount} modified tracked file(s) in git). Run 'git status --short' and 'git diff' FIRST to see partial work — finish/resume it cleanly instead of duplicating or blindly committing.`;
+  }
+
   const parts = [
     `SLICE ${target.number} of ${slices.length} (${doneCount}/${slices.length} already done) — ${target.title}`,
     `Plan file: ${path.relative(root, planPath)} (mark "- Done: yes" here after Verify passes)`,
     '--- SLICE BRIEF ---',
     target.body,
   ];
+  if (acceptance) parts.push('--- ACCEPTANCE (user outcomes to satisfy) ---', acceptance);
   if (locked) parts.push('--- LOCKED PLAN DECISIONS (never re-ask) ---', locked);
   if (activeDecisions) parts.push('--- PROJECT DECISIONS ---', activeDecisions);
   if (blockers && blockers !== 'None') parts.push('--- ACTIVE BLOCKERS ---', blockers);
+  if (wipNote) parts.push('--- WIP / UNCOMMITTED STATE ---', wipNote);
   parts.push('--- RULES ---', 'Smallest complete change; surgical diff; test non-trivial logic; keep root clean (scratch in .forge/tmp/); never push.');
   return parts.join('\n');
 }
@@ -146,7 +168,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   try {
     console.log(buildBrief(root, {
       plan,
-      status: args.includes('--status') || args.includes('--frontier'),
+      status: args.includes('--status'),
+      frontier: args.includes('--frontier'),
       sliceNumber: args.includes('--next') || args.includes('--frontier') ? null : (positionalNum ?? null),
     }));
   } catch (err) {

@@ -1,3 +1,4 @@
+const rawCount = (s, sub) => s.split(sub).length - 1;
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,7 +23,7 @@ import {
   labSnapshot,
   labRestore,
 } from '../skills/evolving/scripts/evolve-ledger.mjs';
-import { installClaudeHooks, removeClaudeHooks, HOOK_MARKER } from '../cli/hooks.mjs';
+import { installClaudeHooks, removeClaudeHooks, HOOK_MARKER, SAFETY_MARKER } from '../cli/hooks.mjs';
 
 const HOOK_SCRIPT = fileURLToPath(new URL('../skills/evolving/scripts/evolve-hook.mjs', import.meta.url));
 
@@ -170,7 +171,8 @@ test('settings.json hook install/uninstall preserves user hooks, never duplicate
     installClaudeHooks({ settingsPath, evolvingSkillDir: dirA });
     let s = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
     assert.equal(s.model, 'sonnet');
-    assert.equal(s.hooks.PreToolUse.length, 2, 'user hook + our hook = 2 groups, no duplicate');
+    assert.equal(s.hooks.PreToolUse.length, 3, 'user hook + safety-shield group + evolve-hook group = 3, no duplicates');
+    assert.equal(rawCount(fs.readFileSync(settingsPath, 'utf8'), SAFETY_MARKER), 1, 'safety shield installed once');
     assert.ok(fs.readFileSync(settingsPath, 'utf8').includes('MY_OWN_HOOK'));
 
     const dirB = path.join(home, 'v2/skills/evolving');
@@ -181,6 +183,7 @@ test('settings.json hook install/uninstall preserves user hooks, never duplicate
     removeClaudeHooks({ settingsPath });
     s = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
     assert.ok(!fs.readFileSync(settingsPath, 'utf8').includes(HOOK_MARKER));
+    assert.ok(!fs.readFileSync(settingsPath, 'utf8').includes(SAFETY_MARKER));
     assert.equal(s.hooks.PreToolUse.length, 1);
     assert.ok(JSON.stringify(s).includes('MY_OWN_HOOK'), 'user hook removed on uninstall');
 

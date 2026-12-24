@@ -1,0 +1,5 @@
+interface:
+  display_name: "Braining"
+  short_description: "Context phase and plan"
+policy:
+  allow_implicit_invocation: false

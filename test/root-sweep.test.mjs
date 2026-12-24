@@ -16,7 +16,7 @@ test('clean TypeScript project produces zero issues and scanner mutates nothing'
     fs.writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
     fs.writeFileSync(path.join(dir, 'README.md'), '# demo');
     fs.writeFileSync(path.join(dir, '.env.example'), 'API_KEY=');
-    fs.writeFileSync(path.join(dir, '.gitignore'), 'node_modules/\n.env\n.env.*\n!.env.example\n.forge/tmp/\n');
+    fs.writeFileSync(path.join(dir, '.gitignore'), 'node_modules/\n.env\n.env.*\n!.env.example\n.forge/\n');
     fs.mkdirSync(path.join(dir, 'src'));
     fs.writeFileSync(path.join(dir, 'src/index.ts'), 'export const x = 1;');
     fs.mkdirSync(path.join(dir, 'node_modules'));
@@ -64,7 +64,7 @@ test('standard Next.js / Vercel / shadcn root files are never flagged', () => {
     fs.writeFileSync(path.join(dir, 'next-env.d.ts'), '');
     fs.writeFileSync(path.join(dir, 'middleware.ts'), '');
     fs.writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
-    fs.writeFileSync(path.join(dir, '.gitignore'), 'node_modules/\n.env*\n.forge/tmp/\n');
+    fs.writeFileSync(path.join(dir, '.gitignore'), 'node_modules/\n.env*\n.forge/\n');
     fs.mkdirSync(path.join(dir, 'app'));
     const report = scanRoot(dir);
     assert.deepEqual(report.issues, [], JSON.stringify(report.issues));
@@ -78,7 +78,7 @@ test('package.json test scripts prevent false positives on referenced root test 
   try {
     fs.writeFileSync(path.join(dir, 'package.json'), '{"scripts":{"test:setup":"tsx test-setup.ts"}}');
     fs.writeFileSync(path.join(dir, 'test-setup.ts'), 'export {};');
-    fs.writeFileSync(path.join(dir, '.gitignore'), '.env\n.forge/tmp/\n');
+    fs.writeFileSync(path.join(dir, '.gitignore'), '.env\n.forge/\n');
     const report = scanRoot(dir);
     assert.ok(!report.issues.some((i) => i.item === 'test-setup.ts'));
   } finally {

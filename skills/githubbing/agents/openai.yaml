@@ -1,0 +1,5 @@
+interface:
+  display_name: "Githubbing"
+  short_description: "Commit and open PR"
+policy:
+  allow_implicit_invocation: false

@@ -120,11 +120,11 @@ export function scanRoot(rootDir) {
 
   // 1. .gitignore basics
   if (!hasGitignore) {
-    add('high', 'missing-gitignore', '.gitignore', 'No .gitignore file found.', 'Create .gitignore covering dependencies, build output, .forge/tmp/, and .env*.');
+    add('high', 'missing-gitignore', '.gitignore', 'No .gitignore file found.', 'Create .gitignore covering dependencies, build output, .forge/, and .env* (with !.env.example).');
   } else {
-    const hasForgeTmp = /\.forge\/tmp\/?(\s|$)|\.forge\/?(\s|$)/m.test(gitignoreText);
-    if (!hasForgeTmp) {
-      add('medium', 'gitignore-missing-forge-tmp', '.gitignore', '.forge/tmp/ is not ignored — scratch plans/screenshots could get committed.', 'Add `.forge/tmp/` to .gitignore.');
+    const hasForgeIgnored = gitIgnoredSet(cwd, ['.forge/plans/_probe.md', '.forge/now.md']).size > 0 || /^\.forge\/?\s*$/m.test(gitignoreText);
+    if (!hasForgeIgnored) {
+      add('medium', 'gitignore-missing-forge', '.gitignore', '.forge/ is not gitignored — private plans and agent memory could get committed to public repos.', 'Add `.forge/` to .gitignore (all plans and memory stay private on your machine).');
     }
     const hasEnvIgnore = /^\.env(\.\*|\*)?(\s|$)|^\.env\*($|\s)/m.test(gitignoreText) || gitIgnoredSet(cwd, ['.env']).has('.env');
     if (!hasEnvIgnore) {

@@ -120,10 +120,10 @@ Workflow files never pollute your project root:
 your-project/
 ├── package.json          # standard stack files only
 ├── README.md
-├── .gitignore            # ignores .env, build output, .forge/tmp/
+├── .gitignore            # ignores .env, build output, and ALL of .forge/
 ├── src/                  # code grouped by job (invoices/, clients/), not random copies
 ├── tests/                # or colocated tests — one convention
-└── .forge/               # the only hidden home for workflow state
+└── .forge/               # GITIGNORED BY DEFAULT — private plans/memory/maps stay on your machine
     ├── now.md            # live position card (≤35 lines — current step + next step)
     ├── project.md        # project facts: stack, run/test commands, what works (≤40 lines)
     ├── decisions.md      # locked decisions D-01.. + rejected list (≤20 active)
@@ -136,7 +136,7 @@ your-project/
 
 Built from patterns in GSD (`STATE.md` digest caps), Matt Pocock (locked decisions + ADR conflicts), Superpowers (`task-brief` extraction + ledgers), and Beads (re-injection after compaction), with zero external daemons or MCP servers:
 - A fresh chat reads only `now.md` (~300 tokens) to know its exact step, plus `project.md`/`decisions.md` when needed (~600 tokens total) — never scans all plan files.
-- `slices-forging` loads the current slice through `skills/slicing/scripts/slice-brief.mjs` (`--next` for next slice, `--status` for position, `--frontier` for parallel-ready slices) so the whole plan never passes through context repeatedly.
+- `slices-forging` loads the current slice through `skills/slicing/scripts/slice-brief.mjs` (`--next` for next slice, `--status` for position, `--frontier` for parallel-ready slices) so the whole plan never passes through context repeatedly. Mid-build `In progress` + dirty git files trigger an automatic WIP check on resume.
 - Rejected ideas are recorded in `decisions.md` so the agent never wastes tokens suggesting them again. Open a fresh chat when context gets heavy instead of stacking expensive `/compact` summaries.
 
 Root hygiene has **three layers**, so it holds even in long sessions:
@@ -146,11 +146,30 @@ Root hygiene has **three layers**, so it holds even in long sessions:
 
 ---
 
+
+## Token diet + `disable-model-invocation` (Matt Pocock's pattern)
+
+Our installer splits the 12 skills the same way `mattpocock/skills` does — **user entry doors** vs **internal engines** — so automatic pipeline calls keep working while prompt context stays tiny:
+- **User-invoked (`disable-model-invocation: true` in `SKILL.md` + `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex):** `braining`, `githubbing`, `extending`, `spotlight`. They run only when you type `/name` (or via a one-line Spotlight routing rule that reads their `SKILL.md` on explicit intent). Their descriptions are 1 short line (~55–90 chars).
+- **Model-invoked (`disable-model-invocation: false`):** `slicing`, `slices-forging`, `swarming`, `weeding`, `tidying`, `hunting`, `sharpening`, `evolving` — engines the pipeline calls via the Skill tool or natural phrases ("it's broken", "review this"). Descriptions capped at ≤200 chars with concrete trigger keywords.
+- **Per-turn rule block (`rules/spotlight.md`) cut from ~7,330 chars to ~3,200 chars**, and total skill descriptions cut from ~5,290 chars to ~1,340 chars. `check-sync.mjs` enforces hard budgets (spotlight ≤4,500 chars, total descriptions ≤2,600 chars, each ≤200) so context bloat can't creep back.
+
+## Built-in safety shield, independent review, and private memory
+
+- **Always-on `safety-shield.mjs` PreToolUse hook** (installed with `--hooks` / default interactive yes; cross-platform Node, zero LLM tokens):
+  - Blocks `git reset --hard`, `git clean -fd`, `git push --force`, `git branch -D`, `prisma migrate reset`, `DROP DATABASE`/`TRUNCATE TABLE`, `rm -rf /` — after you explicitly approve a destructive command in chat, it can run with `ALLOW_DESTRUCTIVE=1` prefix.
+  - Blocks `Read` and `cat` on `.env` / `.env.local` / private keys (`.env.example` stays readable) so secrets never enter chat context.
+  - Blocks `Edit`/`Write` on safety hook scripts, guard rules, and `.claude/settings.json` so an agent can't quietly edit its own guardrails.
+- **Redaction everywhere:** `hunting` redacts secrets before quoting logs, and `evolving`'s ledger redacts keys/DB passwords before writing anything to disk.
+- **Secrets via local wizard, never pasted in chat:** `skills/braining/scripts/setup-wizard.mjs` opens the dashboard, masks your typed input in your own terminal, writes `.env` with `600` permissions + `.env.example` + `.gitignore` (optional `--gh-secrets` to push CI secrets to GitHub). Agents verify with `--check`, which prints only missing variable names — never values.
+- **Independent review & test quality:** `weeding` uses fresh-context reviewer subagents (Spec/user-stories lens + Bugs/Security/Lean lens), enforces a security gate (RLS enabled, `service_role` out of client bundles, handler-level auth not just middleware, parameterized SQL), and has a **hard max of 2 fix-and-recheck passes** so fix loops can never run 50 rounds overnight. `slices-forging` bans 4 test anti-patterns (tautological tests, implementation-coupled tests, mock drift, horizontal test-first batching), and `verify-boot.mjs` proves typecheck/test/build plus a real HTTP server boot.
+- **Private `.forge/` by default:** `.gitignore` ignores **all of `.forge/`** (`now.md`, `decisions.md`, plans, maps) — nothing private lands in public GitHub repos. Want to share one plan? Run `git add -f .forge/plans/<file>.md` manually (or opt into GitHub Issues). Mid-build changes of mind go through `braining`'s `change-plan` flow (updates only affected decisions/slices, keeps `Done: yes` work, and resumes immediately).
+
 ## Safe to run on your machine
 
 - **Never destroys your `CLAUDE.md` or `AGENTS.md`:** Spotlight and Sharpened rules live between HTML comment markers. Reinstalling updates only that block; everything you wrote outside it stays byte-for-byte intact.
 - **Never mixes with other people's skills:** if a skill folder with one of our names already exists and was not installed by hybrid-forge, it is moved to `<skills-dir>/.hybrid-forge-backup/` first, and you get the exact backup path. (Matt Pocock's own `grilling` is a different name, so it stays untouched alongside `braining`.)
-- **Never pushes to GitHub without asking** and never commits `.env` or `.forge/tmp/`. Local slice commits are automatic so you can undo any step.
+- **Never pushes to GitHub without asking** and never commits `.env` or `.forge/`. Local slice commits are automatic so you can undo any step.
 - **Uninstall removes only what it owns:** folders carrying hybrid-forge's `.hybrid-forge-owned.json` marker and its marked rule blocks, then prunes folders that became completely empty.
 
 ---

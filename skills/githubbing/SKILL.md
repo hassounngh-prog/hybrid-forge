@@ -1,23 +1,21 @@
 ---
 name: githubbing
-description: >
-  Wraps finished work up for review or shipping: verifies tests and clean root, commits
-  cleanly on a proper branch, and (only with permission via UI picker) pushes and opens a
-  clear PR with before/after proof and plain-English risk notes. Use when the user says
-  /githubbing, "ship it", "commit this", or "open a PR". Never pushes without asking.
+description: "Commit finished work and optionally open a GitHub PR after approval."
+disable-model-invocation: true
 argument-hint: "[commit / PR / stay local]"
 license: MIT
 ---
 
 # Githubbing — ship it cleanly
 
-The work is built and tested. Wrap it so a human (or teammate) understands it in one read, with proof it works and a clear risk picture. Built from Matt Pocock's `pr` (itself inspired by Dex Horthy's `show-me`) adapted to plain English and non-senior builders.
+The work is built and tested. Wrap it so a human (or teammate) understands it in one read, with proof it works and a clear risk picture.
 
 ## Hard safety rules
 - Local commits are fine to create. **Never push to a remote, never open or edit a PR on GitHub, never force-push, never amend someone else's commit, and never rewrite history without an explicit `yes` from the human via the UI question tool.**
 - Never commit secrets (`.env` with real keys), `.forge/tmp/`, build output, or unrelated pre-existing changes the human had in their working tree.
 
 ## 1. Check state first
+- `.forge/` is gitignored by default (private plans/memory stay local) — never `git add -f .forge/` unless user explicitly asks to share a plan.
 Update `.forge/now.md` `Status: shipping` before git work; at the end set `Status: idle`, `Last done: <commit hash / PR URL or local branch>`, and `Next step: <one human action>`.
 Run read-only checks: `git status`, `git branch --show-current`, `git log -n 5 --oneline` (check if a remote exists via `git remote -v`).
 - If `weeding` has NOT just run on the latest changes, invoke **`weeding`** first so tests, typecheck, and the root sweep pass cleanly before githubbing.

@@ -1,11 +1,7 @@
 ---
 name: sharpening
-description: >
-  Sharpens the workflow blade after heavy building: turns mistakes, debug spirals, and
-  friction from this session into permanent guardrails — mechanical checks first, and a
-  few short plain-English rules written into a managed block of AGENTS.md / CLAUDE.md.
-  Runs automatically after hard bugs (hunting), at the end of githubbing, and when the user
-  says /sharpening or "retro". Never bloats the rule file with duplicates.
+description: "Turn session mistakes into mechanical checks or short rules in AGENTS.md/CLAUDE.md. Use on /sharpening, "retro", or after hard bugs."
+disable-model-invocation: false
 argument-hint: "[scope, optional]"
 license: MIT
 ---
@@ -26,7 +22,7 @@ Look only at what actually happened in this session (or the scope the user named
 For each lesson (pick at most 3 highest-value ones per run):
 
 1. **Mechanical & recurring? Build a check instead of a wish.**
-   - Secret or `.forge/tmp/` files nearly committed → tighten `.gitignore`.
+   - Secret files nearly committed → tighten `.gitignore` (keep `.forge/` ignored too).
    - Wrong import paths, unused vars, broken API types → ensure existing `tsc --noEmit` / ESLint runs in verification (or suggest adding the script to `package.json` — ask before editing `package.json` scripts).
    - A specific bug that escaped → add one fast regression test (with confirmation if it touches new test infra).
 2. **Judgment or habit mistake? Write ONE crisp imperative rule (≤ 20 words).**

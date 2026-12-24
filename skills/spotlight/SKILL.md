@@ -1,10 +1,6 @@
 ---
 name: spotlight
-description: >
-  Controls the always-on Spotlight output and clean-root brain for the current session
-  (or reports its status). Usually installed directly into your agent's global rules so
-  it is already on. Use when the user types /spotlight, /spotlight off, or says "normal
-  mode", "spotlight on", "be concise and clear".
+description: "Toggle Spotlight output and clean-root rules on or off."
 disable-model-invocation: true
 argument-hint: "[on|off|status]"
 license: MIT
@@ -23,7 +19,7 @@ Apply:
 - Plain English — explain any technical term in a few everyday words, tiny concrete examples for non-senior builders.
 - Max 5 visible bullets per group, numbered bounded steps, restate `Step X of Y` and what now works.
 - One concrete next action at the end, or stop cleanly when done.
-- Clean root law: root is a lobby, plans in `.forge/`, no `backup`/`v2` files, no stray root `.md` summaries, `.gitignore` covers secrets and `.forge/tmp/`.
+- Clean root law: root is a lobby, plans in `.forge/`, no `backup`/`v2` files, no stray root `.md` summaries, `.gitignore` covers secrets and `.forge/`.
 - Build autonomy: never re-ask locked plan decisions, never pause for routine check-ins (only human-only actions, dangerous irreversible actions, or critical missing forks).
 
 ## `off` ("normal mode", "stop spotlight")

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { redactSecrets } from './safety-shield.mjs';
 
 export const LEDGER_MAX = 60;
 export const START_MARK = '<!-- hybrid-forge:sharpening:start -->';
@@ -105,7 +106,9 @@ export function detectCorrection(prompt) {
   return patterns.some((re) => re.test(text)) ? cleanErrorText(text).slice(0, 160) : null;
 }
 
-export function recordSignal(ledger, { type, signature, sample, cwd, now = Date.now() }) {
+export function recordSignal(ledger, { type, signature: rawSig, sample: rawSample, cwd, now = Date.now() }) {
+  const signature = redactSecrets(rawSig);
+  const sample = redactSecrets(rawSample);
   const id = shortHash(`${type}:${signature}`);
   const existing = ledger.entries[id];
   if (existing) {

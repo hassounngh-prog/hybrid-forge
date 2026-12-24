@@ -1,12 +1,7 @@
 ---
 name: tidying
-description: >
-  Keeps the project root and folder layout clean and professional automatically.
-  Scans root deterministically with scripts/root-sweep.mjs, puts stray scripts/docs/
-  media in their proper homes (or .forge/ for workflow state), fixes imports, verifies
-  tests/build after moving files, and scaffolds clean roots on new projects. Runs
-  automatically inside /weeding and on new project scaffolds; also use on /tidying or
-  "this repo is messy, clean it up".
+description: "Clean root clutter and misplaced files safely. Use on messy repo requests and automatically inside weeding or new scaffolds."
+disable-model-invocation: false
 argument-hint: "[all | auto — default auto]"
 license: MIT
 ---
@@ -36,7 +31,7 @@ It prints JSON listing root violations: stray root `.md` docs, backup/`v2`/`fina
 
 ### Step 2 — Put things in their right home
 Read `references/layouts.md` for stack-specific layouts and `.gitignore` templates. Core destinations:
-- **Plan / spec / session notes `.md` files** → `.forge/plans/` (commit or leave untracked per user's pattern; keep `.forge/tmp/` gitignored). Move temporary reports there or fold them into chat and remove if they are redundant session summaries created by AI.
+- **Plan / spec / session notes `.md` files** → `.forge/plans/` (commit or leave untracked per user's pattern; keep **all of `.forge/` gitignored by default** so plans stay private). Move temporary reports there or fold them into chat and remove if they are redundant session summaries created by AI.
 - **Reusable maintenance scripts** (`db-seed.ts`, `migrate.js`) → `scripts/` (fix relative paths inside them after moving!).
 - **One-off debug scripts created in this session** (`debug-auth.js`, `test-api.mjs`) → already served their purpose? Delete your own session scratch. Human's pre-existing scripts → move to `scripts/` with confirmation, never delete without asking.
 - **Screenshots / images** → `public/` or `assets/` (if app-used) or `.forge/tmp/` (if verification screenshots for this session — delete when no longer needed, never commit random root PNGs).
@@ -45,7 +40,7 @@ Read `references/layouts.md` for stack-specific layouts and `.gitignore` templat
 ### Step 3 — Move without breaking code
 - Prefer **`git mv <old> <new>`** for tracked files (keeps git history clean and preserves files cleanly).
 - Before moving any **code** file (`.ts`, `.js`, `.py`, `.tsx`, etc.) imported by other files: grep the repo for its import path / module name, update every import/export and relative path inside moved files, and update tests or config references.
-- Ensure `.gitignore` includes `.forge/tmp/`, dependency folders, build output, `.DS_Store`, and `.env` / `.env.*` (with `!.env.example` allowed so a safe template IS committed). If `.env` is tracked by git, **stop and warn** via UI card — untrack (`git rm --cached`) only with confirmation.
+- Ensure `.gitignore` includes `.forge/` (whole folder — keeps plans/memory private), dependency folders, build output, `.DS_Store`, and `.env` / `.env.*` (with `!.env.example` allowed so a safe template IS committed). If `.env` is tracked by git, **stop and warn** via UI card — untrack (`git rm --cached`) only with confirmation.
 
 ### Step 4 — Prove nothing broke
 After moving anything code-related (or `.gitignore` changes that affect builds), run the project's typecheck and tests / build (check `package.json` scripts or stack equivalent). If something fails because of your move, fix the references until green; never leave a repo broken by tidying. In `auto` mode during a build, never leave temporary debug files in root even if you have to recreate them under `.forge/tmp/`.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spotlight"
+  short_description: "Toggle Spotlight mode"
+policy:
+  allow_implicit_invocation: false

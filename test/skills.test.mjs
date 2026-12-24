@@ -27,13 +27,21 @@ test('every skill has valid frontmatter matching its folder name and stays conci
   }
 });
 
-test('spotlight toggle is manual-only; pipeline skills are model-invocable', () => {
-  const spot = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/spotlight/SKILL.md'), 'utf8');
-  assert.ok(/disable-model-invocation:\s*true/.test(frontmatter(spot)));
-
-  for (const name of listSkillNames().filter((n) => n !== 'spotlight')) {
-    const text = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills', name, 'SKILL.md'), 'utf8');
-    assert.ok(!/disable-model-invocation:\s*true/.test(frontmatter(text)), `${name} must be model-invocable for automation`);
+test('disable-model-invocation split: user doors manual-only, internal engines model-invocable (Matt pattern)', () => {
+  const userDoors = new Set(['braining', 'githubbing', 'extending', 'spotlight']);
+  for (const name of listSkillNames()) {
+    const dir = path.join(PACKAGE_ROOT, 'skills', name);
+    const fm = frontmatter(fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8'));
+    const isUserOnly = /disable-model-invocation:\s*true/.test(fm);
+    const openaiYaml = path.join(dir, 'agents/openai.yaml');
+    if (userDoors.has(name)) {
+      assert.equal(isUserOnly, true, `${name} is a pure user entry door -> disable-model-invocation: true`);
+      assert.ok(fs.existsSync(openaiYaml), `${name} must carry Codex agents/openai.yaml`);
+      assert.ok(fs.readFileSync(openaiYaml, 'utf8').includes('allow_implicit_invocation: false'), `${name} openai.yaml must disable implicit invocation`);
+    } else {
+      assert.equal(isUserOnly, false, `${name} is called internally via Skill tool -> must stay model-invocable`);
+      assert.ok(!fs.existsSync(openaiYaml), `${name} must not block implicit invocation in Codex`);
+    }
   }
 });
 
@@ -116,7 +124,7 @@ test('checkSync catches unwired new skills and passes once README + routing wire
   try {
     fs.mkdirSync(pathMod.join(tmp, 'skills/braining'), { recursive: true });
     fs.writeFileSync(pathMod.join(tmp, 'skills/braining/SKILL.md'), '---\nname: braining\ndescription: test\nlicense: MIT\n---\nbody');
-    fs.writeFileSync(pathMod.join(tmp, '.gitignore'), 'node_modules/\n.env\n.forge/tmp/\n');
+    fs.writeFileSync(pathMod.join(tmp, '.gitignore'), 'node_modules/\n.env\n.forge/\n');
     fs.mkdirSync(pathMod.join(tmp, 'rules'), { recursive: true });
     fs.writeFileSync(pathMod.join(tmp, 'rules/spotlight.md'), 'braining');
     fs.writeFileSync(pathMod.join(tmp, 'README.md'), '| **`/braining`** | ok | use |');

@@ -1,13 +1,7 @@
 ---
 name: braining
-description: >
-  Smart context phase for ANY new idea, feature, or crazy project — runs ONE of two
-  modes automatically: Normal mode (UI-picker interview with recommended defaults and
-  "Explain it simply" until nothing is assumed, saved to .forge/, then build) OR Miracle
-  Map mode (wayfinder-style decision-ticket map in .forge/miracle/ for huge, foggy,
-  multi-session ambitions like building an OS from scratch where route is unknown).
-  Use when user says /braining, "I want to build...", brings a new idea, says "continue"
-  on an unfinished map/plan, or asks to continue an existing map. Normal mode auto-runs a parallel Open-Source Hybrid Scan on non-trivial ideas (popular open-source repos inspected for real core logic -> one hybrid blueprint).
+description: "Run the context phase and plan before building (Normal interview or Miracle Map mode)."
+disable-model-invocation: true
 argument-hint: "[idea in plain words] [--miracle | --no-miracle] [--oss | --no-oss] [--plan-only]"
 license: MIT
 ---
@@ -98,7 +92,7 @@ When chosen: 1) keep question unanswered on frontier; 2) explain ONLY that conce
 - Medium / big clear idea: as many frontier rounds as needed until empty — clickable cards are cheap.
 
 ### Lock context on disk
-Save plan to **`.forge/plans/<slug>.md`** (create `.forge/plans/`, ensure `.forge/tmp/` in `.gitignore` — never root `.md` reports):
+Save plan to **`.forge/plans/<slug>.md`** (create `.forge/plans/`, ensure **`.forge/`** is in `.gitignore` — private plans/memory stay out of git — never root `.md` reports). Also ensure `.env` and `.env.*` are ignored with `!.env.example`:
 
 ```markdown
 # <Feature name>
@@ -108,6 +102,9 @@ Save plan to **`.forge/plans/<slug>.md`** (create `.forge/plans/`, ensure `.forg
 
 ## Locked decisions
 - <Decision topic>: <what we chose> — <1-line why>
+
+## Acceptance (user stories)
+- As a <user>, I can <plain action> so that <benefit> — check: <visible pass condition>
 
 ## Out of scope (do NOT build)
 - <explicitly deferred item>
@@ -128,5 +125,18 @@ Then show ≤5-bullet summary + ONE UI confirmation card:
 1. `Start building (Recommended)`
 2. `Save and stop for now` (keep `now.md` `Status: paused` so a fresh chat resumes cheaply)
 3. `Grill one more area`
+
+### Mid-build change flow (`change-plan` — when human changes mind mid-build)
+If human says "actually add X", "drop Y", or changes a locked choice while building (and no Miracle Map is active):
+1. Read `.forge/now.md` and `.forge/decisions.md` (not all old plans). Run `slice-brief.mjs --status` to see done vs open slices.
+2. Grill **ONLY the changed branch**: ask max 1–3 UI cards on decisions the change actually affects (never re-ask untouched settled choices). Look up affected code facts yourself first.
+3. Update `.forge/plans/<slug>.md`:
+   - Update `## Goal`, `## Locked decisions`, `## Out of scope`, and `## Acceptance` lines affected by the change.
+   - Leave every `Done: yes` slice untouched. Rewrite only open (`Done: no`) slices to fit the new decision (renumber remaining slices sequentially so `Slice K` numbers stay clean and `Depends on` references match). If a half-built slice is invalidated, keep its useful finished code and adjust its slice goal — note what changed in 1 line.
+4. Update `.forge/decisions.md`: mark replaced line `superseded by D-xx` (or remove old text on next merge) and add new `D-xx` line. Update Rejected list if an idea was ruled out.
+5. Overwrite `.forge/now.md` (`Next step: continue building slice <next open>`). Then **resume building immediately** via `slices-forging` / active `swarming` — no full restart, no re-asking untouched context.
+
+### Human-only secret setup (never ask for keys in chat)
+When a pause is for API keys/passwords/OAuth secrets: NEVER ask human to paste keys into chat. Write a wizard spec JSON to `.forge/tmp/wizard/<slug>.json` and give one command for their own terminal: `node <abs-path>/scripts/setup-wizard.mjs --root . --spec <spec>` (masked input, opens dashboard, writes `.env` 600 + `.env.example` + `.gitignore`, optional `--gh-secrets`). After human confirms done, verify with `--check` (outputs missing var names only).
 
 On **Start building**: small task → invoke **`slices-forging`**; medium/multi-session → invoke **`slicing`** then **`slices-forging`**. To invoke another skill, use your Skill tool if available; otherwise read its installed `SKILL.md` and follow it.

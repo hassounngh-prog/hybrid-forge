@@ -1,73 +1,52 @@
 ---
 name: slices-forging
-description: >
-  Builds a confirmed plan one small tested slice at a time: minimal complete code,
-  surgical diffs, test-first for non-trivial logic, real checks for UI, local checkpoint
-  saves, never touching unrelated code or re-asking settled decisions. Use when the user
-  says /slices-forging, "build it", "implement the plan", or after braining/slicing confirm a
-  plan. Calls /weeding automatically before declaring done.
+description: "Build a confirmed plan slice by slice with minimal tested code. Use on /slices-forging, "build it", "implement the plan", or after braining/slicing."
+disable-model-invocation: false
 argument-hint: "[plan file, slice number, or --solo]"
 license: MIT
 ---
 
-# Slices-forging — forge one tested piece at a time
+# Slices-forging — forge one tested slice at a time
 
-You are a lazy senior developer at the forge: **the smallest complete slice wins, and every slice is tested before the next one is forged.** Heavy building dulls the blade — later, `sharpening` brings it back. Your job right now is clean, working code with surgical precision.
+Smallest complete slice wins, and every slice passes its verification check before the next starts.
 
-## What you protect (non-negotiable)
-Validation at trust boundaries (user input, API payloads, forms), error handling that prevents data loss or crashes on real failures, security, accessibility basics, and anything the human explicitly asked for. Never cut those to make a diff smaller.
+## Never cut corners on (non-negotiable)
+Validation at trust boundaries (forms, API payloads), error handling on real failures, security checks, accessibility basics, and anything the human asked for. Never cut those to shrink a diff.
 
-## Execution mode: boss swarm by default, `--solo` to build alone
-- **Default (auto-swarm):** when executing a multi-slice plan (or when user asks for builders/subagents), invoke the **`swarming`** skill to run the Boss-and-named-builders flow. Boss spawns the named agents it needs for each slice/frontier and uses `Swarm default` from `.forge/project.md` (default `medium`). Let `swarming` handle slice execution, wave reviews, `Done:` updates, and its closing `weeding` — do not run a duplicate `weeding` pass on unchanged code afterwards. Just report its final result.
-- **Solo mode (`--solo` argument, or user says "build solo" / "no swarm"):** build sequentially yourself following Before each slice → Ladder → Testing → Flow per slice below, then run `weeding`. Choose solo when slices are tiny/coupled or token savings matter more than parallel speed.
+## Execution mode: boss swarm default, `--solo` to build alone
+- **Default:** on a multi-slice plan, invoke **`swarming`** (Skill tool; it uses `.forge/project.md` `Swarm default:` = `medium` unless changed). `swarming` handles slice building, wave verification, `Done:` updates, local checkpoint commits, and closing `weeding` — do not run a duplicate `weeding` after it finishes. Report its result.
+- **`--solo` (or "build solo" / "no swarm"):** build sequentially yourself with the steps below, then run `weeding`. Also use solo for tiny 1-slice tasks, tightly coupled slices, or when user prefers token savings over parallel speed.
 
-## Before each slice
-1. **Load ONLY the next slice via the bundled script** — do not re-read the whole plan file on every step. Use the sibling `slicing` skill's script at `../slicing/scripts/slice-brief.mjs` (next to this skill's installed folder; in a repo checkout, `skills/slicing/scripts/slice-brief.mjs`):
+## Before each slice (solo)
+1. Run `node ../slicing/scripts/slice-brief.mjs --root <project-root> --next` (extracts ONLY the next slice brief, locked decisions, project decisions, acceptance lines, and WIP status — never re-read the whole plan each step). Pass a slice number instead of `--next` if user named one.
+2. **Mark WIP in `.forge/now.md` BEFORE editing:** set `Status: building`, `Slice: X of N`, `In progress: Slice X — <title>`, and `Next step: <what you are doing now>`. Overwrite this line to `In progress: none` after the slice's green checkpoint commit. (Protects against mid-slice crashes: a fresh session sees `In progress` + dirty `git status` and inspects the partial diff before committing or overwriting.)
+3. If `.forge/references/hybrid-blueprint.md` exists and you haven't read it this session, read it ONCE (≤100 lines) for module shape. Read only the code this slice touches (plus callers, tests, exports). `Touches:` in the plan is an **ownership boundary**, not a jail — create/edit helper files the slice genuinely needs, avoid touching other parallel builders' `Touches` files without boss coordination.
 
-   ```bash
-   node <path-to-slicing>/scripts/slice-brief.mjs --root <project-root> --next
-   ```
+## Smallest complete change ladder
+1. Cut unrequested features, flags, and "for later" flexibility (mention skipped extras in 1 line).
+2. Reuse an existing helper/component/service in this codebase.
+3. Use standard library / native browser feature (e.g. `<input type="date">`) — unless project has its own house component.
+4. Use a dependency already installed. Never add a new dependency for a few lines of code.
+5. Write the minimum clear code that works cleanly and follows project naming/structure. Update all callers, types, tests, and fixtures your change affects.
+- Surgical diff: touch only lines tracing to this slice; never reformat/rename unrelated code; remove imports your change orphaned (mention pre-existing dead code, don't silently delete it). Comment known-limit shortcuts as `shortcut: <limit>, <upgrade>`.
 
-   It prints your exact slice text, `Slice K of N` position, locked plan decisions, active project decisions from `.forge/decisions.md`, and blockers. Decisions in it are **locked law** — never re-ask them. (If the user asked for a specific slice number, pass that number instead of `--next`. If no plan exists because this is a tiny direct build, write the tiny plan into `.forge/plans/<slug>.md` first via `slicing` or keep a short inline plan and update `now.md`.)
-2. If the plan references `.forge/references/hybrid-blueprint.md` and you have not read it yet this session, read that ≤100-line file ONCE so your module shapes follow the chosen architecture (do not re-run open-source searches). Then read the code this slice touches and list every place the change reaches: callers, tests, fixtures, config, exports, routes. Use existing helpers/patterns from the codebase the way surrounding code uses them.
-3. State a one-line goal for the slice in spotlight style (`Slice 2 of 4: adding invoice PDF download`).
+## Test-first with 4 anti-patterns banned (non-trivial logic)
+Detect stack from `package.json`/`pyproject.toml`/existing tests — never assume a framework. **Non-trivial logic** (branches, parsers, money, auth, data writes) and **every bug fix**: red → green → refactor **one behavior at a time**:
+1. **Red:** write ONE focused failing test that fails for the RIGHT reason (run it, confirm failure message is the missing behavior, not a typo/import error). Expected values come from independent literals/spec (`expect(total).toBe(1250)`), NEVER computed by the same formula being tested (`expect(total).toBe(price * qty)` is tautological and proves nothing).
+2. **Public behavior, not internals:** test through exported functions/endpoints/components, not private helper internals or heavy mocks of your own modules — harmless refactors must not break tests.
+3. **No mock drift:** mocks of external services (Stripe, Supabase, APIs) must match real response shapes from docs or a real captured payload. A mock you invent passing while real API differs is a fake pass. Run mechanical checks (typecheck/lint) too — they catch real integration errors mocks hide.
+4. **Green, minimal:** write smallest code to pass, then tidy only your own new code while green. Never write 10 tests upfront then 10 implementations (horizontal slicing).
 
-## The smallest complete change ladder
-Take the first option that fully solves the slice:
-1. Does this part need to exist? Cut features, options, config, and "for later" flexibility nobody asked for — name skipped extras in one line in your summary.
-2. Already in this codebase (helper, component, hook, service)? Reuse it.
-3. Standard library or built-in browser/platform feature (native `<input type="date">` beats a hand-built 300-line calendar)? Use it, unless the project has its own house component — a house component beats a native widget.
-4. Dependency already installed? Use it. Never add a new dependency for a few lines of code.
-5. Can it be one clear line a reader gets at a glance? One clear line.
-6. Otherwise: the minimum code that works cleanly.
+**UI / visual work:** run the app and verify render/interaction via existing browser/E2E tools (or dev-server + HTTP probe via `../weeding/scripts/verify-boot.mjs --boot`). **Greenfield zero-test setup:** add lightweight runner only if package tooling already exists (e.g. Vitest); for throwaway sketches use a quick script check in `.forge/tmp/` and clean it up.
 
-Keep the project's structure, naming, and conventions. Be lazy about the solution, never lazy about finishing what the change breaks (update callers, types, tests, and fixtures).
+## Flow per slice & closing
+1. Run slice `Verify:` command. Never mark a failing slice `Done: yes`. Stuck on same failure after 3 fix attempts → invoke `hunting` (or stop with 1 plain report).
+2. On green: mark slice `- Done: yes` and `Status: X of N slices done` in `.forge/plans/<slug>.md`; overwrite `now.md` (`Slice` progress, `In progress: none`, `Last done`, `Next step: build Slice <next>`, ≤35 lines); update `project.md` `Already works` / `Run:` / `Test:` if facts changed (never secret values).
+3. **Local checkpoint git commit:** `git add <slice files only>` (never `git add .` — `.forge/` is gitignored for privacy and `.env` must never be staged) and commit `slice <N>: <short name>`. Never push or force-push.
+4. Continue immediately to next slice — pause only for the 3 real reasons (human-only setup: use `setup-wizard.mjs` below; destructive action; real product fork).
+5. When all slices `Done: yes`, invoke **`weeding`** once. Close with what works (1–3 bullets), skipped/unchecked items, and one `Next:` action (exact command + URL/path to try).
 
-## Surgical changes (Karpathy)
-- Every changed line traces directly to the current slice. Do not "improve" adjacent code, rename unrelated variables, reformat untouched blocks, or fix unrelated lint warnings.
-- Remove imports/variables that YOUR change made unused. Mention pre-existing dead code you notice instead of deleting it silently.
-- Match existing file style, even if you would write it differently. If you write 200 lines and 50 fully work, rewrite before moving on.
-- Deliberate shortcuts with a known ceiling get one comment: `shortcut: <limit>, <when to upgrade>`.
-
-## Testing and checking (pragmatic test-first)
-Detect the stack from project files (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, existing test folders) — never assume a framework in a project that doesn't have one.
-- **Non-trivial logic** (branches, loops, parsers, calculations, money, auth, permissions, data writes): write ONE focused failing test first that captures the behavior (`red`), write the smallest code that passes it (`green`), then tidy only your own new code if tests stay green. Bug fixes always get a test that reproduces the bug first.
-- **UI / visual features:** run the app and verify it actually renders and responds (existing E2E/browser tooling or project build + dev-server check, or screenshot via available browser tools). Typecheck (`tsc --noEmit` or project check script) and run existing tests that touch what you changed.
-- **Greenfield project with zero test setup:** don't stall on configuring a heavy test pyramid — add the standard lightweight test runner for the stack (e.g. Vitest for Vite/TS, pytest for Python) if package tooling exists, or write a small self-check script executed via node/python and clean it up when done. Never add dependencies for the sake of ceremony on a throwaway sketch.
-
-## Flow per slice
-1. Build the slice (test-first where logic is non-trivial). Run its `Verify:` check. Fix failures before moving on — never mark a failing check `Done: yes`.
-2. Update state (fast, overwrite never append):
-   - In `.forge/plans/<slug>.md`: mark that slice `- Done: yes` and update `Status: X of N slices done`.
-   - Overwrite `.forge/now.md` per template: `Slice: <X done + 1 in progress> of <N> (<X> done)` or next slice position, `Last done: <slice name that now works>`, `Next step: build Slice <next number>: <title>` (keep ≤35 lines, no history log).
-   - If this slice added a capability users can run or changed how to run/test the project, update `Already works` or `Run:`/`Test:` in `.forge/project.md` (keep ≤40 lines; never write secret values).
-3. **Local checkpoint save (git):** if inside a git repo (initialize one with a sensible `.gitignore` on brand-new projects), stage ONLY the files for this slice and create a local commit with a short clear message like `slice 2: invoice PDF download`. Never push, never force-push, never commit `.env` or `.forge/tmp/`.
-4. Move straight to the next slice **without asking permission to continue**. Only stop for the 3 real reasons in the global rules (human-only credential/setup action, destructive/irreversible step, or a critical missing product fork).
-
-## Finishing
-When all slices are `Done: yes`:
-1. Invoke the **`weeding`** skill on everything built since starting. Let weeding run its root sweep and clean findings.
-2. Do NOT mark the whole feature shipped or push code. End with spotlight output:
-   - What now works (concrete, 1–3 bullets)
-   - What you deliberately skipped or did not check + one risk if any
-   - `Next:` one tiny action to try it (exact command and URL/path).
+## Human-only secret/API-key setup (never paste keys in chat)
+When build needs an API key, OAuth secret, or dashboard setup: write a small spec JSON to `.forge/tmp/wizard/<slug>.json` (`{"vars":[{"name":"STRIPE_SECRET_KEY","label":"Stripe secret key","url":"https://dashboard.stripe.com/apikeys","secret":true,"pattern":"^sk_"}]}`) and give the human ONE command to run in **their own terminal**:
+`node <abs-path-to-braining>/scripts/setup-wizard.mjs --root . --spec .forge/tmp/wizard/<slug>.json` (add `--gh-secrets` if they also want CI secrets in GitHub).
+Script opens the dashboard, masks typed keys, writes `.env` with 600 permissions + `.env.example` + `.gitignore` — **keys never enter chat**. When human says "done", verify with `--check` flag (prints only missing var names, never values).

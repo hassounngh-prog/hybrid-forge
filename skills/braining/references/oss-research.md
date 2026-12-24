@@ -68,7 +68,7 @@ License note: <e.g. MIT — code reuse OK with notice | Apache-2.0 — notice re
 - <what breaks in real life that their tests explicitly guard against — cite test file>
 
 ## What NOT to copy (bloat / wrong-fit)
-<enterprise abstractions, heavy deps, premature config, scale complexity our user doesn't need — ponytail lens, 1–2 lines>
+<enterprise abstractions, heavy deps, premature config, scale complexity our user doesn't need — anti-bloat lens, 1–2 lines>
 
 ## Best use for OUR project
 <which part of our idea this repo is best at informing, adapted to our stack>

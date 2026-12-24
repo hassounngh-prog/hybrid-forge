@@ -1,12 +1,7 @@
 ---
 name: extending
-description: >
-  Adds new features, new skills, scripts, rules, or improvements to YOUR hybrid-forge
-  workflow repository end-to-end — even from vague ideas ("I don't know, I want something
-  that..."). Wires README, spotlight routing, cross-skill references, tests, and third-party
-  license notices, runs deterministic sync checks + npm test + root-sweep, and offers live
-  re-install. Use when user says /extending, "add a feature to my workflow", "improve
-  hybrid-forge", "add a skill to my repo", or wants to remix another open-source skill in.
+description: "Add a new skill or feature to the hybrid-forge workflow repo."
+disable-model-invocation: true
 argument-hint: "[what to add or improve — plain words ok] [--from owner/repo] [--install | --no-install]"
 license: MIT
 ---

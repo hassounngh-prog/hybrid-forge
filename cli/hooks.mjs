@@ -2,9 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const HOOK_MARKER = 'evolve-hook.mjs';
+export const SAFETY_MARKER = 'safety-shield.mjs';
+const ALL_MARKERS = [HOOK_MARKER, SAFETY_MARKER];
 
-export function buildHookCommand(evolvingSkillDir) {
-  return `node "${path.join(evolvingSkillDir, 'scripts', 'evolve-hook.mjs')}"`;
+export function buildHookCommand(evolvingSkillDir, scriptName = HOOK_MARKER) {
+  return `node "${path.join(evolvingSkillDir, 'scripts', scriptName)}"`;
 }
 
 function writeJsonAtomic(filePath, data) {
@@ -35,30 +37,34 @@ function stripOurHooks(groups) {
   for (const group of groups ?? []) {
     if (!group || typeof group !== 'object') continue;
     const inner = Array.isArray(group.hooks) ? group.hooks : [];
-    const kept = inner.filter((h) => !String(h?.command ?? '').includes(HOOK_MARKER));
+    const kept = inner.filter((h) => !ALL_MARKERS.some((m) => String(h?.command ?? '').includes(m)));
     if (kept.length > 0) result.push({ ...group, hooks: kept });
   }
   return result;
 }
 
-const HOOK_EVENTS = [
-  { event: 'PreToolUse', matcher: 'Bash' },
-  { event: 'PostToolUse', matcher: 'Bash' },
-  { event: 'UserPromptSubmit' },
-  { event: 'SessionStart' },
-];
-
 export function installClaudeHooks({ settingsPath, evolvingSkillDir }) {
   const settings = readSettings(settingsPath);
   settings.hooks = settings.hooks && typeof settings.hooks === 'object' ? settings.hooks : {};
-  const command = buildHookCommand(evolvingSkillDir);
 
-  for (const { event, matcher } of HOOK_EVENTS) {
-    const cleaned = stripOurHooks(settings.hooks[event]);
-    const group = { hooks: [{ type: 'command', command, timeout: 10 }] };
+  const specs = [
+    { event: 'PreToolUse', matcher: 'Bash|Read|Edit|Write|MultiEdit', script: SAFETY_MARKER, timeout: 5 },
+    { event: 'PreToolUse', matcher: 'Bash', script: HOOK_MARKER, timeout: 10 },
+    { event: 'PostToolUse', matcher: 'Bash', script: HOOK_MARKER, timeout: 10 },
+    { event: 'UserPromptSubmit', script: HOOK_MARKER, timeout: 10 },
+    { event: 'SessionStart', script: HOOK_MARKER, timeout: 10 },
+  ];
+
+  // Strip all our hook entries first so PreToolUse groups merge cleanly without duplicates
+  for (const event of new Set(specs.map((s) => s.event))) {
+    settings.hooks[event] = stripOurHooks(settings.hooks[event]);
+  }
+
+  for (const { event, matcher, script, timeout } of specs) {
+    const command = buildHookCommand(evolvingSkillDir, script);
+    const group = { hooks: [{ type: 'command', command, timeout }] };
     if (matcher) group.matcher = matcher;
-    cleaned.push(group);
-    settings.hooks[event] = cleaned;
+    settings.hooks[event].push(group);
   }
 
   writeJsonAtomic(settingsPath, settings);
@@ -68,7 +74,7 @@ export function installClaudeHooks({ settingsPath, evolvingSkillDir }) {
 export function removeClaudeHooks({ settingsPath }) {
   if (!fs.existsSync(settingsPath)) return false;
   const raw = fs.readFileSync(settingsPath, 'utf8');
-  if (!raw.includes(HOOK_MARKER)) return false;
+  if (!ALL_MARKERS.some((m) => raw.includes(m))) return false;
   const settings = readSettings(settingsPath);
   if (!settings.hooks || typeof settings.hooks !== 'object') return false;
 

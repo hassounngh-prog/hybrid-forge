@@ -1,0 +1,5 @@
+interface:
+  display_name: "Extending"
+  short_description: "Extend hybrid-forge"
+policy:
+  allow_implicit_invocation: false

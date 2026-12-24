@@ -1,64 +1,52 @@
 ---
 name: weeding
-description: >
-  Pulls weeds out of the code and root folder before "done": checks the diff against the
-  locked plan and against clean, lean engineering, pulls root clutter via tidying, runs
-  tests/typecheck, and automatically fixes safe findings it introduced. Use automatically
-  at the end of slices-forging/hunting, when the user says /weeding, "review this", "is this
-  good?", or before opening a PR.
+description: "Review the diff against plan and safety with independent reviewers, run tidying and tests before done. Use on "review this" or after builds."
+disable-model-invocation: false
 argument-hint: "[diff or folder, defaults to current changes]"
 license: MIT
 ---
 
-# Weeding — pull out what doesn't belong
+# Weeding — independent review, safety gate, and clean root before "done"
 
-A garden stays healthy when weeds get pulled regularly, not left to take over. Review the changes, pull out bloat and off-plan work, tidy the root automatically, and leave a clean, tested garden behind.
+Pull weeds before calling work done: review against the plan's user stories with **fresh-context reviewers** (never grade your own homework alone), pass the security gate, run tidying, and prove checks green.
 
-**Built from:** Matt Pocock's two-axis `code-review` (against the plan + against standards), Ponytail's lean anti-bloat review (`ponytail-audit`), Karpathy's surgical-diff test, and automatic root tidying.
+## 1. Scope & position
+- Update `.forge/now.md`: `Status: weeding`, `Next step: independent review + verify-boot`.
+- Diff scope = changes since feature start (branch merge-base or first slice commit, plus uncommitted changes), or user-named path/commit.
+- Read `.forge/plans/<slug>.md` sections `## Goal`, `## Acceptance` (user stories), `## Locked decisions`, `## Out of scope` — review against agreed scope, not personal taste.
 
-## 1. Find the exact diff to review
-- Default scope: everything changed since work started on this feature (merge-base with main/base branch, or since the branch's first slice commit, plus uncommitted changes). If the user named a commit, branch, or folder, review that.
-- Read the locked plan (`.forge/plans/<slug>.md` or the conversation's confirmed spec) first — you review against WHAT was agreed, not just what looks pretty.
+## 2. Root sweep (automatic, changed-only)
+Invoke `tidying` in `changed-only` auto mode (Skill tool, or Read `../tidying/SKILL.md`): runs `../tidying/scripts/root-sweep.mjs`, removes root scratch, checks `.gitignore` covers `.forge/` and `.env*`.
 
-## 2. Run the root sweep (automatic)
-Set `Status: weeding` in `.forge/now.md` (and `Next step: weeding pass + root sweep`). At the end of weeding, set `Status: idle` (or `shipping` if handed to `githubbing`), `Last done: weeding passed — <N> tests green`, `Next step: <one tiny action for human>`.
-Invoke the **`tidying`** skill in **`changed-only` auto mode** (call the Skill tool or read its `SKILL.md`): it runs tidying's root-sweep script (`../tidying/scripts/root-sweep.mjs` relative to this skill), removes session scratch from root, and tidies files this session touched. Never manually reorganize the whole legacy codebase during an automatic weeding pass.
+## 3. Independent review (fresh context, 2 lenses)
+Spawn **two fresh-context read-only reviewer subagents** in parallel (host without subagent tool: run the two checklists yourself after re-reading the raw `git diff`, noting fallback in 1 line). Never paste builder's reasoning into reviewers — give only **diff file/range + plan path + rules below** so they judge code, not excuses:
+- **Reviewer 1 — Spec & Acceptance:** does code deliver every `## Acceptance` user story and `## Locked decisions`? Flag unbuilt/mocked-up UI, dead buttons/routes, missing states, or unrequested extras ("spec creep").
+- **Reviewer 2 — Bugs, Security & Lean:** find real bugs, security holes, data-loss risks, dead code, shallow wrappers, duplicate helpers, and reinvented platform features.
 
-## 3. Hunt two kinds of weeds
+Reviewer output contract (both): `severity (blocker|major|minor) | file:line | concrete failure scenario ("input X causes Y") | smallest fix`. **No vague style advice, no "consider adding", max 5 nits per reviewer.** Deduplicate overlapping findings into one list.
 
-### Axis A — Against the plan (Spec)
-- Something in the locked plan that isn't actually built or wired up (half-built slice, UI button with no handler, unreachable route, missing error state the user was promised).
-- Anything in the code that **wasn't asked for**: extra features, settings, config flags, pages, or "nice extras" nobody requested. The smallest complete change for the plan only.
-- Every changed line traces to the plan or is a necessary consequence of wiring it in.
+## 4. Security & data-safety gate (check every diff touching these areas)
+1. **Row-level security (RLS) / DB permissions:** for Supabase/Firebase/direct client DB access, every user-facing table has RLS enabled with owner-scoped policies. Never trust unauthenticated queries on user tables.
+2. **Secret isolation:** `service_role` / private server keys never appear in client code, `NEXT_PUBLIC_*`/`VITE_*` env vars, or bundled imports. `.env` is gitignored and untracked; `.env.example` updated with new var names (never values).
+3. **Auth at handler level:** protected route handlers, server actions, and API endpoints verify session/permissions **inside the handler itself** — never relying on middleware alone.
+4. **Injection & CORS:** user input parameterized (no string-concatenated SQL), validated at boundaries, `dangerouslySetInnerHTML` sanitized, CORS not `*` with credentials.
+5. **Destructive migrations:** schema changes destructive to existing data need explicit human confirmation (safety shield also blocks `migrate reset`/`DROP DATABASE`/`TRUNCATE`).
 
-### Axis B — Against lean, safe code
-Order by importance: correct, safe, data-safe, tested, fast, lean.
-1. **Bugs & data loss:** wrong result on edge cases (empty, zero, last item, rounding, time zones), errors swallowed silently, unchecked user input at boundaries, broken callers after a signature change, `.env` or secret accidentally staged.
-2. **Bloat & dead weight:**
-   - Dead code: unused functions, exports, imports, files, or config keys (always grep the whole repo including tests/config/string references before calling code unused).
-   - Shallow wrappers: functions/classes that only pass arguments to another function, single-use interfaces/factories with one implementation, abstractions built for imaginary future needs.
-   - Duplicate helpers: two helpers doing the same job in `utils` and `helpers` — keep one, point callers to it (only for code this change introduced or touches, unless user asked for a full refactor).
-   - Reinvented platform: a dependency or 150 lines doing what an existing dependency or built-in platform feature already does in 5 lines.
-   - Unmarked shortcuts: non-trivial shortcuts with a known ceiling that lack a `shortcut: <limit>, <upgrade>` comment.
+## 5. Fix loop with a HARD CAP — max 2 passes
+- **Auto-fix now (no questions):** confirmed blockers/majors and bloat introduced by this session (dead imports, off-plan extras, missing error handling you omitted). Keep fixes minimal; re-run failed checks after each fix.
+- **Ask via ONE UI card (`AskUserQuestion`):** pre-existing issues or changes altering product behavior — Recommended option first (`Fix now (Recommended)` vs `Leave for later`), plus `Explain it simply` where technical.
+- **Hard ceiling:** at most **2 fix-and-recheck passes**. After pass 2 still red (or reviewer still finds a blocker), **STOP editing**, report exact failing output and remaining file:line items plainly with 1 recommended next step. Never loop indefinitely.
 
-## 4. Verify — concrete cases or it isn't a finding
-Every finding needs a concrete scenario ("input X produces Y" or "plan says A, code does B"). No "consider adding", no vague style taste, no speculative refactors. Never flag a `shortcut:` comment that names its limit unless the project's real load already crosses it.
+## 6. Deterministic checks (`verify-boot.mjs`)
+Run `node ../weeding/scripts/verify-boot.mjs --root <project-root>` (resolves to `skills/weeding/scripts/verify-boot.mjs` from this skill folder). Add `--boot` for web apps with a start script (or `--boot --cmd "npm run dev" --port 4319`) so a real server boot and HTTP probe is verified, not just unit tests. Non-Node stacks: run stack-native test/typecheck/build commands.
 
-## 5. Act without dumping homework on the human
-The human is not a senior reviewer — don't hand them a list of 15 things to fix yourself.
+## 7. Auto-evolution check + close (silent when clean)
+Run `node ../evolving/scripts/evolve-ledger.mjs review --root <project-root>`. If recurring items print, follow `evolving` Mode `auto` (project-local auto-promote; global stays pending — 1-line mention). If it prints `No recurring lessons to promote yet.`, say nothing about it.
 
-- **Auto-fix (do it now, no question needed):** dead imports/code introduced by this session, off-plan extras introduced by this session, unrequested config, `.gitignore` gaps, missing tests for risky logic you just wrote, clear bloat/wrappers in your own diff, root clutter handled by `tidying`. Keep fixes minimal and re-verify after.
-- **Ask via UI picker (`AskUserQuestion`):** anything pre-existing (not introduced by this session) that is safe to leave, or any change that alters product behavior. Show at most 4 items per card with a recommended choice (`Fix now (Recommended)` vs `Leave as-is` or `Explain it simply` option when technical).
-- **Always stop and confirm before:** deleting a pre-existing file you did not create in this session, destructive schema changes, or touching unrelated files.
+Update `.forge/now.md`: `Status: idle` (or `shipping` if user asks to ship), `Last done: weeding passed — <X> tests green` (or `blocked on <item>`), `Next step: <one human action>`, and clear `In progress: none`.
 
-## 5.5 Lightweight auto-evolution check (silent when clean)
-Run `node <abs-path-to-evolving-skill>/scripts/evolve-ledger.mjs review --root <project-root>` (evolving is installed alongside this skill). If it prints recurring candidates, follow **`evolving`** Mode `auto` triage to auto-promote project-local items (global items stay pending — mention in 1 line only, never block). If it prints `No recurring lessons to promote yet.`, do nothing and never mention it in output.
-
-## 6. Re-run checks and report in spotlight style
-Run the project's tests, typecheck, and build (whichever scripts exist — check `package.json` scripts first, never guess command names). Everything must pass before saying done. Do not push to GitHub.
-
-Reply format (short, scannable, zero preamble):
-1. **Weeds pulled:** what you cleaned/fixed (max 5 bullets, grouped).
-2. **Left for later / skipped:** what you deliberately left alone and why (1 line per item, plus `Not checked:` anything you couldn't run).
-3. **Checks:** exact command(s) run and pass/fail counts.
-4. **Next:** one concrete action for the human (e.g. `Next: open http://localhost:3000/invoices and download one PDF — or type /githubbing to prepare the commit.`).
+Reply in spotlight style (concise, no preamble):
+1. **Result** (1 line: clean & verified, or what still blocks).
+2. **Weeds pulled / security checks** (max 5 bullets).
+3. **Checks run** (exact commands + pass/fail counts; list anything `Not checked:` honestly).
+4. `Next:` one tiny action for the human (e.g. try one flow, or type `/githubbing`).

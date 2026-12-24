@@ -1,7 +1,7 @@
 node_modules/
 dist/
 coverage/
-.forge/tmp/
+.forge/
 *.tgz
 .DS_Store
 .env

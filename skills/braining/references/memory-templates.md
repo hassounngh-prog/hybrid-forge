@@ -11,6 +11,7 @@ Overwritten at each step change by `braining`, `slicing`, `slices-forging`, `hun
 Plan: .forge/plans/<slug>.md
 Slice: <K> of <N> (<X> done)
 Status: <braining|slicing|building|swarming|debugging|weeding|shipping|idle>
+In progress: none   # or "Slice <X> — <title>" BEFORE editing; clear after green commit
 Last done: <one short phrase — what now works>
 Next step: <one exact action the agent can do without asking the human>
 

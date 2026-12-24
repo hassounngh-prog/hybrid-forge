@@ -88,6 +88,15 @@ Whenever you think of a new feature or improvement for your workflow itself, you
 - `--from owner/repo` → fetches an external open-source skill cleanly via `oss-research.mjs`, remixes it in our style, and records its `LICENSE` in `THIRD_PARTY_NOTICES.md`.
 - Ends with a deterministic `check-sync.mjs` check (README table == actual skills folders, spotlight routes every skill, scripts executable, clean root), `npm test`, a local git commit, and an optional live re-install.
 
+
+## Privacy, `disable-model-invocation`, safety, and verification
+
+- **Your plans stay private:** `.forge/` is gitignored by default. GitHub clones of your repo never contain your brainstorms, decisions, or maps. To deliberately share a single plan file: `git add -f .forge/plans/<slug>.md`.
+- **Two kinds of skills (Matt Pocock pattern):** `braining`, `githubbing`, `extending`, and `spotlight` have `disable-model-invocation: true` (Claude Code) and `agents/openai.yaml` `allow_implicit_invocation: false` (Codex) — they only run when you call them (`/braining`, `/githubbing`, `/extending`, `/spotlight`) or when you explicitly say their intent so Spotlight reads their SKILL.md. The 8 engine skills stay model-invocable so `braining` → `slicing` → `slices-forging` → `swarming` → `weeding` chains automatically.
+- **Change your mind mid-build anytime:** say *"actually let's add Google login"* or *"drop Stripe for now"* — `braining`'s `change-plan` flow re-grills only the changed branch (max 1–3 cards), keeps `Done: yes` slices intact, rewrites only open slices, and resumes building.
+- **Secrets never touch chat:** if a build needs Stripe/Supabase/OpenAI keys, the agent gives you one command to run in your own terminal using `setup-wizard.mjs`. Your typing is masked, `.env` is saved with locked permissions, and the agent checks setup with `--check` (sees only variable names, never values).
+- **Safety shield + crash recovery:** destructive DB/git commands and `.env` reads are blocked by a local hook; half-finished work is marked `In progress` in `now.md` so a fresh chat inspects `git diff` before touching it. Reviews run with fresh-context reviewer subagents, max 2 fix passes, and a real `verify-boot.mjs` boot check.
+
 ## 4. Turning off Spotlight output style
 
 If you ever want long, chatty, default-agent answers for a session: type **`/spotlight off`**.

@@ -6,7 +6,7 @@ Full MIT license terms are reproduced for each source below as required by MIT.
 
 ## 1. Matt Pocock — `mattpocock/skills`
 Source: https://github.com/mattpocock/skills
-Inspired: grilling (design tree, frontier rounds, facts vs decisions), wayfinder (map of decision tickets, fog of war, one-ticket-per-session — merged as Miracle Map mode inside `braining`), to-spec, to-tickets, tdd, diagnosing-bugs, code-review, pr, retro.
+Inspired: grilling (design tree, frontier rounds, facts vs decisions), disable-model-invocation user/model-invoked split + agents/openai.yaml pattern, git-guardrails-claude-code PreToolUse destructive-git blocking, 4 test anti-patterns in tdd, 3-5 hypotheses/redaction/minimization in diagnosing-bugs, parallel subagent code-review, wayfinder (map of decision tickets, fog of war, one-ticket-per-session — merged as Miracle Map mode inside `braining`), to-spec, to-tickets, tdd, diagnosing-bugs, code-review, pr, retro.
 ```
 MIT License
 
@@ -294,3 +294,8 @@ Apache-2.0 inspirations (protocol concepts only, no code copied verbatim):
 Unlicensed public ideas referenced conceptually (clean reimplementation only, no source text copied):
 - pskoett/self-improving-agent — PostToolUse Bash failure keyword scanning concept (reimplemented in zero-dep Node, generalized). License file not present upstream.
 - haddock-development/claude-reflect-system — fingerprint deduplication and cross-repo (>=2 projects) promotion concept. License file not present upstream; all Node code written from scratch.
+
+## 11. Claude Code official docs & December 2026 best-practice guidance (concept references only)
+- Anthropic / Claude Code official documentation (https://code.claude.com/docs/en/skills and https://code.claude.com/docs/en/hooks): `disable-model-invocation`, `PreToolUse` exit-2 block protocol, hook `settings.json` matcher semantics, CLAUDE.md economy and protecting hook/evaluation files from agent edits. No source code copied.
+- Lydia Hallie, "Rethinking Claude Code best practices" (December 2026): context economy, deterministic verify loops, hook-protected checks, bounded reviewer-fixer loops. Principles only; no text copied.
+- Karpathy `autoresearch` (https://github.com/karpathy/autoresearch, MIT / Apache-2.0 upstream notice: repository README states MIT): single-metric benchmark ratchet with read-only evaluation harness and simplicity tie-breaking (clean-room reimplementation in our file-snapshot lab).

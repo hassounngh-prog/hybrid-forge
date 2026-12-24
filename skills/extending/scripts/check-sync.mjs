@@ -20,6 +20,7 @@ export function checkSync(rootDir) {
       .sort()
     : [];
 
+  let totalDescChars = 0;
   // 1. Frontmatter & line caps & referenced bundled files
   for (const name of names) {
     const file = path.join(skillsRoot, name, 'SKILL.md');
@@ -33,6 +34,16 @@ export function checkSync(rootDir) {
     if (!new RegExp(`^name:\\s*${name}\\s*$`, 'm').test(fm)) errors.push(`${name}: frontmatter name does not match folder name`);
     if (!/^description:/m.test(fm)) errors.push(`${name}: missing description in frontmatter`);
     if (!/^license:\s*MIT\s*$/m.test(fm)) errors.push(`${name}: missing license: MIT in frontmatter`);
+    const descMatch = fm.match(/description:\s*"([^"]*)"/) || fm.match(/description:\s*([^\n]+)/);
+    totalDescChars += descMatch ? descMatch[1].length : 0;
+    if (descMatch && descMatch[1].length > 200) errors.push(`${name}: description ${descMatch[1].length} chars exceeds 200-char budget`);
+    const dmiMatch = fm.match(/disable-model-invocation:\s*(true|false)/);
+    const isUserInvoked = dmiMatch ? dmiMatch[1] === 'true' : false;
+    const openaiYamlPath = path.join(skillsRoot, name, 'agents/openai.yaml');
+    if (isUserInvoked) {
+      if (!fs.existsSync(openaiYamlPath)) errors.push(`${name}: disable-model-invocation true but missing agents/openai.yaml`);
+      else if (!fs.readFileSync(openaiYamlPath, 'utf8').includes('allow_implicit_invocation: false')) errors.push(`${name}: agents/openai.yaml missing allow_implicit_invocation: false`);
+    }
     const lineCount = text.split('\n').length;
     if (lineCount > 220) errors.push(`${name}: SKILL.md too long (${lineCount} lines > 220)`);
 
@@ -79,6 +90,12 @@ export function checkSync(rootDir) {
     errors.push(`root-sweep [${issue.severity}] ${issue.item}: ${issue.code}`);
   }
 
+  if (spotlight.length > 4500) {
+    errors.push(`rules/spotlight.md exceeds 4500-char per-turn token budget`);
+  }
+  if (totalDescChars > 2600) {
+    errors.push(`Total skill description chars ${totalDescChars} exceeds 2600 budget`);
+  }
   return { ok: errors.length === 0, skillCount: names.length, skills: names, errors };
 }
 

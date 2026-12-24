@@ -1,12 +1,7 @@
 ---
 name: swarming
-description: >
-  Multi-agent boss-and-crew orchestration with named agents and three token-controlled
-  modes (lite, medium, full). The Boss delegates hands-on work to named specialist
-  agents instead of building everything alone, using shared scout notes, disjoint file
-  ownership (or git worktrees in full), disk artifacts, and compact status reports.
-  Use when the user says /swarming, "swarm", "spawn agents", "use multiple agents",
-  or automatically during slice builds via slices-forging (unless --solo).
+description: "Run named agents in parallel modes (lite, medium, full). Use on "swarm", "multiple agents", or via slices-forging."
+disable-model-invocation: false
 argument-hint: "[lite|medium|full] [task or plan]"
 license: MIT
 ---
@@ -80,7 +75,7 @@ If the user explicitly passed a mode, persist it in `.forge/project.md` as `Swar
 
 1. Run final build/typecheck/tests yourself to confirm green (never trust worker claims alone).
 2. Spawn named **read-only Reviewers in parallel** on the integrated diff:
-   - `lite`/`medium`: `Sam (Spec & Bugs)` + `Max (Bloat & Dead code — ponytail rules)`.
+   - `lite`/`medium`: `Sam (Spec & Bugs)` + `Max (Bloat & Dead code — lean anti-bloat rules)`.
    - `full`: add `Nora (Security & Data safety)` too.
    - Have them write findings to `.forge/tmp/swarm/reports/review-<name>.md` (each finding with concrete failure case + file:line) and return ≤8 lines. Boss reads the report files, **deduplicates findings into one list**, fixes clear-cut small issues itself (≤5 lines each) or spawns ONE named Fixer agent (`Kai`) for larger fixes — never parallel-fix overlapping files — then re-runs tests.
 3. Update `.forge/now.md` (`Status: weeding` then `idle`, `Last done`, `Next step`), `.forge/project.md` (`Already works` facts + `Swarm default` preserved), and plan `Done:` flags.

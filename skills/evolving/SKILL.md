@@ -1,12 +1,7 @@
 ---
 name: evolving
-description: >
-  Automatic self-improvement system: zero-token capture hooks record recurring command
-  failures and user corrections, promotes repeated lessons into deterministic command
-  guards, regression tests, verified project skills, or rules (project-local auto, global
-  with confirmation), and runs an on-demand benchmark evolution lab that hill-climbs a
-  skill against real test cases with keep/revert. Use on /evolving, automatically after
-  weeding/githubbing, or when user asks the agent to learn/improve itself.
+description: "Auto-promote recurring hook-captured failures/corrections into guards or tests, or run the skill benchmark lab. Use on /evolving or after weeding/githubbing."
+disable-model-invocation: false
 argument-hint: "[auto | global | <skill-name> [--rounds N] [--yes]]"
 license: MIT
 ---

@@ -1,11 +1,7 @@
 ---
 name: slicing
-description: >
-  Slices a confirmed plan, spec, or conversation into 3-8 small vertical slices
-  (steps), each producing a working, testable piece and declaring its own verification
-  check, saved into .forge/plans/. Use after braining confirms context, when a task is
-  too big for one context window, or when the user says /slicing or "break this into
-  steps". Skips ceremony for tiny tasks.
+description: "Slice a confirmed plan into small testable steps in .forge/plans/. Use after braining or on "break this into steps"."
+disable-model-invocation: false
 argument-hint: "[plan file or feature]"
 license: MIT
 ---
@@ -14,19 +10,19 @@ license: MIT
 
 Take the confirmed context from `braining` (or the current conversation / spec) and slice it into pieces that can be built one at a time without the AI losing the plot.
 
-**Quality engines inside:** Matt Pocock's spec synthesis and tracer-bullet slicing (each slice cuts through the stack to deliver a visible piece of value, not a horizontal layer of "all models" then "all APIs"), with Ponytail's minimalism and Karpathy's verifiable goals. Heavy ceremony (issue trackers, GitHub labels, ticket graphs) is removed.
-
 ## Rules
 
 1. **Never re-interview on settled decisions.** Read `## Locked decisions` in `.forge/plans/<slug>.md` (or the current confirmed plan) and treat them as law. Only ask via UI question tool if a genuinely missing fork blocks slicing — never re-ask preferences.
 2. **Slice vertically, in walking-skeleton order.** Slice 1 = thinnest end-to-end version that runs (user can see/try something real). Later slices add behavior, edge cases, and polish. Never slice as "step 1: all database tables, step 2: all backend, step 3: all UI".
 3. **Fewest slices that still work:** 3–8 slices for medium/large work. Fold trivial steps into the slice before them. For tiny tasks (1–2 slices), skip creating extra files and write the short step list directly into the existing plan file's `## Build plan`.
 4. **Every slice has a verification check.** State `verify:` as a concrete command, test, or manual check that proves this slice works (e.g. `verify: npm test -- invoice.test.ts`, or `open /invoices, create client, download PDF shows line items`).
-5. **Plan clean file locations upfront.** Each slice names the exact folders/files it will create or touch, matching the project's existing structure and the Clean Root Law (no root clutter, no `utils` duplicates, no `.md` report files).
+5. **Plan ownership boundaries.** Each slice lists its expected `Touches` paths as an **ownership boundary** for parallel builders — builders may create needed helper files for their slice and should avoid other active builders' `Touches` files (matches Clean Root Law: no root clutter or `.md` reports).
 
 ## Write into `.forge/plans/<slug>.md`
 
-Update the `## Build plan` section of the plan file (never create a second `PLAN-v2.md` or root `TODO.md`):
+Update the plan file (never create a second `PLAN-v2.md` or root `TODO.md`). Ensure `.gitignore` ignores **all of `.forge/`** (keeps plans and memory private on this machine — user can opt out per-file with `git add -f` if they ever want to commit a plan).
+
+First write (or update) a short `## Acceptance (user stories)` section — 3–7 plain user-level outcomes the human can actually verify without reading code (`- As a <user>, I can <action> so that <benefit> — check: <visible pass condition>`). Then write `## Build plan`:
 
 ```markdown
 ## Build plan
