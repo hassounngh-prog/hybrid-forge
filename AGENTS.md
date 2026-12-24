@@ -20,3 +20,7 @@ These rules apply when you (an AI agent) are working inside THIS repository to e
 - Changing agent folders or marker formats? Update tests in `test/cli.test.mjs` and the Supported agents table in `README.md`.
 - Borrowing new material from an external skill repo? Verify its license and add the full notice + attribution to `THIRD_PARTY_NOTICES.md`.
 - Never touch `.codebuddy` directories.
+
+## Publishing & releases
+
+See `docs/PUBLISHING.md` for the full runbook. Releases use tags (`npm version patch|minor|major` + `git push --follow-tags`) and npm Trusted Publishing (OIDC) via `.github/workflows/release.yml`. Run `scripts/verify-release.mjs` to check tag matches version.

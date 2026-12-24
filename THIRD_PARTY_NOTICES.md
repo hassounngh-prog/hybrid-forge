@@ -1,13 +1,13 @@
 # Third-Party Notices & Attribution
 
-hybrid-forge is an original remix inspired by ideas from the MIT-licensed projects below.
-Its skill texts were rewritten from scratch to form one cohesive workflow, and no source skill text is copied verbatim as a standalone file.
-Full MIT license terms are reproduced for each source below as required by MIT.
+`hybrid-forge` is an original MIT-licensed remix: all skill prose, CLI code, hook scripts, and helper scripts were written from scratch in our own structure and voice. No upstream `SKILL.md` or source file is redistributed verbatim as a standalone file. General algorithms, workflows, and ideas inspired specific mechanics, and every known source is credited below.
 
-## 1. Matt Pocock — `mattpocock/skills`
+For MIT-licensed inspirations we reproduce each project's MIT copyright and permission notice below (required for any substantial portions of ideas/structure derived from MIT work, and good open-source practice for concept-only inspirations alike).
+
+## 1. Matt Pocock — `mattpocock/skills` (MIT)
 Source: https://github.com/mattpocock/skills
-Inspired: grilling (design tree, frontier rounds, facts vs decisions), disable-model-invocation user/model-invoked split + agents/openai.yaml pattern, git-guardrails-claude-code PreToolUse destructive-git blocking, 4 test anti-patterns in tdd, 3-5 hypotheses/redaction/minimization in diagnosing-bugs, parallel subagent code-review, wayfinder (map of decision tickets, fog of war, one-ticket-per-session — merged as Miracle Map mode inside `braining`), to-spec, to-tickets, tdd, diagnosing-bugs, code-review, pr, retro.
-```
+Inspired: grilling (design tree, frontier rounds, facts vs decisions — remixed into `braining`), wayfinder (map of decision tickets, fog of war — merged as `braining` Miracle Map mode), to-spec & to-tickets (`slicing`, user stories), tdd (red-green loop + 4 test anti-patterns), diagnosing-bugs (repro loop, redaction, hypotheses — `hunting`), code-review (two-axis independent subagent review — `weeding`), pr (`githubbing`), retro (`sharpening`), git-guardrails-claude-code (PreToolUse destructive-git blocking concept), and the `disable-model-invocation` user-invoked vs model-invoked split with `agents/openai.yaml`.
+```text
 MIT License
 
 Copyright (c) 2026 Matt Pocock
@@ -31,10 +31,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 2. Ponytail — `dietrichgebert/ponytail`
+## 2. Ponytail — `dietrichgebert/ponytail` (MIT)
 Source: https://github.com/dietrichgebert/ponytail
-Inspired: the smallest complete change ladder, lazy senior dev rules, `shortcut:` comments, lean anti-bloat review.
-```
+Inspired: smallest complete change ladder, lazy senior developer principles, `shortcut:` comment convention, anti-bloat review (`weeding`, `slices-forging`).
+```text
 MIT License
 
 Copyright (c) 2026 DietrichGebert
@@ -58,16 +58,37 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 3. `andrej-karpathy-skills` (Forrest Chang / multica-ai), derived from Andrej Karpathy's observations
-Source: https://github.com/multica-ai/andrej-karpathy-skills
-Inspired: think before coding, simplicity first, surgical changes, goal-driven verifiable execution.
-License: MIT (stated in repository README and plugin manifest; no LICENSE file included in upstream repository).
-Upstream attribution: derived from Andrej Karpathy's public observations on LLM coding pitfalls.
+## 3. `andrej-karpathy-skills` — Forrest Chang (`forrestchang`, multica-ai) (MIT declared in README & plugin manifest)
+Source: https://github.com/multica-ai/andrej-karpathy-skills (license: `MIT` in README `## License` and `.claude-plugin/plugin.json`; no standalone LICENSE file upstream).
+Inspired: think before coding, simplicity first, surgical changes, verifiable goals (merged with minimalism rules in `slices-forging` and Spotlight).
+```text
+MIT License
 
-## 4. `i-have-adhd` — Ayoub Ghriss
-Source: https://github.com/ayghri/i-have-adhd
-Inspired: next-action-first output, restating state across turns, capping visible lists, matter-of-fact errors, no preamble or closing pleasantries, pre-send check.
+Copyright (c) 2026 forrestchang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
+
+## 4. `i-have-adhd` — Ayoub Ghriss (MIT)
+Source: https://github.com/ayghri/i-have-adhd
+Inspired: next-action-first output, state restatement, capping visible lists, matter-of-fact errors, no preamble/closing pleasantries, anti-spiral stopping, pre-send check (`spotlight` rules, `hunting`).
+```text
 MIT License
 
 Copyright (c) 2026 Ayoub Ghriss
@@ -91,10 +112,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 5. `show-me` — Dex Horthy / HumanLayer (via Matt Pocock's `pr` skill)
+## 5. `show-me` — Dex Horthy / HumanLayer (MIT, via inspiration for PR visual summaries)
 Source: https://github.com/humanlayer/skills
-Inspired: concise visual-first PR summaries and small-context diagrams (remixed in `githubbing`).
-```
+Inspired: concise visual-first PR summaries (`githubbing`).
+```text
 MIT License
 
 Copyright (c) 2026 HumanLayer
@@ -118,10 +139,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 6. GSD — `get-shit-done` (Lex Christopherson / gsd-build)
+## 6. GSD — `get-shit-done` — Lex Christopherson (`gsd-build`) (MIT)
 Source: https://github.com/gsd-build/get-shit-done
-Inspired: `STATE.md` digest size discipline, continue-here session continuity, context-window budget awareness (remixed in `.forge/now.md` and Spotlight memory rules).
-```
+Inspired: `STATE.md` digest size discipline, continue-here session continuity, context-budget awareness (remixed in `.forge/now.md` and Spotlight memory rules).
+```text
 MIT License
 
 Copyright (c) 2025 Lex Christopherson
@@ -145,10 +166,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 7. Superpowers — `obra/superpowers` (Jesse Vincent)
+## 7. Superpowers — `obra/superpowers` — Jesse Vincent (MIT)
 Source: https://github.com/obra/superpowers
-Inspired: ledger-based resumption, extracting a single task brief so full plans never pass through controller context (`slice-brief.mjs`), independent-domain parallel rules, compact subagent status returns.
-```
+Inspired: ledger-based resumption, single-slice task brief extraction (`slice-brief.mjs`), independent-domain parallel rules, compact subagent status returns (`swarming`).
+```text
 MIT License
 
 Copyright (c) 2025 Jesse Vincent
@@ -172,10 +193,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 8. Compound Engineering — `everyinc/compound-engineering-plugin` (Every)
+## 8. Compound Engineering — `everyinc/compound-engineering-plugin` — Every (MIT)
 Source: https://github.com/everyinc/compound-engineering-plugin
-Inspired: `ce-bakeoff` bounded competing candidates (in `swarming` full mode), `ce-code-review` concurrent read-only review lenses and launch-receipt honesty.
-```
+Inspired: `ce-bakeoff` bounded competing candidates (`swarming` full mode), `ce-code-review` concurrent read-only review lenses and launch-receipt honesty.
+```text
 MIT License
 
 Copyright (c) 2025 Every
@@ -199,14 +220,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## 9. Multi-agent context principles (public engineering articles)
-- Anthropic — "How we built our multi-agent research system" (https://www.anthropic.com/engineering/multi-agent-research-system): subagent delegation contract (objective, output format, tool guidance, boundaries), scaling effort to complexity, passing artifact references instead of large message payloads.
-- Cognition — "Don't Build Multi-Agents" (https://cognition.ai/blog/dont-build-multi-agents): implicit decisions from parallel writers; disjoint write boundaries.
+## 9. Self-improvement & auto-evolution inspirations
 
-## 10. Self-improvement & auto-evolution inspirations
-MIT-licensed inspirations (notices below):
-- darwin-skill (https://github.com/alchaincyf/darwin-skill) — blind-judged behavioral keep/revert over doc-rubric scores, held-out test split.
-```
+### 9a. `darwin-skill` — Huashu (`alchaincyf`) (MIT)
+Source: https://github.com/alchaincyf/darwin-skill
+Inspired: blind-judged behavioral keep/revert on real test outputs over doc-rubric scores, held-out evaluation split (`evolving` lab).
+```text
 MIT License
 
 Copyright (c) 2026 alchaincyf (花叔)
@@ -229,8 +248,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-- Hermes Agent (https://github.com/NousResearch/hermes-agent) — curator lifecycle safety (archive never delete, pinned protected, only managed skills auto-touched, short descriptions).
-```
+
+### 9b. Hermes Agent — `NousResearch/hermes-agent` (MIT)
+Source: https://github.com/NousResearch/hermes-agent
+Inspired: curator lifecycle safety (archive never delete, pinned protected, only managed items auto-touched, short descriptions).
+```text
 MIT License
 
 Copyright (c) 2025 Nous Research
@@ -264,8 +286,11 @@ Gemini access unless it is approved by Google. The MIT License above applies to
 the software source code and does not grant permission to reuse Nous Research's
 registered client credentials.
 ```
-- self-learning-skills (https://github.com/Kulaxyz/self-learning-skills) — golden-path triage (skill vs note vs skip) and 3 anti-guess promotion gates.
-```
+
+### 9c. `self-learning-skills` — Kulaxyz (MIT)
+Source: https://github.com/Kulaxyz/self-learning-skills
+Inspired: golden-path triage (skill vs note vs skip) and anti-guess promotion gates.
+```text
 MIT License
 
 Copyright (c) 2026 kulaxyz
@@ -288,14 +313,73 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-Apache-2.0 inspirations (protocol concepts only, no code copied verbatim):
-- Official ralph-loop plugin, Anthropic claude-plugins-official (Apache-2.0, https://github.com/anthropics/claude-plugins-official) — Stop-hook block JSON loop protocol, session isolation, atomic state writes, max iteration caps.
-- letta-code (Apache-2.0, https://github.com/letta-ai/letta-code) — self-editing versioned memory.
-Unlicensed public ideas referenced conceptually (clean reimplementation only, no source text copied):
-- pskoett/self-improving-agent — PostToolUse Bash failure keyword scanning concept (reimplemented in zero-dep Node, generalized). License file not present upstream.
-- haddock-development/claude-reflect-system — fingerprint deduplication and cross-repo (>=2 projects) promotion concept. License file not present upstream; all Node code written from scratch.
 
-## 11. Claude Code official docs & December 2026 best-practice guidance (concept references only)
-- Anthropic / Claude Code official documentation (https://code.claude.com/docs/en/skills and https://code.claude.com/docs/en/hooks): `disable-model-invocation`, `PreToolUse` exit-2 block protocol, hook `settings.json` matcher semantics, CLAUDE.md economy and protecting hook/evaluation files from agent edits. No source code copied.
-- Lydia Hallie, "Rethinking Claude Code best practices" (December 2026): context economy, deterministic verify loops, hook-protected checks, bounded reviewer-fixer loops. Principles only; no text copied.
-- Karpathy `autoresearch` (https://github.com/karpathy/autoresearch, MIT / Apache-2.0 upstream notice: repository README states MIT): single-metric benchmark ratchet with read-only evaluation harness and simplicity tie-breaking (clean-room reimplementation in our file-snapshot lab).
+### 9d. `karpathy/autoresearch` — Andrej Karpathy (MIT declared in README)
+Source: https://github.com/karpathy/autoresearch (README `## License` states `MIT`; no standalone LICENSE file upstream).
+Inspired: single-metric benchmark ratchet with read-only evaluation harness, simplicity tie-breaking, and TSV experiment logging (reimplemented using atomic file snapshots, never `git reset`).
+```text
+MIT License
+
+Copyright (c) 2026 Andrej Karpathy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 9e. `claude-reflect-system` — `haddock-development` (MIT declared in README)
+Source: https://github.com/haddock-development/claude-reflect-system (README states `MIT License - Use freely!` with MIT badge; no standalone LICENSE file upstream).
+Inspired: fingerprint deduplication in a bounded ledger and cross-project (>=2 repos) promotion gating. Hook regexes and all Node code in `hybrid-forge` were written independently from scratch (patterns and code differ from upstream).
+```text
+MIT License
+
+Copyright (c) 2026 haddock-development
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 9f. Apache-2.0 projects — protocol concepts only, no code or text copied (clean-room reimplementation)
+The following projects are licensed under Apache-2.0. No source files, snippets, scripts, or text from them are copied, modified, or redistributed in this repository; only general interaction protocols and high-level ideas were studied and reimplemented from scratch in original Node.js code. Attribution is provided voluntarily in good faith:
+- **Official `ralph-loop` plugin** — Anthropic `claude-plugins-official` (Apache-2.0, https://github.com/anthropics/claude-plugins-official): Stop-hook continuation loop concept, session-id isolation, atomic state writes, hard max-iteration caps. Note: hybrid-forge's `evolving` lab intentionally uses an explicit bounded loop (max rounds) rather than a Stop-hook block loop, so sessions never hang.
+- **Letta Code** — `letta-ai/letta-code` (Apache-2.0, https://github.com/letta-ai/letta-code): self-editing memory blocks concept, versioned and recoverable via snapshots.
+
+### 9g. Unlicensed upstream repo — concept-only reference, zero code/text copied
+- **`pskoett/self-improving-agent`** (https://github.com/pskoett/self-improving-agent) has **no license file** upstream (default copyright: all rights reserved on its code and text). Only the non-copyrightable general idea of scanning command results for failure signals after tool calls was studied. Our `evolve-hook.mjs` and `evolve-ledger.mjs` regexes, data structures, ledger format, and scripts were written entirely from scratch — none of its scripts (`handler.js`, `extract-skill.sh`) or text were copied.
+
+## 10. Public engineering articles & official documentation (principles/concepts only, no text copied)
+- **Anthropic** — "How we built our multi-agent research system" (https://www.anthropic.com/engineering/multi-agent-research-system): subagent delegation contract (objective, output format, tool guidance, boundaries), scaling effort to task complexity, artifact references instead of large payloads, measured token multipliers (~4x single agent, ~15x multi-agent).
+- **Cognition** — "Don't Build Multi-Agents" (https://cognition.ai/blog/dont-build-multi-agents): implicit decisions from parallel writers, disjoint write boundaries, shared contract context.
+- **Claude Code official docs** (https://code.claude.com/docs/en/skills and https://code.claude.com/docs/en/hooks): `disable-model-invocation`, `user-invocable`, `PreToolUse` exit-2 blocking protocol, `settings.json` hook matcher syntax, context-economy guidance for CLAUDE.md.
+- **npm official docs** (https://docs.npmjs.com/trusted-publishers): OIDC Trusted Publishing setup for GitHub Actions (requires Node >= 22.14.0 and npm CLI >= 11.5.1).
+- **Lydia Hallie** — "Rethinking Claude Code best practices" (December 2026): CLAUDE.md economy, deterministic verification loops, protecting hook/check files from agent edits, bounded reviewer-fixer loops.
+- **Community standards:** Code of Conduct adapted from Contributor Covenant v2.1 (CC BY 4.0 — attribution retained inside `CODE_OF_CONDUCT.md`).

@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in hybrid-forge failed or behaved unexpectedly
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Do not paste API keys, tokens, or `.env` contents here.** If this is a security vulnerability, use the Security tab to report privately instead.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent did you install for?
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - OpenCode
+        - GitHub Copilot
+        - Gemini CLI
+        - Multiple agents
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Install scope
+      options:
+        - Global (all projects)
+        - Project-local (--project)
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened vs what you expected?
+      description: Plain English is fine. Include exact error text (with secrets removed).
+      placeholder: "I ran `npx hybrid-forge` and expected ..., but ..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. Run command: `...`
+        2. Choose options: `...`
+        3. See: `...`
+    validations:
+      required: false
+  - type: input
+    id: env
+    attributes:
+      label: OS and Node version
+      placeholder: "macOS 15, Node v22.x (or Windows 11 / Ubuntu 24.04)"
+    validations:
+      required: false

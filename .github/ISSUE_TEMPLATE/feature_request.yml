@@ -1,0 +1,19 @@
+name: Feature request / idea
+description: Suggest an improvement or a new skill for hybrid-forge
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What annoying problem are you hitting when building with AI?
+      placeholder: "Right now when I ... the agent always ..."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would your ideal behavior look like?
+      description: Describe what the agent should do in plain English — no need to know skill file names.
+    validations:
+      required: true

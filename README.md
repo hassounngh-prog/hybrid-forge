@@ -1,5 +1,10 @@
 # hybrid-forge
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![npm](https://img.shields.io/npm/v/hybrid-forge)](https://www.npmjs.com/package/hybrid-forge)
+[![CI](https://github.com/YOUR_USERNAME/hybrid-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/hybrid-forge/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org)
+
 **Top skills, forged into one workflow.** One npm command installs a complete AI coding workflow into the agent(s) you pick — with clickable context braining, minimal tested code, automatic clean roots, and plain-English output for ADHD brains.
 
 Built by combining the strongest parts of four great skill packs — and removing the parts that make non-senior builders do all the driving:
@@ -20,10 +25,10 @@ Built by combining the strongest parts of four great skill packs — and removin
 Push this repo to GitHub, then run on your machine:
 
 ```bash
-npx github:YOUR_GITHUB_USERNAME/hybrid-forge
+npx github:YOUR_USERNAME/hybrid-forge
 ```
 
-Replace `YOUR_GITHUB_USERNAME` with your GitHub username. (Works with tags/branches too: `npx github:USER/hybrid-forge#main`.)
+Replace `YOUR_USERNAME` with your GitHub username. (Works with tags/branches too: `npx github:USER/hybrid-forge#main`.)
 
 ### Option B — From npm (after `npm publish`)
 
@@ -176,6 +181,14 @@ Our installer splits the 12 skills the same way `mattpocock/skills` does — **u
 
 ## Make this repo yours (GitHub + npm publish)
 
+> **Full step-by-step walkthrough (with screenshots-level detail, `gh` and browser options, npm Trusted Publishing setup, and troubleshooting): see [`docs/PUBLISHING.md`](docs/PUBLISHING.md).**
+
+To fill your GitHub username, author name, `LICENSE` copyright line, repo URLs, and issue/security links automatically, run:
+
+```bash
+node scripts/configure-publisher.mjs --github YOUR_USERNAME --name "Your Name"
+```
+
 This package is unscoped as `hybrid-forge` (verified free on npm at creation time). To publish under your name:
 
 1. Update `"author"` and `"repository"` in `package.json` with your GitHub username.
@@ -215,3 +228,14 @@ npm test    # runs node:test suites (zero dependencies needed)
 ## Credits & license
 
 MIT — see [LICENSE](LICENSE) and **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** for full license notices and credit to Matt Pocock, Dietrich Gebert (Ponytail), Forrest Chang / Andrej Karpathy, Ayoub Ghriss (`i-have-adhd`), and Dex Horthy / HumanLayer (`show-me`).
+
+
+---
+
+## Contributing, security, and license
+
+- **Contributing:** read [`CONTRIBUTING.md`](CONTRIBUTING.md) — `npm ci && npm run check` runs tests and deterministic sync checks with zero runtime dependencies.
+- **Security policy:** [`SECURITY.md`](SECURITY.md) — report vulnerabilities privately via GitHub Security Advisories (never public issues for security holes).
+- **Changelog & releases:** [`CHANGELOG.md`](CHANGELOG.md) (Keep a Changelog + Semantic Versioning).
+- **Community:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) (Contributor Covenant v2.1).
+- **License & attribution:** MIT — see [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for full copyright and permission notices of every upstream source that inspired a mechanic.

@@ -1,0 +1,48 @@
+name: Release
+
+# Triggered by pushing a tag like v0.1.0 created via `npm version patch` and `git push --follow-tags`.
+# Uses npm Trusted Publishing (OIDC) — no long-lived token secret required once configured on npmjs.com.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted Publishing requires npm >= 11.5.1
+      - name: Update npm CLI for Trusted Publishing
+        run: npm install -g npm@latest
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run checks and verify tag matches package.json version
+        run: |
+          npm run check
+          node scripts/verify-release.mjs --tag "${{ github.ref_name }}"
+
+      - name: Publish to npm with provenance (OIDC)
+        run: npm publish --provenance --access public
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" --verify-tag --generate-notes --latest

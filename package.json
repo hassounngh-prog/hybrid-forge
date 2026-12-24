@@ -1,7 +1,7 @@
 {
   "name": "hybrid-forge",
   "version": "0.1.0",
-  "description": "Your repeatable AI coding workflow: grilled context, minimal tested builds, clean roots, spotlight output. One npm command for all major agents.",
+  "description": "Your repeatable AI coding workflow, one npm command. 12 skills for Claude Code, Codex, Cursor, and more: context braining, minimal tested builds, clean roots, plain-English output.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -17,7 +17,8 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "prepublishOnly": "npm test"
+    "check": "npm test && node skills/extending/scripts/check-sync.mjs --root .",
+    "prepublishOnly": "npm run check"
   },
   "keywords": [
     "agent-skills",
@@ -25,11 +26,25 @@
     "codex",
     "cursor",
     "opencode",
-    "skills",
+    "gemini-cli",
+    "ai-agents",
     "workflow",
+    "developer-tools",
     "adhd"
   ],
   "engines": {
-    "node": ">=18.18.0"
+    "node": ">=20.0.0"
+  },
+  "author": "hybrid-forge contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/hybrid-forge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/hybrid-forge/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/hybrid-forge#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }
