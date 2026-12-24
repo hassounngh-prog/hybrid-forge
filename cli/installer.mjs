@@ -117,10 +117,20 @@ export function install(options) {
   const skillsDirsDone = new Map();
   const ruleFilesDone = new Map();
   const backups = [];
+  const removedStale = [];
 
   for (const target of targets) {
     if (!skillsDirsDone.has(target.skillsDir)) {
       fs.mkdirSync(target.skillsDir, { recursive: true });
+      // Remove stale folders from an older hybrid-forge version (e.g. after renames)
+      for (const entry of fs.readdirSync(target.skillsDir, { withFileTypes: true })) {
+        if (!entry.isDirectory() || skillNames.includes(entry.name)) continue;
+        const dirPath = path.join(target.skillsDir, entry.name);
+        if (isOwnedSkillDir(dirPath)) {
+          fs.rmSync(dirPath, { recursive: true, force: true });
+          removedStale.push(dirPath);
+        }
+      }
       for (const name of skillNames) {
         const { dest, backups: b } = installSkillToDir(
           path.join(packageRoot, 'skills', name),
@@ -149,6 +159,7 @@ export function install(options) {
     skillsDirs: [...skillsDirsDone.entries()].map(([dir, skills]) => ({ dir, skills })),
     ruleFiles: [...ruleFilesDone.keys()],
     backups,
+    removedStale,
     version,
   };
 }

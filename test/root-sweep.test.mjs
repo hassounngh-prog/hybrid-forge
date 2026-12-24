@@ -55,6 +55,24 @@ test('messy root flags stray docs, debug scripts, backup files, and unignored se
   }
 });
 
+test('standard Next.js / Vercel / shadcn root files are never flagged', () => {
+  const dir = makeTmp();
+  try {
+    fs.writeFileSync(path.join(dir, 'package.json'), '{"name":"next-app"}');
+    fs.writeFileSync(path.join(dir, 'vercel.json'), '{}');
+    fs.writeFileSync(path.join(dir, 'components.json'), '{}');
+    fs.writeFileSync(path.join(dir, 'next-env.d.ts'), '');
+    fs.writeFileSync(path.join(dir, 'middleware.ts'), '');
+    fs.writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
+    fs.writeFileSync(path.join(dir, '.gitignore'), 'node_modules/\n.env*\n.forge/tmp/\n');
+    fs.mkdirSync(path.join(dir, 'app'));
+    const report = scanRoot(dir);
+    assert.deepEqual(report.issues, [], JSON.stringify(report.issues));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('package.json test scripts prevent false positives on referenced root test scripts', () => {
   const dir = makeTmp();
   try {

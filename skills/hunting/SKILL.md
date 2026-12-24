@@ -6,6 +6,7 @@ description: >
   the root cause once in shared code, adds a regression test, and cleans up debug traces.
   Use whenever the user reports something broken, failing, slow, throwing, or pastes an
   error — or types /hunting. Never guess-fixes.
+argument-hint: "[paste error or describe broken behavior]"
 license: MIT
 ---
 

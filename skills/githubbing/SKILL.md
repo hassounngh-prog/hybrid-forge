@@ -5,6 +5,7 @@ description: >
   cleanly on a proper branch, and (only with permission via UI picker) pushes and opens a
   clear PR with before/after proof and plain-English risk notes. Use when the user says
   /githubbing, "ship it", "commit this", or "open a PR". Never pushes without asking.
+argument-hint: "[commit / PR / stay local]"
 license: MIT
 ---
 
@@ -29,7 +30,9 @@ Run read-only checks: `git status`, `git branch --show-current`, `git log -n 5 -
 
 ## 3. Decide how far to ship (one UI card)
 Ask with `AskUserQuestion` (never plain text):
-- If the repo has **no remote**: options are `Stay local — done (Recommended)` (finish here) or `Explain pushing simply`. Mention they can add a GitHub remote later.
+- If the repo has **no remote**: check `gh --version` and `gh auth status` quietly first (never print tokens).
+  - If `gh` is installed AND logged in, offer options: `Create private GitHub repo & push (Recommended)` (creates a GitHub repo only you can see and uploads your code), `Create public GitHub repo & push`, `Stay local — done` (finish here, add GitHub later), plus `Explain it simply`. Run `gh repo create <name> --private|--public --source=. --push` ONLY after they pick. Never auto-create a PUBLIC repo — if they don't pick public, default to private.
+  - If `gh` is missing or not logged in, offer `Stay local — done (Recommended)`, `Help me connect GitHub` (step-by-step commands for creating a repo on github.com and pasting the URL, or running `gh auth login`), or `Explain pushing simply`.
 - If the repo **has a GitHub remote** and the user hasn't already told you to open a PR: ask once:
   1. `Push & open PR (Recommended)` — push branch and create a pull request (a page where changes are reviewed before merging into main).
   2. `Push branch only` — upload commits, no PR page yet.

@@ -8,6 +8,7 @@ description: >
   and starts building. Use when the user says /braining, "I want to build...", "make me...",
   or brings a new idea. Preserves the design-tree, frontier-round, facts-vs-decisions
   engine of mattpocock's grilling, with UI-first delivery.
+argument-hint: "[idea in plain words] [--plan-only]"
 license: MIT
 ---
 
@@ -21,18 +22,20 @@ Speak in **Spotlight style** (also installed as global rules): plain English, no
 
 1. **Design tree.** Every decision branches into the smaller decisions that depend on it. Sketch this tree privately before your first round.
 2. **Work in rounds over the frontier.** The *frontier* is every decision whose prerequisites are already settled — the questions you can ask right now without guessing an earlier answer. Ask the whole frontier in one round.
-3. **Recompute after every round.** Answers settle branches and unblock new ones. A question whose answer depends on a still-open question belongs to a LATER round, never the current one.
+   - **Worth-asking filter (no bla-bla questions):** a question earns a card ONLY if its answer changes what gets built, how it behaves for users, what it costs/risks, or who can use it. Cosmetic or default-only details (colors, padding, code style, file names, default labels) NEVER become questions — pick a sensible default and list it under Approved assumptions in one line.
+3. **Recompute after every round.** Answers settle branches and unblock new ones. A question whose answer depends on a still-open question belongs to a LATER round, never the current one. Start each round's first question text with a tiny progress anchor like `Round 2 (settling storage): ...` so the human sees momentum.
 4. **Facts are your job; decisions are the human's.**
-   - Never ask the human a *fact* you can look up yourself: stack, installed dependencies, existing scripts, folder layout, current auth or database setup. Read the files, grep the repo, or dispatch a fresh-context subagent to read external docs before asking.
+   - Never ask the human a *fact* you can look up yourself: stack, installed dependencies, existing scripts, folder layout, current auth or database setup. Read the files, grep the repo, or look up external docs with web tools (or a fresh-context subagent if your harness supports subagents).
    - Look up facts FIRST. Only put real *decisions* (taste, scope, budget, product behavior, trade-offs) to the human.
-5. **Finish when the frontier is empty.** Every branch of the tree visited, every needed fact looked up, nothing silently assumed. Then confirm shared understanding before building.
+5. **Finish when the frontier is empty.** Every branch of the tree visited, every needed fact looked up, nothing silently assumed, and zero questions left that fail the worth-asking filter. Then confirm shared understanding before building.
 
 ## UI picker rules (how you ask)
 
-Use the host's structured UI question tool (`AskUserQuestion` in Claude Code / compatible hosts, or that agent's native structured question UI). Never paste a plain-text wall of questions. (Fallback only if the harness has no UI question tool: one concise numbered text round, each item showing its `Recommended:` answer, short enough to reply `yes` to all.)
+Use the host's structured UI question tool (`AskUserQuestion` in Claude Code / compatible hosts, or that agent's native structured question UI). Never paste a plain-text wall of questions. (Fallback only if the harness has no UI question tool: one concise numbered text round with options `A/B/C`, a `Recommended:` line per question, and one instruction at top: `Reply e.g. "1A 2B" or "yes" for all recommended, or "explain 2" to explain Q2 simply first.`)
 
-- **Page size:** the tool accepts at most 4 questions per call. If a frontier has more than 4 questions, fire sequential tool calls back-to-back with NO prose filler between them — they are one logical round.
-- **Every question gets 2–4 real choices** with short `label`s (1–5 words).
+- **Two hard limits on the tool:** at most **4 questions per call** AND at most **4 options per question** (`maxItems: 4`). Never send 5 options — the call errors out.
+- **Page size:** if a frontier has more than 4 questions, fire sequential tool calls back-to-back with NO prose filler between them — they are one logical round.
+- **Give 2–3 real choices when adding "Explain it simply"** (2–3 + 1 lifeline = max 4 options). Give 2–4 real choices only when the lifeline is not needed. Labels stay short (1–5 words).
 - **Highlight the recommended choice:** put it FIRST in the options array and end its label with `(Recommended)`.
 - **Custom input already exists:** the picker UI provides a free-text box natively. Never waste an option slot on "Other" or "Custom".
 - **Plain-English descriptions (`description` field):** write each option's description in `i-have-adhd`-clear style — 1–2 short sentences saying what the human gets and what it costs in real life (money, setup time, daily hassle). Explain any technical term inline in ≤8 words. Bad: `"Uses SSR for hydration"`. Good: `"Page appears instantly on slow phones; a bit more setup for the server"`.

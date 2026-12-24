@@ -7,6 +7,7 @@ description: >
   tests/build after moving files, and scaffolds clean roots on new projects. Runs
   automatically inside /weeding and on new project scaffolds; also use on /tidying or
   "this repo is messy, clean it up".
+argument-hint: "[all | auto — default auto]"
 license: MIT
 ---
 

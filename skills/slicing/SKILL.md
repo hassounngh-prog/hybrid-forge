@@ -6,6 +6,7 @@ description: >
   check, saved into .forge/plans/. Use after braining confirms context, when a task is
   too big for one context window, or when the user says /slicing or "break this into
   steps". Skips ceremony for tiny tasks.
+argument-hint: "[plan file or feature]"
 license: MIT
 ---
 

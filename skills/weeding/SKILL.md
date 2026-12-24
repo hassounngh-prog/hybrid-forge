@@ -6,6 +6,7 @@ description: >
   tests/typecheck, and automatically fixes safe findings it introduced. Use automatically
   at the end of slices-forging/hunting, when the user says /weeding, "review this", "is this
   good?", or before opening a PR.
+argument-hint: "[diff or folder, defaults to current changes]"
 license: MIT
 ---
 

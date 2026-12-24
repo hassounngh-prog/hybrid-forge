@@ -124,6 +124,27 @@ test('uninstall never removes unrelated user skills', () => {
   }
 });
 
+test('install removes stale owned skills from older versions but leaves user folders', () => {
+  const home = makeTmp();
+  try {
+    install({ agentIds: ['claude-code'], scope: 'global', homeDir: home });
+    const staleDir = path.join(home, '.claude/skills/old-renamed-skill');
+    fs.mkdirSync(staleDir, { recursive: true });
+    fs.writeFileSync(path.join(staleDir, 'SKILL.md'), 'old');
+    fs.writeFileSync(path.join(staleDir, '.hybrid-forge-owned.json'), '{"package":"hybrid-forge"}');
+    const userDir = path.join(home, '.claude/skills/unrelated-thing');
+    fs.mkdirSync(userDir, { recursive: true });
+    fs.writeFileSync(path.join(userDir, 'SKILL.md'), 'user');
+
+    const result = install({ agentIds: ['claude-code'], scope: 'global', homeDir: home });
+    assert.deepEqual(result.removedStale, [staleDir]);
+    assert.ok(!fs.existsSync(staleDir));
+    assert.ok(fs.existsSync(path.join(userDir, 'SKILL.md')));
+  } finally {
+    rmTmp(home);
+  }
+});
+
 test('cursor .mdc rule gets alwaysApply frontmatter', () => {
   const home = makeTmp();
   try {

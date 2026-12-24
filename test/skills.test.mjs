@@ -36,6 +36,34 @@ test('spotlight toggle is manual-only; pipeline skills are model-invocable', () 
   }
 });
 
+test('no dangling skill references or legacy slash commands survive renames', () => {
+  const valid = new Set(listSkillNames());
+  const files = [
+    ...listSkillNames().map((n) => path.join(PACKAGE_ROOT, 'skills', n, 'SKILL.md')),
+    path.join(PACKAGE_ROOT, 'rules/spotlight.md'),
+    path.join(PACKAGE_ROOT, 'README.md'),
+    path.join(PACKAGE_ROOT, 'docs/guide.md'),
+    path.join(PACKAGE_ROOT, 'cli/bin.mjs'),
+  ];
+  const legacySlash = /(?<![\w-])\/(grilling|chopping|hammering|wrapping)(?![\w-])/;
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8');
+    assert.ok(!legacySlash.test(text), `legacy slash command left in ${path.basename(file)}`);
+
+    // Check explicit Skill tool calls like Skill tool with "x"
+    for (const m of text.matchAll(/Skill tool (?:with|for)?\s*["'`]([\w-]+)["'`]/g)) {
+      assert.ok(valid.has(m[1]), `unknown skill "${m[1]}" invoked in ${file}`);
+    }
+  }
+});
+
+test('braining never exceeds 4 options per question in its picker instructions', () => {
+  const text = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/braining/SKILL.md'), 'utf8');
+  assert.ok(text.includes('maxItems: 4'));
+  assert.ok(!text.includes('2–4 real choices**\n'));
+  assert.ok(text.includes('Worth-asking filter'));
+});
+
 test('bundled resources referenced by skills exist on disk', () => {
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/tidying/scripts/root-sweep.mjs')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/tidying/references/layouts.md')));

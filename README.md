@@ -168,7 +168,7 @@ npm publish --access public
 ### Updating or customizing your skills later
 
 - Edit any `skills/<name>/SKILL.md` or `rules/spotlight.md` in this repo, bump `"version"` in `package.json`, commit & push (or `npm publish`).
-- Re-run `npx hybrid-forge` (or `npx github:YOUR_USERNAME/hybrid-forge#main`) — it refreshes owned skills and the marked rules block in place.
+- Re-run `npx hybrid-forge@latest` (use `@latest` so npx skips its local cache; or `npx github:YOUR_USERNAME/hybrid-forge#main` for GitHub installs) — it refreshes owned skills, removes outdated owned skill folders, and updates the marked rules block in place.
 - If you rename a skill folder, keep `name:` in its frontmatter matching the folder name, update routing references in `rules/spotlight.md`, and run `npm test` — tests enforce this contract.
 
 For a deeper walkthrough with example prompts, read **[docs/guide.md](docs/guide.md)**.

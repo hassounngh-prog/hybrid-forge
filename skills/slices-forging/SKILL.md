@@ -6,6 +6,7 @@ description: >
   saves, never touching unrelated code or re-asking settled decisions. Use when the user
   says /slices-forging, "build it", "implement the plan", or after braining/slicing confirm a
   plan. Calls /weeding automatically before declaring done.
+argument-hint: "[plan file or slice number]"
 license: MIT
 ---
 

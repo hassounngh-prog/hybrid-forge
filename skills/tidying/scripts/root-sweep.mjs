@@ -19,6 +19,7 @@ const ALLOWED_ROOT_DOCS = new Set([
   'code_of_conduct.md',
   'agents.md',
   'claude.md',
+  'claude.local.md',
   'gemini.md',
   'third_party_notices.md',
   'notice.md',
@@ -32,6 +33,14 @@ const ALLOWED_ROOT_NAMES = new Set([
   'packages', 'apps', 'examples', 'migrations', 'prisma', 'drizzle', 'supabase', 'db',
   'types', 'docker', 'e2e', 'playwright', 'locales', 'i18n', 'content', 'data', 'emails',
   'styles', 'config', 'auth', 'bin', 'cmd', 'internal', 'pkg', 'resources', 'templates',
+]);
+
+const ALLOWED_ROOT_EXACT = new Set([
+  'next-env.d.ts', 'env.d.ts', 'vite-env.d.ts', 'middleware.ts', 'middleware.js',
+  'instrumentation.ts', 'instrumentation.js', 'instrumentation-client.ts', 'proxy.ts',
+  'vercel.json', 'components.json', 'netlify.toml', 'wrangler.toml', 'fly.toml',
+  'railway.json', 'railway.toml', 'render.yaml', 'app.yaml', 'app.json', 'firebase.json',
+  'firestore.rules', 'firestore.indexes.json', 'storage.rules', 'package.json',
 ]);
 
 const IGNORED_DIR_NAMES = new Set([
@@ -181,6 +190,7 @@ export function scanRoot(rootDir) {
     if (
       !name.startsWith('.') &&
       !ALLOWED_ROOT_NAMES.has(name) &&
+      !ALLOWED_ROOT_EXACT.has(name) &&
       !ALWAYS_IGNORED_ROOT_FILES.has(name) &&
       !matchesAnyConfigPattern(name) &&
       !readmeAndPkgText.includes(name) &&

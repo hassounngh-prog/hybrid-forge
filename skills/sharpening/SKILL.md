@@ -6,6 +6,7 @@ description: >
   few short plain-English rules written into a managed block of AGENTS.md / CLAUDE.md.
   Runs automatically after hard bugs (hunting), at the end of githubbing, and when the user
   says /sharpening or "retro". Never bloats the rule file with duplicates.
+argument-hint: "[scope, optional]"
 license: MIT
 ---
 
