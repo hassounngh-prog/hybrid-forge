@@ -1,0 +1,35 @@
+{
+  "name": "hybrid-forge",
+  "version": "0.1.0",
+  "description": "Your repeatable AI coding workflow: grilled context, minimal tested builds, clean roots, spotlight output. One npm command for all major agents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "hybrid-forge": "./cli/bin.mjs"
+  },
+  "files": [
+    "cli/",
+    "skills/",
+    "rules/",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "skills",
+    "workflow",
+    "adhd"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

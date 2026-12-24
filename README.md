@@ -1,0 +1,184 @@
+# hybrid-forge
+
+**Top skills, forged into one workflow.** One npm command installs a complete AI coding workflow into the agent(s) you pick — with clickable context grilling, minimal tested code, automatic clean roots, and plain-English output for ADHD brains.
+
+Built by combining the strongest parts of four great skill packs — and removing the parts that make non-senior builders do all the driving:
+
+| Ingredient | What we borrowed | What we changed for you |
+|---|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Grilling design trees, specs, slicing, TDD, repro-first debugging, code review, PR shape, retro | No 28 commands to memorize, no mandatory issue trackers or ADR paperwork. The agent drives; you decide. |
+| [ponytail](https://github.com/dietrichgebert/ponytail) | Smallest complete change ladder, house components over hand-rolled bloat, lean review | Woven directly into the build and review steps so it always applies. |
+| [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | Think before coding, simplicity first, surgical diffs, verifiable goals | Merged with ponytail so two overlapping minimalism skills never fight. |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Next-action-first output, state restatement, visible wins, matter-of-fact errors | Made always-on by default in plain English (no jargon left unexplained), plus a `/spotlight` toggle. |
+
+---
+
+## Install with one command
+
+### Option A — From GitHub (works immediately, no npm publish needed)
+
+Push this repo to GitHub, then run on your machine:
+
+```bash
+npx github:YOUR_GITHUB_USERNAME/hybrid-forge
+```
+
+Replace `YOUR_GITHUB_USERNAME` with your GitHub username. (Works with tags/branches too: `npx github:USER/hybrid-forge#main`.)
+
+### Option B — From npm (after `npm publish`)
+
+```bash
+npx hybrid-forge
+```
+
+### Running it right now from a local clone
+
+```bash
+cd hybrid-forge
+npx .                 # interactive picker (or: node cli/bin.mjs)
+```
+
+The interactive installer asks three quick questions — **which agents** (numbers, names, or `all`), **global vs this project only**, and **spotlight rules on/off** — and shows its recommendation defaults.
+
+### Non-interactive commands
+
+```bash
+# Install for specific agents globally (available in every project on your machine)
+npx hybrid-forge --agents claude-code,cursor
+
+# Install for all supported agents, globally
+npx hybrid-forge --all
+
+# Install into the current project folder only
+npx hybrid-forge --project --agents claude-code
+
+# Check what is installed where
+npx hybrid-forge status
+npx hybrid-forge status --project
+
+# Remove ONLY hybrid-forge skills and spotlight blocks (never touches your other rules/skills)
+npx hybrid-forge uninstall --all
+npx hybrid-forge uninstall --project
+```
+
+Requirements: **Node.js 18.18+** (no dependencies — downloads and runs in seconds).
+
+---
+
+## Supported agents
+
+Pick one, several, or all of them in the interactive picker:
+
+| Agent | Global skills folder | Project skills folder | Always-on rules location |
+|---|---|---|---|
+| **Claude Code** | `~/.claude/skills` | `.claude/skills` | `~/.claude/CLAUDE.md` or project `CLAUDE.md` (marked block) |
+| **Codex** | `~/.codex/skills` | `.agents/skills` | `~/.codex/AGENTS.md` or project `AGENTS.md` (marked block) |
+| **Cursor** | `~/.cursor/skills` | `.cursor/skills` | `hybrid-forge-spotlight.mdc` (`alwaysApply: true`) |
+| **OpenCode** | `~/.config/opencode/skills` | `.opencode/skills` | `~/.config/opencode/AGENTS.md` or project `AGENTS.md` |
+| **GitHub Copilot** | `~/.copilot/skills` | `.github/skills` | `copilot-instructions.md` (global or `.github/`) |
+| **Gemini CLI** | `~/.gemini/skills` | `.gemini/skills` | `~/.gemini/GEMINI.md` or project `GEMINI.md` |
+| **Universal** | `~/.agents/skills` | `.agents/skills` | `AGENTS.md` (for open-standard agents) |
+
+> **Tip:** start a **new chat** after installing — agents index skills at session start. If two agents share the same `AGENTS.md`, the installer deduplicates and writes the spotlight block once.
+
+---
+
+## Your 9 skills (you mostly only ever touch one)
+
+You can type slash commands, **or just talk in normal words** — Spotlight's routing rules automatically load the right skill for what you say.
+
+| Skill | What it does | How you reach it |
+|---|---|---|
+| **`/grilling`** | **Front door / context phase.** Researches facts itself, maps a decision tree, and asks you questions in **UI pickers**: recommended choice highlighted, plain-English option explanations, free-text custom input, and an **"Explain it simply"** option that gives a 30-second plain example and re-shows the picker. Ends when nothing is silently assumed. Saves locked context to `.forge/` and starts building. | Type `/grilling` + your idea, or just *"I want to build..."* |
+| **`/chopping`** | Chops a confirmed plan into 3–8 vertical slices (each ends in something working + a concrete `Verify:` check), saved inside the plan in `.forge/plans/`. | Auto after big grilling sessions, or `/chopping` |
+| **`/hammering`** | Builds slice by slice: minimal code ladder, surgical diffs, test-first on non-trivial logic, real checks on UI, **local checkpoint commits per green slice**. Never re-asks locked decisions or nags you to continue. | Auto after plan approval, or `/hammering` |
+| **`/hunting`** | Bug hunting: gets one command that reproduces the bug *before* editing code, fixes root cause once in shared code, adds a regression test. Stops and asks one smart diagnostic question if stuck 3 turns in a row. | Say *"it's broken"* or paste an error, or `/hunting` |
+| **`/weeding`** | Pulls weeds: reviews diff against the locked plan and against bloat/dead code, runs `tidying` automatically, fixes clear-cut weeds itself, only asks you on real trade-offs. | Auto before done, or `/weeding` |
+| **`/sharpening`** | Sharpens the blade after a rough session: turns mistakes into lint/`.gitignore` checks or ≤3 short rules inside a deduplicated managed block in `AGENTS.md`/`CLAUDE.md`. | Auto after hard bugs and in `/wrapping`, or `/sharpening` |
+| **`/wrapping`** | Wraps up: clean local commits (on a feature branch when remote exists), asks once before pushing/opening a PR, writes a short visual PR body with real before/after proof and plain-English risk ("Easy to undo? Yes/No"). | Type `/wrapping` or *"ship it"* |
+| **`/tidying`** | Root & folder hygiene. Uses a deterministic scanner (`scripts/root-sweep.mjs`) + safe `git mv` + import fixes + post-move test verification. | **Automatic** on new scaffolds and inside `/weeding`; `/tidying` for deep cleans |
+| **`/spotlight`** | Manual session switch for the output brain (`on`, `off`, `status`). Clean-root and safety rules always stay on. | `/spotlight off` or `/spotlight on` |
+
+### What a typical build looks like
+
+1. You type `/grilling I want a habit tracker that works offline on my phone`.
+2. Agent checks facts, then pops up 4 clickable question cards at a time with recommendations — click your choices (or type custom answers, or click **Explain it simply** on any confusing technical question).
+3. It summarizes what it heard and shows **Start building (Recommended)**. Click it.
+4. It chops steps, hammers slice by slice with tests and local saves, tidies the root, weeds bloat, and comes back with: **what works now + exact command to try it**.
+5. When you're happy, say **ship it** — it commits cleanly and asks once whether to push/open a PR.
+
+---
+
+## Clean roots, guaranteed by design
+
+Workflow files never pollute your project root:
+
+```text
+your-project/
+├── package.json          # standard stack files only
+├── README.md
+├── .gitignore            # ignores .env, build output, .forge/tmp/
+├── src/                  # code grouped by job (invoices/, clients/), not random copies
+├── tests/                # or colocated tests — one convention
+└── .forge/               # the only hidden home for workflow state
+    ├── plans/            # grilling context + chopped build plans
+    └── tmp/              # gitignored scratch (screenshots, repro scripts)
+```
+
+Root hygiene has **three layers**, so it holds even in long sessions:
+1. **Prevention law** in `spotlight.md` (installed into persistent rules): no `backup`/`v2` files, no AI summary `.md` files in root unless you asked for a document, no duplicate `utils`/`helpers` folders, `.gitignore` from minute 1.
+2. **Automatic sweep** inside `/weeding` via `tidying` (runs the root scanner on every finish).
+3. **Safe `full` tidy** when you explicitly say *"clean up this messy repo"* — proposes a move plan, confirms with you, moves with `git mv`, fixes imports, and proves tests/build still pass.
+
+---
+
+## Safe to run on your machine
+
+- **Never destroys your `CLAUDE.md` or `AGENTS.md`:** Spotlight and Sharpened rules live between HTML comment markers. Reinstalling updates only that block; everything you wrote outside it stays byte-for-byte intact.
+- **Never mixes with other people's skills:** if you already have Matt Pocock's `grilling` installed, hybrid-forge moves it to `<skills-dir>/.hybrid-forge-backup/` before installing its own `grilling` and tells you the exact backup path.
+- **Never pushes to GitHub without asking** and never commits `.env` or `.forge/tmp/`. Local slice commits are automatic so you can undo any step.
+- **Uninstall removes only what it owns:** folders carrying hybrid-forge's `.hybrid-forge-owned.json` marker and its marked rule blocks, then prunes folders that became completely empty.
+
+---
+
+## Make this repo yours (GitHub + npm publish)
+
+This package is unscoped as `hybrid-forge` (verified free on npm at creation time). To publish under your name:
+
+1. Update `"author"` and `"repository"` in `package.json` with your GitHub username.
+2. Create an empty repo named `hybrid-forge` on GitHub, then run:
+
+```bash
+git init
+git add .
+git commit -m "Initial hybrid-forge release"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/hybrid-forge.git
+git push -u origin main
+```
+
+3. Test the GitHub-based install from another terminal: `npx github:YOUR_USERNAME/hybrid-forge`.
+4. To publish to npm registry (optional but gives you short `npx hybrid-forge`):
+
+```bash
+npm login
+npm publish --access public
+```
+
+### Updating or customizing your skills later
+
+- Edit any `skills/<name>/SKILL.md` or `rules/spotlight.md` in this repo, bump `"version"` in `package.json`, commit & push (or `npm publish`).
+- Re-run `npx hybrid-forge` (or `npx github:YOUR_USERNAME/hybrid-forge#main`) — it refreshes owned skills and the marked rules block in place.
+- If you rename a skill folder, keep `name:` in its frontmatter matching the folder name, update routing references in `rules/spotlight.md`, and run `npm test` — tests enforce this contract.
+
+For a deeper walkthrough with example prompts, read **[docs/guide.md](docs/guide.md)**.
+
+## Development
+
+```bash
+npm test    # runs node:test suites (zero dependencies needed)
+```
+
+## Credits & license
+
+MIT — see [LICENSE](LICENSE) and **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** for full license notices and credit to Matt Pocock, Dietrich Gebert (Ponytail), Forrest Chang / Andrej Karpathy, Ayoub Ghriss (`i-have-adhd`), and Dex Horthy / HumanLayer (`show-me`).
