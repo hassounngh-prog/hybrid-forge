@@ -29,7 +29,7 @@ Validation at trust boundaries (user input, API payloads, forms), error handling
    ```
 
    It prints your exact slice text, `Slice K of N` position, locked plan decisions, active project decisions from `.forge/decisions.md`, and blockers. Decisions in it are **locked law** — never re-ask them. (If the user asked for a specific slice number, pass that number instead of `--next`. If no plan exists because this is a tiny direct build, write the tiny plan into `.forge/plans/<slug>.md` first via `slicing` or keep a short inline plan and update `now.md`.)
-2. Read the code this slice touches and list every place the change reaches: callers, tests, fixtures, config, exports, routes. Use existing helpers/patterns from the codebase the way surrounding code uses them.
+2. If the plan references `.forge/references/hybrid-blueprint.md` and you have not read it yet this session, read that ≤100-line file ONCE so your module shapes follow the chosen architecture (do not re-run open-source searches). Then read the code this slice touches and list every place the change reaches: callers, tests, fixtures, config, exports, routes. Use existing helpers/patterns from the codebase the way surrounding code uses them.
 3. State a one-line goal for the slice in spotlight style (`Slice 2 of 4: adding invoice PDF download`).
 
 ## The smallest complete change ladder

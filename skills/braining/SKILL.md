@@ -7,8 +7,8 @@ description: >
   Map mode (wayfinder-style decision-ticket map in .forge/miracle/ for huge, foggy,
   multi-session ambitions like building an OS from scratch where route is unknown).
   Use when user says /braining, "I want to build...", brings a new idea, says "continue"
-  on an unfinished map/plan, or asks to continue an existing map.
-argument-hint: "[idea in plain words] [--miracle | --no-miracle] [--plan-only]"
+  on an unfinished map/plan, or asks to continue an existing map. Normal mode auto-runs a parallel Open-Source Hybrid Scan on non-trivial ideas (popular open-source repos inspected for real core logic -> one hybrid blueprint).
+argument-hint: "[idea in plain words] [--miracle | --no-miracle] [--oss | --no-oss] [--plan-only]"
 license: MIT
 ---
 
@@ -47,6 +47,8 @@ Choose **Miracle Map** automatically when the idea matches **at least 2 of these
 Examples of **auto → Miracle Map**: *"Build an operating system from scratch"*, *"Design my own database engine with custom SQL parser and storage"*, *"Build a self-driving rover stack for terrain I haven't tested"*.
 Examples of **auto → Normal Grill** (even though big!): *"SaaS invoicing app with Stripe subscriptions and team roles"*, *"Social habit tracker with leaderboards"*, *"A full e-commerce store"* — big in feature count, but the route IS known.
 
+In **Miracle Map mode**, follow `miracle-mode.md` — use `oss-research.mjs` and the Core-Logic Card method inside its `research` tickets if relevant rather than running Normal-mode OSS synthesis on top.
+
 When auto-selecting Miracle Map, tell the human in ONE line before starting: `Mode: Miracle Map — this has deep unknowns that need research and step-by-step decisions before a build spec. (Say "no miracle" anytime to switch to normal braining.)` Then **read `references/miracle-mode.md` in this skill's folder and follow it from Mode A (or Mode B if resuming)**. Stop here — do NOT also run Normal Grill rules below.
 
 ### Priority 4 — Borderline cases (only place you ask)
@@ -57,6 +59,13 @@ If signals are mixed (e.g. ambitious new tech stack for the user, but well-known
 If none of the above triggers Miracle Map, default to **Normal Grill mode** below.
 
 ---
+
+## Open-Source Hybrid Scan (Normal mode — before grilling rounds)
+
+When the idea is non-trivial (new project or meaningful domain logic/algorithms/architecture) and the user did NOT pass `--no-oss`, **load `references/oss-research.md` in this skill's folder and run it now** before your first Normal interview question round.
+- Skip silently for tiny/cosmetic tasks (<30 min) or `--no-oss`; force on `--oss` or user request.
+- Only inspect **popular, actively-maintained, real-implementation repos** (default ★≥1,000 floor; no forks, no `awesome` lists, no abandoned repos) and verify their real license via `LICENSE` file.
+- Once the human confirms the Hybrid Blueprint (`Use this hybrid`), its architecture choices become part of your Locked decisions and later interview recommendations must build on them (never generic guesses that fight the chosen hybrid).
 
 ## Normal Grill mode — one-session context interview → plan → build
 

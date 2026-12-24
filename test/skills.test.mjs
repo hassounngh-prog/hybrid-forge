@@ -70,6 +70,9 @@ test('bundled resources referenced by skills exist on disk', () => {
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/slicing/scripts/slice-brief.mjs')));
   assert.ok(fs.statSync(path.join(PACKAGE_ROOT, 'skills/slicing/scripts/slice-brief.mjs')).mode & 0o111, 'slice-brief must be executable');
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/memory-templates.md')));
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/oss-research.md')));
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/scripts/oss-research.mjs')));
+  assert.ok(fs.statSync(path.join(PACKAGE_ROOT, 'skills/braining/scripts/oss-research.mjs')).mode & 0o111, 'oss-research script must be executable');
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/swarming/references/worker-contract.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/miracle-mode.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'rules/spotlight.md')));

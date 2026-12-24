@@ -69,7 +69,9 @@ Your last explicitly chosen mode is saved in `.forge/project.md` (`Swarm default
 
 You only ever call **`/braining`** — it decides which mode your idea needs before asking questions:
 
-- **Normal mode** (default for small, clear, or big-but-known-route ideas like an invoicing SaaS): UI picker interview with recommended choices and "Explain it simply" → saves `.forge/plans/<feature>.md` → `slicing` → `slices-forging`.
+- **Normal mode** (default for small, clear, or big-but-known-route ideas like an invoicing SaaS):
+  1. **Open-Source Hybrid Scan (auto on non-trivial ideas; skip with `--no-oss`, force with `--oss`):** searches **popular, actively-maintained repos** (default ★≥1,000 floor, filters out forks, archived repos, templates, and `awesome-*` link lists — all enforced in `oss-research.mjs`) in your stack language first, spawns parallel named Scouts to read **actual core logic + tests + `LICENSE` file**, and synthesizes `.forge/references/hybrid-blueprint.md` (≤100 lines). You confirm the hybrid on a UI card before grilling continues.
+  2. UI picker interview with recommended choices and "Explain it simply" → saves `.forge/plans/<feature>.md` → `slicing` → `slices-forging`.
 - **Miracle Map mode** (auto-selected for **huge, foggy, unfamiliar systems** where route is unknown — e.g. *"build an operating system from scratch"*, custom database engine, compiler, rover robotics): runs the `wayfinder` decision-ticket process saved in `.forge/miracle/<slug>/` (`map.md` index + `tickets/` files).
   - 4 ticket types: `research` (named parallel subagents write notes into `.forge/miracle/`), `grilling` (braining UI cards — human decides), `prototype` (tiny throwaway demo in gitignored `.forge/tmp/prototypes/`), `task` (only manual setup needed to unblock a decision).
   - **One non-research ticket per session** on a fresh context so each decision gets a sharp brain; claims tickets before working so parallel sessions never collide.
