@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PACKAGE_ROOT, listSkillNames } from '../cli/installer.mjs';
+import { checkSync } from '../skills/extending/scripts/check-sync.mjs';
 
 function frontmatter(text) {
   assert.ok(text.startsWith('---\n'), 'missing opening frontmatter delimiter');
@@ -13,7 +14,7 @@ function frontmatter(text) {
 
 test('every skill has valid frontmatter matching its folder name and stays concise', () => {
   const names = listSkillNames();
-  assert.equal(names.length, 10);
+  assert.ok(names.length >= 12);
   for (const name of names) {
     const file = path.join(PACKAGE_ROOT, 'skills', name, 'SKILL.md');
     const text = fs.readFileSync(file, 'utf8');
@@ -73,6 +74,8 @@ test('bundled resources referenced by skills exist on disk', () => {
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/oss-research.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/scripts/oss-research.mjs')));
   assert.ok(fs.statSync(path.join(PACKAGE_ROOT, 'skills/braining/scripts/oss-research.mjs')).mode & 0o111, 'oss-research script must be executable');
+  assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/evolving/references/lab-protocol.md')));
+  assert.ok(fs.statSync(path.join(PACKAGE_ROOT, 'skills/evolving/scripts/evolve-hook.mjs')).mode & 0o111, 'evolve-hook must be executable');
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/swarming/references/worker-contract.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'skills/braining/references/miracle-mode.md')));
   assert.ok(fs.existsSync(path.join(PACKAGE_ROOT, 'rules/spotlight.md')));
@@ -97,5 +100,41 @@ test('braining auto-selects modes and loads miracle-mode reference on demand', (
   const miracle = fs.readFileSync(path.join(PACKAGE_ROOT, 'skills/braining/references/miracle-mode.md'), 'utf8');
   for (const term of ["Plan, don't do", 'Fog of war', 'Not yet specified', 'Out of scope', 'Status: claimed', '.forge/miracle/', 'anti-loop']) {
     assert.ok(miracle.toLowerCase().includes(term.toLowerCase()), `miracle-mode missing ${term}`);
+  }
+});
+
+test('checkSync passes on repo (frontmatter, README table, spotlight routing, bundled refs, clean root)', () => {
+  const res = checkSync(PACKAGE_ROOT);
+  assert.deepEqual(res.errors, [], res.errors.join('; '));
+});
+
+test('checkSync catches unwired new skills and passes once README + routing wired (temp fixture)', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const pathMod = await import('node:path');
+  const tmp = fs.mkdtempSync(pathMod.join(os.tmpdir(), 'sync-fixture-'));
+  try {
+    fs.mkdirSync(pathMod.join(tmp, 'skills/braining'), { recursive: true });
+    fs.writeFileSync(pathMod.join(tmp, 'skills/braining/SKILL.md'), '---\nname: braining\ndescription: test\nlicense: MIT\n---\nbody');
+    fs.writeFileSync(pathMod.join(tmp, '.gitignore'), 'node_modules/\n.env\n.forge/tmp/\n');
+    fs.mkdirSync(pathMod.join(tmp, 'rules'), { recursive: true });
+    fs.writeFileSync(pathMod.join(tmp, 'rules/spotlight.md'), 'braining');
+    fs.writeFileSync(pathMod.join(tmp, 'README.md'), '| **`/braining`** | ok | use |');
+
+    fs.mkdirSync(pathMod.join(tmp, 'skills/newthing'), { recursive: true });
+    fs.writeFileSync(pathMod.join(tmp, 'skills/newthing/SKILL.md'), '---\nname: newthing\ndescription: new\nlicense: MIT\n---\nbody');
+
+    const before = checkSync(tmp);
+    assert.equal(before.ok, false);
+    assert.ok(before.errors.some((e) => e.includes('README.md skill table missing /newthing')));
+    assert.ok(before.errors.some((e) => e.includes('spotlight.md does not mention')));
+
+    fs.writeFileSync(pathMod.join(tmp, 'README.md'), '| **`/braining`** | ok | use |\n| **`/newthing`** | ok | use |');
+    fs.writeFileSync(pathMod.join(tmp, 'rules/spotlight.md'), 'braining newthing');
+    const after = checkSync(tmp);
+    assert.deepEqual(after.errors, []);
+    assert.equal(after.ok, true);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 });

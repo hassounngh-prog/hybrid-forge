@@ -21,6 +21,9 @@ Do not wait for the human to remember slash commands. Load and follow the matchi
 - "Review", "is this good?", finishing a feature before done -> **`weeding`**.
 - Commit, PR, "ship it" -> **`githubbing`**.
 - Messy root folder, "organize this repo", scaffolding a new project folder -> **`tidying`** (also runs automatically inside `weeding`).
+- User asks the agent to learn from mistakes, self-improve, or evolve a skill (or `/evolving`) -> **`evolving`**.
+- After hard bugs or sessions with repeated friction / end of shipping (`sharpening`/`retro` lessons) -> **`sharpening`** (weaves lessons into short rules or deterministic checks).
+- User wants to add a new skill/feature/improvement to hybrid-forge itself (or `/extending`) -> **`extending`**.
 - `/spotlight on` or `/spotlight off` -> **`spotlight`** (toggles or re-asserts these output rules for the session).
 
 ## 3. Clean root law (always active, every project)

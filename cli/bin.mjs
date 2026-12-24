@@ -23,6 +23,8 @@ OPTIONS
   --global         Install globally (available in every project on your machine)
   --project        Install only into the current project folder
   --no-rules       Install skills only, skip the always-on spotlight rules block
+  --hooks          Enable auto self-improvement hooks (Claude Code)
+  --no-hooks       Skip installing self-improvement hooks
   --yes, -y        Non-interactive mode (uses flags or defaults: all agents, global, with rules)
   --help, -h       Show this help
   --version, -v    Show package version
@@ -44,6 +46,8 @@ function parseCli(argv) {
       global: { type: 'boolean', default: false },
       project: { type: 'boolean', default: false },
       'no-rules': { type: 'boolean', default: false },
+      'no-hooks': { type: 'boolean', default: false },
+      hooks: { type: 'boolean', default: false },
       yes: { type: 'boolean', short: 'y', default: false },
       help: { type: 'boolean', short: 'h', default: false },
       version: { type: 'boolean', short: 'v', default: false },
@@ -103,9 +107,13 @@ function printResult(action, result) {
     for (const s of result.removedStale) {
       console.log(`Removed outdated hybrid-forge skill folder from an older version: ${s}`);
     }
+    if (result.hookFiles?.length) {
+      console.log('Self-improvement hooks active in: ' + result.hookFiles.join(', '));
+    }
     console.log('\nNext: start a NEW chat in your agent and type /braining with any idea (or just say what you want to build).');
   } else {
     console.log(`\nRemoved ${result.removedSkillDirs.length} skill folder(s) and cleaned ${result.cleanedRuleFiles.length} rules file(s).`);
+    if (result.cleanedHookFiles?.length) console.log('Removed our hooks from: ' + result.cleanedHookFiles.join(', '));
     console.log('Any pre-existing skills backed up earlier remain in .hybrid-forge-backup folders.');
     console.log('Next: start a new chat if you reinstall.');
   }
@@ -138,7 +146,12 @@ async function runInteractive(values) {
       const rulesAnswer = (await rl.question('Enable always-on spotlight rules (clear output + clean root)? [Y/n]: ')).trim().toLowerCase();
       includeRules = !(rulesAnswer === 'n' || rulesAnswer === 'no');
     }
-    return { agentIds, scope, includeRules };
+    let includeHooks = !values['no-hooks'];
+    if (agentIds.includes('claude-code') && !values.hooks && !values['no-hooks']) {
+      const hAns = (await rl.question('Enable automatic self-improvement hooks (zero-token scripts)? [Y/n]: ')).trim().toLowerCase();
+      includeHooks = !(hAns === 'n' || hAns === 'no');
+    }
+    return { agentIds, scope, includeRules, includeHooks };
   } finally {
     rl.close();
   }
@@ -189,29 +202,20 @@ export async function main(argv = process.argv.slice(2)) {
   const flagAgentIds = resolveAgentIdsFromFlags(values);
   if (values['agents'] && flagAgentIds === null && process.exitCode === 1) return 1;
 
-  if (flagAgentIds && (values.global || values.project || values.yes)) {
+  const nonInteractive = values.yes || !process.stdin.isTTY;
+  if (nonInteractive) {
+    const ids = flagAgentIds ?? AGENTS.map((a) => a.id);
     plan = {
-      agentIds: flagAgentIds,
+      agentIds: ids,
       scope: values.project ? 'project' : 'global',
       includeRules: !values['no-rules'],
+      includeHooks: !values['no-hooks'] && (values.hooks || ids.includes('claude-code')),
     };
-  } else if (flagAgentIds && !process.stdin.isTTY) {
-    plan = {
-      agentIds: flagAgentIds,
-      scope: values.project ? 'project' : 'global',
-      includeRules: !values['no-rules'],
-    };
-  } else if (values.yes || !process.stdin.isTTY) {
-    plan = {
-      agentIds: flagAgentIds ?? AGENTS.map((a) => a.id),
-      scope: values.project ? 'project' : 'global',
-      includeRules: !values['no-rules'],
-    };
-  } else if (flagAgentIds) {
-    const interactive = await runInteractive(values);
-    plan = { ...interactive, agentIds: flagAgentIds };
   } else {
-    plan = await runInteractive(values);
+    const interactive = await runInteractive(values);
+    plan = flagAgentIds
+      ? { ...interactive, agentIds: flagAgentIds, includeHooks: !values['no-hooks'] && (values.hooks || flagAgentIds.includes('claude-code')) }
+      : interactive;
   }
 
   const result = install({
@@ -220,6 +224,7 @@ export async function main(argv = process.argv.slice(2)) {
     homeDir,
     projectDir,
     includeRules: plan.includeRules,
+    includeHooks: plan.includeHooks,
   });
   printResult('install', result);
   return 0;

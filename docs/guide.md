@@ -12,7 +12,7 @@ After running `npx hybrid-forge`, your agent reads these commands from **your no
 - *"Ship it"* / *"open a PR"* → runs **`githubbing`** (commit + PR)
 - *"My root folder is a mess"* → runs **`tidying`** (`full` mode — but it also runs automatically on new projects and every finish)
 
-Slash commands still exist (`/braining`, `/slicing`, `/slices-forging`, `/swarming`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
+Slash commands still exist (`/braining`, `/evolving`, `/extending`, `/slicing`, `/slices-forging`, `/swarming`, `/hunting`, `/weeding`, `/sharpening`, `/githubbing`, `/tidying`, `/spotlight`) for moments when you want to steer directly.
 
 ## 2. How `/braining` actually feels
 
@@ -79,6 +79,14 @@ You only ever call **`/braining`** — it decides which mode your idea needs bef
   - When map is empty, locks decisions into `.forge/decisions.md` and switches into **Normal mode** (with an anti-loop rule) to write the build plan.
 
 Flags: `--miracle` forces Miracle Map mode; `--no-miracle` forces Normal interview mode; `--plan-only` saves plan without building. Mode instructions live in `skills/braining/references/miracle-mode.md` — only loaded into context when Miracle Map mode triggers.
+
+## Adding new powers to your workflow later (`/extending`)
+
+Whenever you think of a new feature or improvement for your workflow itself, you don't need to know files or tests — call **`/extending`**:
+- *"I want a skill that reviews database migrations before running them"* → builds `skills/.../SKILL.md`, routes it in `rules/spotlight.md`, adds README/guide rows, checks and runs `npm test`.
+- *"I don't know what to add"* (Spark mode) → gives you 4 concrete upgrade ideas on a UI card to pick from.
+- `--from owner/repo` → fetches an external open-source skill cleanly via `oss-research.mjs`, remixes it in our style, and records its `LICENSE` in `THIRD_PARTY_NOTICES.md`.
+- Ends with a deterministic `check-sync.mjs` check (README table == actual skills folders, spotlight routes every skill, scripts executable, clean root), `npm test`, a local git commit, and an optional live re-install.
 
 ## 4. Turning off Spotlight output style
 

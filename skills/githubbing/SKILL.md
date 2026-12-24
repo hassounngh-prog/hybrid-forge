@@ -64,6 +64,6 @@ Use this template — keep prose tight, and translate door/radius jargon into hu
 
 Keep before/after proof real — paste actual command results you ran, never invent passing output or screenshots.
 
-## 5. Sharpen and close
-Invoke **`sharpening`** automatically on this session (it only writes small lessons inside its managed markers or asks once for script changes).
+## 5. Auto-evolve and sharpen (lightweight)
+Invoke **`evolving`** in `auto` mode (triages recurring hook-captured failures/corrections into guards/tests/learned skills — silent when ledger clean; global promotions still get 1 UI card) and **`sharpening`** on this session's judgment lessons. Both write safely and never rewrite outside their managed blocks.
 Then close in spotlight style: PR URL (or branch name), 2–3 proof lines, and `Next:` one clear action (`Merge the PR after CI turns green` or `Try: npm run dev`).

@@ -202,3 +202,95 @@ SOFTWARE.
 ## 9. Multi-agent context principles (public engineering articles)
 - Anthropic — "How we built our multi-agent research system" (https://www.anthropic.com/engineering/multi-agent-research-system): subagent delegation contract (objective, output format, tool guidance, boundaries), scaling effort to complexity, passing artifact references instead of large message payloads.
 - Cognition — "Don't Build Multi-Agents" (https://cognition.ai/blog/dont-build-multi-agents): implicit decisions from parallel writers; disjoint write boundaries.
+
+## 10. Self-improvement & auto-evolution inspirations
+MIT-licensed inspirations (notices below):
+- darwin-skill (https://github.com/alchaincyf/darwin-skill) — blind-judged behavioral keep/revert over doc-rubric scores, held-out test split.
+```
+MIT License
+
+Copyright (c) 2026 alchaincyf (花叔)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+- Hermes Agent (https://github.com/NousResearch/hermes-agent) — curator lifecycle safety (archive never delete, pinned protected, only managed skills auto-touched, short descriptions).
+```
+MIT License
+
+Copyright (c) 2025 Nous Research
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-Party Credentials and Fork Notice
+
+Open-source forks and redistributions of Hermes Agent need their own Google
+Cloud OAuth client and must not reuse Nous Research's Google Cloud OAuth Client
+ID. A fork's or redistribution's own OAuth client will not get Connect with
+Gemini access unless it is approved by Google. The MIT License above applies to
+the software source code and does not grant permission to reuse Nous Research's
+registered client credentials.
+```
+- self-learning-skills (https://github.com/Kulaxyz/self-learning-skills) — golden-path triage (skill vs note vs skip) and 3 anti-guess promotion gates.
+```
+MIT License
+
+Copyright (c) 2026 kulaxyz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+Apache-2.0 inspirations (protocol concepts only, no code copied verbatim):
+- Official ralph-loop plugin, Anthropic claude-plugins-official (Apache-2.0, https://github.com/anthropics/claude-plugins-official) — Stop-hook block JSON loop protocol, session isolation, atomic state writes, max iteration caps.
+- letta-code (Apache-2.0, https://github.com/letta-ai/letta-code) — self-editing versioned memory.
+Unlicensed public ideas referenced conceptually (clean reimplementation only, no source text copied):
+- pskoett/self-improving-agent — PostToolUse Bash failure keyword scanning concept (reimplemented in zero-dep Node, generalized). License file not present upstream.
+- haddock-development/claude-reflect-system — fingerprint deduplication and cross-repo (>=2 projects) promotion concept. License file not present upstream; all Node code written from scratch.

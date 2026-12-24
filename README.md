@@ -83,7 +83,7 @@ Pick one, several, or all of them in the interactive picker:
 
 ---
 
-## Your 10 skills (you mostly only ever touch one)
+## Your 12 skills (you mostly only ever touch one)
 
 You can type slash commands, **or just talk in normal words** — Spotlight's routing rules automatically load the right skill for what you say.
 
@@ -94,6 +94,8 @@ You can type slash commands, **or just talk in normal words** — Spotlight's ro
 | **`/slices-forging`** | Builds slice by slice: minimal code ladder, surgical diffs, test-first on non-trivial logic, real checks on UI, **local checkpoint commits per green slice**. Never re-asks locked decisions or nags you to continue. | Auto after plan approval, or `/slices-forging` |
 | **`/hunting`** | Bug hunting: gets one command that reproduces the bug *before* editing code, fixes root cause once in shared code, adds a regression test. Stops and asks one smart diagnostic question if stuck 3 turns in a row. | Say *"it's broken"* or paste an error, or `/hunting` |
 | **`/swarming`** | Boss + named crew orchestration. Boss delegates building to named agents (`Ada`, `Leo`, `Maya`...) using your 3 modes: `lite` (parallel scouts/reviewers, 1 writer — cheapest), `medium` (2–3 parallel builders on disjoint files — default), `full` (parallel builders in separate git worktrees + merger — fastest, highest tokens). Shared scout notes + compact status reports keep token spend down. Runs automatically in slice builds (use `--solo` to opt out) or via `/swarming`. | `/swarming [lite\|medium\|full]` or auto via `slices-forging` |
+| **`/evolving`** | **Automatic self-improvement without just `.md` notes.** Zero-token hooks (`evolve-hook.mjs`) silently capture repeat Bash failures and user corrections into a bounded ledger. Auto-promotes project-local repeats into **live PreToolUse command guards** (block bad commands immediately), regression tests, verified learned skills (`learned-*`, 3 anti-guess gates), or tiny rules — cross-project globals only after your OK. Also runs an **on-demand benchmark evolution lab** (`/evolving <skill>`) that hill-climbs a skill on real test cases (blind-judged + held-out set) with safe snapshot keep/revert. | Auto via `/weeding`/`/githubbing` (silent when clean) + `/evolving [auto\|global\|<skill>]` |
+| **`/extending`** | **Your "add new stuff to my workflow" button.** Give it a rough idea (or say "I don't know" and pick from suggested ideas, or `--from owner/repo` to remix an external skill) — it updates skills, `rules/spotlight.md` routing, README, `docs/`, and `THIRD_PARTY_NOTICES.md` licenses, runs `check-sync.mjs` + `npm test` + root-sweep, commits locally, and offers to install the update live. You never edit test counts or file wiring by hand. | `/extending [idea]` or just *"add a feature to my workflow"* |
 | **`/weeding`** | Pulls weeds: reviews diff against the locked plan and against bloat/dead code, runs `tidying` automatically, fixes clear-cut weeds itself, only asks you on real trade-offs. | Auto before done, or `/weeding` |
 | **`/sharpening`** | Sharpens the blade after a rough session: turns mistakes into lint/`.gitignore` checks or ≤3 short rules inside a deduplicated managed block in `AGENTS.md`/`CLAUDE.md`. | Auto after hard bugs and in `/githubbing`, or `/sharpening` |
 | **`/githubbing`** | Wraps up: clean local commits (on a feature branch when remote exists), asks once before pushing/opening a PR, writes a short visual PR body with real before/after proof and plain-English risk ("Easy to undo? Yes/No"). | Type `/githubbing` or *"ship it"* |

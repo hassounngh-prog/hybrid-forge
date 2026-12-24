@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveAgentTargets, AGENTS } from './agents.mjs';
+import { installClaudeHooks, removeClaudeHooks } from './hooks.mjs';
 
 export const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const START_MARKER = '<!-- hybrid-forge:spotlight:start -->';
@@ -103,6 +104,7 @@ function installSkillToDir(sourceDir, skillName, targetSkillsDir, version) {
 export function install(options) {
   const packageRoot = options.packageRoot ?? PACKAGE_ROOT;
   const includeRules = options.includeRules !== false;
+  const includeHooks = options.includeHooks === true;
   const scope = options.scope ?? 'global';
   const resolvedBase =
     scope === 'global'
@@ -116,6 +118,7 @@ export function install(options) {
 
   const skillsDirsDone = new Map();
   const ruleFilesDone = new Map();
+  const hookFilesDone = new Set();
   const backups = [];
   const removedStale = [];
 
@@ -152,12 +155,21 @@ export function install(options) {
       installRulesFile(target.rules, rulesText);
       ruleFilesDone.set(target.rules.path, target.rules.kind);
     }
+
+    if (includeHooks && target.id === 'claude-code') {
+      const settingsPath = path.join(resolvedBase, '.claude', 'settings.json');
+      if (!hookFilesDone.has(settingsPath)) {
+        installClaudeHooks({ settingsPath, evolvingSkillDir: path.join(target.skillsDir, 'evolving') });
+        hookFilesDone.add(settingsPath);
+      }
+    }
   }
 
   return {
     scope,
     skillsDirs: [...skillsDirsDone.entries()].map(([dir, skills]) => ({ dir, skills })),
     ruleFiles: [...ruleFilesDone.keys()],
+    hookFiles: [...hookFilesDone],
     backups,
     removedStale,
     version,
@@ -191,6 +203,7 @@ export function uninstall(options = {}) {
   const targets = resolveAgentTargets(agentIds, scope, resolvedBase);
 
   const removedSkillDirs = [];
+  const cleanedHookFiles = [];
   const cleanedRuleFiles = [];
   const skillsDirsDone = new Set();
   const ruleFilesDone = new Set();
@@ -225,10 +238,17 @@ export function uninstall(options = {}) {
     }
   }
 
+  for (const target of targets) {
+    if (target.id === 'claude-code') {
+      const sp = path.join(resolvedBase, '.claude', 'settings.json');
+      if (removeClaudeHooks({ settingsPath: sp })) cleanedHookFiles.push(sp);
+    }
+  }
+
   for (const dir of skillsDirsDone) pruneEmptyDirs(dir, resolvedBase);
   for (const target of targets) pruneEmptyDirs(path.dirname(target.rules.path), resolvedBase);
 
-  return { removedSkillDirs, cleanedRuleFiles };
+  return { removedSkillDirs, cleanedRuleFiles, cleanedHookFiles };
 }
 
 export function getStatus(options = {}) {

@@ -22,7 +22,7 @@ Validation at trust boundaries (user input, API payloads, forms), error handling
 - **Solo mode (`--solo` argument, or user says "build solo" / "no swarm"):** build sequentially yourself following Before each slice → Ladder → Testing → Flow per slice below, then run `weeding`. Choose solo when slices are tiny/coupled or token savings matter more than parallel speed.
 
 ## Before each slice
-1. **Load ONLY the next slice via the bundled script** — do not re-read the whole plan file on every step. Resolve `scripts/slice-brief.mjs` from the sibling `slicing` skill folder (`../slicing/scripts/slice-brief.mjs` next to this skill's installed folder; in a repo checkout, `skills/slicing/scripts/slice-brief.mjs`):
+1. **Load ONLY the next slice via the bundled script** — do not re-read the whole plan file on every step. Use the sibling `slicing` skill's script at `../slicing/scripts/slice-brief.mjs` (next to this skill's installed folder; in a repo checkout, `skills/slicing/scripts/slice-brief.mjs`):
 
    ```bash
    node <path-to-slicing>/scripts/slice-brief.mjs --root <project-root> --next

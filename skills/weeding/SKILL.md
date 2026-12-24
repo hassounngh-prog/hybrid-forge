@@ -22,7 +22,7 @@ A garden stays healthy when weeds get pulled regularly, not left to take over. R
 
 ## 2. Run the root sweep (automatic)
 Set `Status: weeding` in `.forge/now.md` (and `Next step: weeding pass + root sweep`). At the end of weeding, set `Status: idle` (or `shipping` if handed to `githubbing`), `Last done: weeding passed — <N> tests green`, `Next step: <one tiny action for human>`.
-Invoke the **`tidying`** skill in **`changed-only` auto mode** (call the Skill tool or read its `SKILL.md`): it runs `scripts/root-sweep.mjs`, removes session scratch from root, and tidies files this session touched. Never manually reorganize the whole legacy codebase during an automatic weeding pass.
+Invoke the **`tidying`** skill in **`changed-only` auto mode** (call the Skill tool or read its `SKILL.md`): it runs tidying's root-sweep script (`../tidying/scripts/root-sweep.mjs` relative to this skill), removes session scratch from root, and tidies files this session touched. Never manually reorganize the whole legacy codebase during an automatic weeding pass.
 
 ## 3. Hunt two kinds of weeds
 
@@ -50,6 +50,9 @@ The human is not a senior reviewer — don't hand them a list of 15 things to fi
 - **Auto-fix (do it now, no question needed):** dead imports/code introduced by this session, off-plan extras introduced by this session, unrequested config, `.gitignore` gaps, missing tests for risky logic you just wrote, clear bloat/wrappers in your own diff, root clutter handled by `tidying`. Keep fixes minimal and re-verify after.
 - **Ask via UI picker (`AskUserQuestion`):** anything pre-existing (not introduced by this session) that is safe to leave, or any change that alters product behavior. Show at most 4 items per card with a recommended choice (`Fix now (Recommended)` vs `Leave as-is` or `Explain it simply` option when technical).
 - **Always stop and confirm before:** deleting a pre-existing file you did not create in this session, destructive schema changes, or touching unrelated files.
+
+## 5.5 Lightweight auto-evolution check (silent when clean)
+Run `node <abs-path-to-evolving-skill>/scripts/evolve-ledger.mjs review --root <project-root>` (evolving is installed alongside this skill). If it prints recurring candidates, follow **`evolving`** Mode `auto` triage to auto-promote project-local items (global items stay pending — mention in 1 line only, never block). If it prints `No recurring lessons to promote yet.`, do nothing and never mention it in output.
 
 ## 6. Re-run checks and report in spotlight style
 Run the project's tests, typecheck, and build (whichever scripts exist — check `package.json` scripts first, never guess command names). Everything must pass before saying done. Do not push to GitHub.
